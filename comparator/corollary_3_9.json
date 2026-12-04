@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_corollary_3_9",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Ramdas2026Complete.corollary_3_9"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

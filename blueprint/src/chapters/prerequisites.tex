@@ -1,5 +1,32 @@
 \chapter{Prerequisites}
 \label{chap:prerequisites}
 
-The library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
-provide, at the generality of the literature.
+Library-shaped material the paper needs beyond LMLExplore, at the generality of the literature. Its Lean code goes to \texttt{ForLMLExplore/}.
+
+\begin{lemma}[Finite-block events]
+  \label{lem:block-events}
+  For a stopping time $\tau$ of the coordinate filtration and $n \ge 1$, $\{\tau \le n\} = \{(X_1, \dots, X_n) \in B_n\}$ for a measurable $B_n$, with $P^n(B_n) = P^\infty(\tau \le n)$.
+\end{lemma}
+
+\begin{proof}
+  Doob--Dynkin for the $\sigma$-algebra of the first $n$ coordinates (LMLExplore's \texttt{initSeg} and \texttt{measurePreserving\_initSeg}).
+\end{proof}
+
+\begin{lemma}[Block-offset mixtures]
+  \label{lem:block-mixture}
+  For a bounded block bet $g$ of $m$ observations with null expectation at most one, the average over the $m$ offsets of its running block products is an e-process for the i.i.d.\ null, and countable positive mixtures of e-processes are e-processes; under $Q^\infty$ its logarithm grows like $(1/m)\mathbb E_{Q^m}\log g$.
+\end{lemma}
+
+\begin{proof}
+  Optional stopping on each offset (LMLExplore's \texttt{isEVar\_seqBlockProd}, \texttt{timeMixture}, \texttt{isEProcess\_tsum\_mul}) and the strong law along blocks (\texttt{strong\_law\_ae\_seqBlock\_nat\_div}).
+\end{proof}
+
+\begin{lemma}[Restarted e-processes]
+  \label{lem:restart}
+  Shiryaev--Roberts sums of e-processes restarted at every time are e-detectors (LMLExplore's \texttt{isEDetector\_shiryaevRoberts}); restarting only at sparse times and adding a calibration clock keeps the e-detector inequality.
+\end{lemma}
+
+\begin{proof}
+  Optional stopping of each restarted component (LMLExplore's \texttt{IsEProcessFrom}).
+\end{proof}
+

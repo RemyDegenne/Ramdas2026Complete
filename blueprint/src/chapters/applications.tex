@@ -1,0 +1,35 @@
+\chapter{Applications}
+\label{chap:applications}
+
+Section 5 of \cite{Ram26}.
+
+\begin{proposition}[{\cite[Example 5.1]{Ram26}}]
+  \label{ex:5-1}
+  \lean{Ramdas2026Complete.example_5_1}
+  On a countably generated space, one-observation scores separate every law from a fixed $P_0$: universal sequential goodness-of-fit.
+\end{proposition}
+
+\begin{proof}
+  A countable generating algebra is measure determining; Corollary~\ref{cor:3-6}.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 5.2]{Ram26}}]
+  \label{ex:5-2}
+  \lean{Ramdas2026Complete.example_5_2}
+  For paired observations and a countable measure-determining class, the scores $\pm(\mathbf 1_{A_j}(x) - \mathbf 1_{A_j}(y))$ separate unequal marginals from equal ones: universal sequential two-sample testing.
+\end{proposition}
+
+\begin{proof}
+  The scores have expectation $P(A_j) - Q(A_j)$ under $P \otimes Q$ and zero under $R \otimes R$.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 5.3]{Ram26}}]
+  \label{ex:5-3}
+  \lean{Ramdas2026Complete.example_5_3}
+  With countable generating $\pi$-systems, the two-observation scores $h_{j,k}$ have expectation $Q(A_j \times B_k) - Q_X(A_j)Q_Y(B_k)$ and separate every law that is not a product from the product laws: universal sequential independence testing.
+\end{proposition}
+
+\begin{proof}
+  Expand the product; the $\pi$-$\lambda$ theorem identifies $Q$ with $Q_X \otimes Q_Y$ when all the expectations vanish.
+\end{proof}
+

@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_theorem_3_1",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Ramdas2026Complete.theorem_3_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

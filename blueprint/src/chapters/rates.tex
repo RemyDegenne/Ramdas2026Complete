@@ -1,0 +1,90 @@
+\chapter{Simultaneous optimal growth}
+\label{chap:rates}
+
+Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic growth rate at every alternative, sharp expected sample sizes, and attainable rate profiles. Example 3.29, which rests on the indistinguishability theorem of Lalley and Nobel, is not formalized.
+
+\begin{definition}[{\cite[\S 3.5, \S 3.6]{Ram26}}]
+  \label{def:rates}
+  \lean{Ramdas2026Complete.IsBoundedBet, Ramdas2026Complete.klPlus, Ramdas2026Complete.HasRateRecovery, Ramdas2026Complete.growthRate, Ramdas2026Complete.IsCashHedged, Ramdas2026Complete.IsAttainableProfile}
+  \leanok
+  The bounded block bets $\mathcal G_m$, the one-sided binary divergence $\mathrm{kl}_+$ (3.7), countable rate recovery (3.15), the lower expected growth rate $g_{\mathcal E}(Q)$, cash-hedged e-processes and attainable lower rate profiles. The intrinsic rate $\Gamma(Q)$ (3.5) is LMLExplore's \texttt{bipolarRate} and the KL projection $\Phi(Q)$ its \texttt{klInf}.
+\end{definition}
+
+\begin{lemma}[{\cite[Lemma 3.22]{Ram26}}]
+  \label{lem:3-22}
+  \lean{Ramdas2026Complete.lemma_3_22}
+  \uses{def:rates}
+  Countably many bounded block bets give one cash-hedged e-process, finite everywhere, with $(1/n)\log\mathcal E_n \to r(Q)$ almost surely and $\liminf (1/n)\mathbb E\log\mathcal E_n \ge r(Q)$ for every $Q$, where $r(Q)$ is the largest normalized expected log payoff of the bets, and with the explicit expected sample size (3.11).
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:block-mixture}
+  Block products of each bet on every offset, averaged over offsets and mixed over the family with weights $w_j$; the strong law along blocks; Wald's identity for the hitting time.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 3.23]{Ram26}}]
+  \label{thm:3-23}
+  \lean{Ramdas2026Complete.theorem_3_23}
+  \uses{lem:3-22}
+  Rate recovery by finite-block events through $\mathrm{kl}_+$, rate recovery by bounded block bets, one cash-hedged e-process attaining $\Gamma$ almost surely and in expectation, and one e-process with $\liminf (1/n)\mathbb E\log\mathcal E_n \ge \Gamma$ are equivalent.
+\end{theorem}
+
+\begin{proof}
+  The binary bets (3.9) give (i)$\Rightarrow$(ii); Lemma~\ref{lem:3-22} gives (ii)$\Rightarrow$(iii); truncations of $(1+\mathcal E_n)/2$ give (iv)$\Rightarrow$(ii); the events $\{\mathcal E_n \ge e^{nr}\}$ give (iii)$\Rightarrow$(i). LMLExplore's \texttt{exists\_attainsBipolarRate\_tfae} covers (ii)$\Leftrightarrow$(iii) almost surely.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.24]{Ram26}}]
+  \label{prop:3-24}
+  \lean{Ramdas2026Complete.proposition_3_24, Ramdas2026Complete.proposition_3_24_sharp, Ramdas2026Complete.proposition_3_24_converse}
+  \uses{thm:3-23}
+  A level-$\alpha$ test has $\Gamma(Q)\,\mathbb E_{Q^\infty}\tau \ge \log(1/\alpha)$; under rate recovery the threshold tests of one e-process have $\mathbb E_{Q^\infty}\tau_\alpha / \log(1/\alpha) \to 1/\Gamma(Q)$; conversely such tests give rate recovery.
+\end{proposition}
+
+\begin{proof}
+  Wald's inequality (LMLExplore's \texttt{toENNReal\_log\_inv\_div\_bipolarRate\_le\_lintegral}); Lemma~\ref{lem:3-22}; the completion events of the tests at levels $e^{-\ell}$ and the binary bets.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.25]{Ram26}}]
+  \label{prop:3-25}
+  \lean{Ramdas2026Complete.proposition_3_25_a, Ramdas2026Complete.proposition_3_25_b, Ramdas2026Complete.proposition_3_25_compact}
+  \uses{thm:3-23}
+  Rate recovery holds for alternatives separable in total variation, and, on a Polish space, when $\Phi$ is weakly lower semicontinuous on the alternatives, in which case $\Gamma = \Phi$; in particular for a weakly compact null.
+\end{proposition}
+
+\begin{proof}
+  Near-optimal bets for a countable dense set transfer to nearby alternatives by bounded variation; lower semicontinuity identifies $\Gamma$ with $\Phi$ (LMLExplore's \texttt{bipolarRate\_eq\_klInf\_of\_lowerSemicontinuousAt}) and countable assembly follows as in Proposition~\ref{prop:3-15}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3.26]{Ram26}}]
+  \label{cor:3-26}
+  \lean{Ramdas2026Complete.corollary_3_26}
+  \uses{thm:3-23}
+  One e-process attains $\Phi$ everywhere exactly when $\Gamma = \Phi$ on the alternatives and rate recovery holds.
+\end{corollary}
+
+\begin{proof}
+  $\Gamma \le \Phi$ and the upper bounds on growth (LMLExplore's \texttt{IsEProcess.ae\_limsup\_log\_div\_le\_bipolarRate}); Theorem~\ref{thm:3-23}.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.27]{Ram26}}]
+  \label{prop:3-27}
+  \lean{Ramdas2026Complete.proposition_3_27_i, Ramdas2026Complete.proposition_3_27_ii, Ramdas2026Complete.proposition_3_27_iii}
+  \uses{lem:3-22, thm:3-23}
+  Attainable lower rate profiles are those dominated by countably many bounded block bets, and are closed under countable suprema; if $\Gamma$ is not attainable, deficits occur at uncountably many alternatives, the best worst-case relative and additive rates are attained and strictly suboptimal, and no profile is undominated.
+\end{proposition}
+
+\begin{proof}
+  Truncations of an attaining process; Lemma~\ref{lem:3-22}; countable mixtures dominate each component's rate (3.22); patching countable deficit sets with pointwise oracle processes.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3.28]{Ram26}}]
+  \label{cor:3-28}
+  \lean{Ramdas2026Complete.corollary_3_28}
+  \uses{prop:3-24, prop:3-27}
+  A profile $0 < r \le \Gamma$ is attainable exactly when tests with $\limsup \mathbb E_Q\tau_\alpha / \log(1/\alpha) \le 1/r(Q)$ exist, and then the threshold tests of one e-process work.
+\end{corollary}
+
+\begin{proof}
+  Lemma~\ref{lem:3-22} and (3.11); conversely the completion events as in Proposition~\ref{prop:3-24} and Proposition~\ref{prop:3-27}.
+\end{proof}
+

@@ -1,0 +1,59 @@
+\chapter{Power-one sequential testing}
+\label{chap:power-one}
+
+Sections 2 and 3 (up to \S 3.1) of \cite{Ram26}. Observations are i.i.d.\ on a measurable space $\mathsf X$, with a null $\mathcal P$ and alternatives $\mathcal Q$ of probability measures. In Lean, the i.i.d.\ law of $R$ is \texttt{Measure.infinitePi (fun \_ ↦ R)}, sequential tests are LMLExplore's \texttt{IsLevelStoppingTime}, e-processes its \texttt{IsEProcess} for the null \texttt{iidNull}, and the filtration is \texttt{Filtration.piLT}.
+
+\begin{definition}[{\cite[Definition 2.1, \S 2]{Ram26}}]
+  \label{def:power-one}
+  \lean{Ramdas2026Complete.HasPowerOneTest, Ramdas2026Complete.nullSize, Ramdas2026Complete.testSize, Ramdas2026Complete.HasFiniteBlockCertificates, Ramdas2026Complete.IsBoundedEstimable}
+  \leanok
+  A level-$\alpha$ sequential test with power one is a stopping time $\tau \ge 1$ of the observations with $P^\infty(\tau < \infty) \le \alpha$ for every $P \in \mathcal P$ and $\tau < \infty$ $Q^\infty$-almost surely for every $Q \in \mathcal Q$. The worst-case null probability of an event $B$ of $n$ observations is $\pi_n(B) = \sup_{P} P^n(B)$, the size of a randomized test is $\sup_P \mathbb E_{P^n}\varphi$, and finite-block certificates are countably many events with $Q^{n_m}(B_m) > \pi_{n_m}(B_m)$ for some $m$, for every $Q$.
+\end{definition}
+
+\begin{lemma}[{\cite[Lemma 2.3]{Ram26}}]
+  \label{lem:2-3}
+  \lean{Ramdas2026Complete.lemma_2_3}
+  \leanok
+  If a nonnegative adapted process has $\mathbb E_{P^\infty} \mathcal E_\sigma \le 1$ at every bounded stopping time, the same holds at every stopping time, with $\mathcal E_\infty = \liminf_n \mathcal E_n$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Fatou's lemma along $\tau \wedge n$; in Lean, LMLExplore's \texttt{IsEProcess.isEVar\_stoppedValue\_liminf} for the null $\{P^\infty\}$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 3.1]{Ram26}}]
+  \label{thm:3-1}
+  \lean{Ramdas2026Complete.theorem_3_1}
+  \uses{def:power-one}
+  The following are equivalent: (i) for some $\alpha \in (0,1)$, (ii) for every $\alpha$, a level-$\alpha$ power-one test exists; (iii) an e-process tends to $\infty$, (iii$'$) has $\limsup = \infty$, under every alternative; (iv) finite-block certificates exist; (v) randomized-test certificates exist, also with rational declared levels; (vi) bounded scores with nonpositive null expectations separate every alternative; (vii) bounded estimable functionals do; (viii) a test supermartingale on a reduced deterministic time scale $t_k \le k$, $t_k / k \to 1$, tends to $\infty$ under every alternative.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:block-mixture, lem:block-events}
+  (iii)$\Rightarrow$(iii$'$)$\Rightarrow$(ii)$\Rightarrow$(i)$\Rightarrow$(iv)$\Rightarrow$(v)$\Rightarrow$(vi)$\Rightarrow$(iii), (vi)$\Leftrightarrow$(vii), (vi)$\Rightarrow$(viii)$\Rightarrow$(ii). The threshold test of an e-process; the rejection events $\{\tau \le n\}$ of a power-one test; centering $h_m = \varphi_m - \operatorname{size}(\varphi_m)$; and, for (vi)$\Rightarrow$(iii), the block betting factors $1 + \lambda h_m$, $\lambda$ rational, with positive log drift under the alternatives they separate, averaged over block offsets and mixed over the countable family (\texttt{lem:block-mixture}). Symmetrizing $h_m$ gives (vii).
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3.2]{Ram26}}]
+  \label{cor:3-2}
+  \lean{Ramdas2026Complete.corollary_3_2}
+  \uses{thm:3-1}
+  Under the conditions of Theorem~\ref{thm:3-1}, the level-$\alpha$ tests can be chosen with $\mathbb E_{Q^\infty}\tau_\alpha \le A_Q + B_Q \log(1/\alpha)$.
+\end{corollary}
+
+\begin{proof}
+  \uses{lem:block-mixture}
+  The threshold tests of the mixture e-process, with the expected hitting time of a positive-drift block random walk (Wald).
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3.6]{Ram26}}]
+  \label{cor:3-6}
+  \lean{Ramdas2026Complete.corollary_3_6}
+  \uses{thm:3-1}
+  For a simple null $\{P_0\}$, the conditions of Theorem~\ref{thm:3-1} hold exactly when countably many sets $A$ with $Q(A) \ne P_0(A)$ separate every alternative, and then the one-observation scores $\pm(\mathbf 1_A - P_0(A))$ suffice.
+\end{corollary}
+
+\begin{proof}
+  A finite-block event with $Q^n(B) \ne P_0^n(B)$ gives, by approximating $B$ by finite unions of rectangles of a countable algebra, a one-dimensional marginal discrepancy; conversely the scores are certificates.
+\end{proof}
+

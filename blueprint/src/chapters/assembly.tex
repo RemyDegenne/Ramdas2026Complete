@@ -1,0 +1,81 @@
+\chapter{Countable assembly and degree-two certificates}
+\label{chap:assembly}
+
+Sections 3.2--3.4 of \cite{Ram26}: when individual testability assembles into one procedure, and when two observations suffice.
+
+\begin{proposition}[{\cite[Example 3.11]{Ram26}}]
+  \label{ex:3-11}
+  \lean{Ramdas2026Complete.example_3_11}
+  For the point masses on $[0,1]$ against the laws that are not point masses, no one-observation randomized test separates any alternative, the event $\{x_1 \ne x_2\}$ is a certificate of two observations, and the separation is not uniform: $Q_\varepsilon^2(x_1 \ne x_2) = 2\varepsilon(1-\varepsilon)$.
+\end{proposition}
+
+\begin{proof}
+  $\sup_x \varphi(x) \ge \mathbb E_Q\varphi$; the diagonal is closed; $Q^2(x_1 \ne x_2) = 1 - \sum_x Q\{x\}^2 > 0$ for non-point masses.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.14]{Ram26}}]
+  \label{prop:3-14}
+  \lean{Ramdas2026Complete.proposition_3_14}
+  \uses{thm:3-1}
+  If every alternative is separated by an admissible score and $\mathcal Q$ is Lindelöf for the topology with subbase $\{Q \mid \mathbb E_{Q^n}h > 0\}$, finite-block certificates exist.
+\end{proposition}
+
+\begin{proof}
+  The individual separating sets form an open cover; a countable subcover gives countably many certificates.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.15]{Ram26}}]
+  \label{prop:3-15}
+  \lean{Ramdas2026Complete.proposition_3_15}
+  \uses{prop:3-14}
+  On a Polish space, if every alternative is separated by a bounded continuous score, finite-block certificates exist.
+\end{proposition}
+
+\begin{proof}
+  The sets $\{Q \mid \mathbb E_{Q^n}h > 0\}$ are weakly open and the space of probability measures is second countable, hence hereditarily Lindelöf: Proposition~\ref{prop:3-14}.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 3.16]{Ram26}}]
+  \label{lem:3-16}
+  \lean{Ramdas2026Complete.lemma_3_16}
+  For a bounded measurable symmetric positive definite kernel $k$ and $r_Q = \inf_P \mathrm{MMD}_k(P, Q) > 0$, the score $r_Q^2 - k_Q$ is a two-observation certificate for $Q$, continuous when $k$ is.
+\end{lemma}
+
+\begin{proof}
+  $\mathbb E_{P^2}k_Q = \mathrm{MMD}_k^2(P,Q) \ge r_Q^2$ and $\mathbb E_{Q^2}k_Q = 0$.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.17]{Ram26}}]
+  \label{prop:3-17}
+  \lean{Ramdas2026Complete.proposition_3_17}
+  \uses{lem:3-16, thm:3-1}
+  On a countable discrete space, finite-block certificates exist exactly when every alternative is outside the $\ell^1$-closure of the null, and symmetric two-observation scores then suffice.
+\end{proposition}
+
+\begin{proof}
+  Block probabilities are $\ell^1$-continuous functions of the law, which gives the converse; the
+  forward direction builds symmetric two-observation scores from the $\ell^1$ separation of each
+  alternative and assembles them countably, the alternatives being $\ell^1$-separable.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.18]{Ram26}}]
+  \label{prop:3-18}
+  \lean{Ramdas2026Complete.proposition_3_18}
+  \uses{lem:3-16, prop:3-15}
+  On a Polish space, every law outside a weakly compact null has a bounded continuous symmetric two-observation certificate, so finite-block certificates exist against every set of alternatives outside the null.
+\end{proposition}
+
+\begin{proof}
+  Lemma~\ref{lem:3-16} with a bounded continuous characteristic kernel, whose MMD is weakly continuous and positive on the compact null; Proposition~\ref{prop:3-15}.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 3.21]{Ram26}}]
+  \label{ex:3-21}
+  \lean{Ramdas2026Complete.example_3_21}
+  On an uncountable set with the countable--cocountable $\sigma$-algebra, the measure $P_0$ that vanishes on countable sets exists, every point mass is perfectly separated from it, and yet no finite-block certificates separate all point masses.
+\end{proposition}
+
+\begin{proof}
+  Every bounded measurable function of $n$ observations is constant off $S^n$ for a countable $S$, so each test separates at most countably many point masses.
+\end{proof}
+

@@ -7,9 +7,15 @@ version: "v0.4"
 project:
   name: "Ramdas2026Complete"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A Lean 4 formalization of the main text of "A complete characterization of sequential
+    testability and change detectability in i.i.d. models" by Aaditya Ramdas (arXiv:2609.05752v2):
+    the finite-block characterization of power-one sequential testing (Theorem 3.1) and its
+    geometric, uniform and assembly forms, simultaneous attainment of the intrinsic growth rate and
+    attainable rate profiles (Theorem 3.23, Propositions 3.24–3.27), and the characterization of
+    i.i.d. change detectability under fixed-horizon and optional-horizon ARL control (Theorems 4.6
+    and 4.8). It builds on LMLExplore (and through it Statlib, LML, Tau Ceti and Mathlib), whose
+    bipolar-rate library already holds much of Section 3. Phase 1: headline statements with
+    comparator challenges; phase 2: proofs.
   authors:
     - "Remy Degenne"
   responsible_maintainers:
@@ -22,38 +28,44 @@ repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "A complete characterization of sequential testability and change detectability in i.i.d. models"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Aaditya Ramdas"
+    id: "arXiv:2609.05752v2, whose numbering the citations use"
+    type: "preprint"
+    location: "Main text, Sections 2–5; see status.scope"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv sources of v2 are in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author. Errors found in the paper are in
+      notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62L10"   # Sequential statistical analysis
+    - "62L12"   # Sequential estimation
+    - "62F03"   # Parametric hypothesis testing
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with
+    their Lean names and blueprint labels, agent-reviewed, with comparator challenges. 1 is proved
+    (Lemma 2.3, from LMLExplore). Not formalized: the remarks, Example 3.29 (it rests on Theorem 1
+    of Lalley and Nobel, an external result), and alarms with auxiliary randomization (not needed
+    for the constructions by Remark 4.13; the converses are stated for non-randomized alarms). No
+    error of the paper found at the statement check.
+  sorry_count: 45
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,11 +77,12 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["Claude Opus 5.5 (the formalizing agent), 2026-12-04"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The formalizing agent checked each headline statement against arXiv:2609.05752v2 on
+    2026-12-04 and set its relation. No human has checked them yet. Comparator checks that the
+    project proves exactly these statements.
 
 alignment:
   namespace: "Ramdas2026Complete"
@@ -80,9 +93,279 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "Ramdas2026Complete.<name>"
-      module: "Ramdas2026Complete.Ram2026.<File>"
+    - source: "lem:2-3 — Lemma 2.3"
+      lean: "Ramdas2026Complete.lemma_2_3"
+      module: "Ramdas2026Complete.Ram2026.Lemma2_3"
+      status: "proved"
+      relation: "exactMatch"
+      note: >-
+        From LMLExplore's IsEProcess.isEVar_stoppedValue_liminf.
+    - source: "thm:3-1 — Theorem 3.1"
+      lean: "Ramdas2026Complete.theorem_3_1"
+      module: "Ramdas2026Complete.Ram2026.Theorem3_1"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+      note: >-
+        The rational-level form of (v) is a separate item of the list; the supermartingale property of (viii) is stated through set integrals, for a nonnegative process.
+    - source: "cor:3-2 — Corollary 3.2"
+      lean: "Ramdas2026Complete.corollary_3_2"
+      module: "Ramdas2026Complete.Ram2026.Corollary3_2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:3-6 — Corollary 3.6"
+      lean: "Ramdas2026Complete.corollary_3_6"
+      module: "Ramdas2026Complete.Ram2026.Corollary3_6"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:3-8 — Proposition 3.8"
+      lean: "Ramdas2026Complete.proposition_3_8"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_8"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        The weak-* closed hulls are sets of functionals approximated by finite convex combinations on every finite family of bounded measurable functions, rather than subsets of the dual Banach space.
+    - source: "cor:3-9 — Corollary 3.9"
+      lean: "Ramdas2026Complete.corollary_3_9"
+      module: "Ramdas2026Complete.Ram2026.Corollary3_9"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        Same representation of the hulls as proposition_3_8.
+    - source: "prop:3-10 — Proposition 3.10"
+      lean: "Ramdas2026Complete.proposition_3_10"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_10"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The closing remark on exponential tails is not formalized.
+    - source: "ex:3-11 — Example 3.11"
+      lean: "Ramdas2026Complete.example_3_11"
+      module: "Ramdas2026Complete.Ram2026.Example3_11"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The bound on the distance of the hulls of the subfamilies is not formalized.
+    - source: "prop:3-14 — Proposition 3.14"
+      lean: "Ramdas2026Complete.proposition_3_14"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_14"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:3-15 — Proposition 3.15"
+      lean: "Ramdas2026Complete.proposition_3_15"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_15"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "lem:3-16 — Lemma 3.16"
+      lean: "Ramdas2026Complete.lemma_3_16"
+      module: "Ramdas2026Complete.Ram2026.Lemma3_16"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:3-17 — Proposition 3.17"
+      lean: "Ramdas2026Complete.proposition_3_17"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_17"
+      status: "stated"
+      relation: "exactMatch"
+      note: >-
+        Outside the l1-closure is stated as a positive l1 distance.
+    - source: "prop:3-18 — Proposition 3.18"
+      lean: "Ramdas2026Complete.proposition_3_18"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_18"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:3-21 — Example 3.21"
+      lean: "Ramdas2026Complete.example_3_21"
+      module: "Ramdas2026Complete.Ram2026.Example3_21"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "lem:3-22 — Lemma 3.22"
+      lean: "Ramdas2026Complete.lemma_3_22"
+      module: "Ramdas2026Complete.Ram2026.Lemma3_22"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:3-23 — Theorem 3.23"
+      lean: "Ramdas2026Complete.theorem_3_23"
+      module: "Ramdas2026Complete.Ram2026.Theorem3_23"
+      status: "stated"
+      relation: "exactMatch"
+      note: >-
+        Gamma is LMLExplore's bipolarRate, defined with all e-variables.
+    - source: "prop:3-24 — Proposition 3.24, (3.17)"
+      lean: "Ramdas2026Complete.proposition_3_24"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_24"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:3-24 — Proposition 3.24, (3.18)"
+      lean: "Ramdas2026Complete.proposition_3_24_sharp"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_24"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:3-24 — Proposition 3.24, converse"
+      lean: "Ramdas2026Complete.proposition_3_24_converse"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_24"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:3-25 — Proposition 3.25 (a)"
+      lean: "Ramdas2026Complete.proposition_3_25_a"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_25"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The dominated example of (a) is not formalized.
+    - source: "prop:3-25 — Proposition 3.25 (b)"
+      lean: "Ramdas2026Complete.proposition_3_25_b"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_25"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:3-25 — Proposition 3.25 (b), compact null"
+      lean: "Ramdas2026Complete.proposition_3_25_compact"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_25"
+      status: "stated"
+      relation: "hasPart"
+    - source: "cor:3-26 — Corollary 3.26"
+      lean: "Ramdas2026Complete.corollary_3_26"
+      module: "Ramdas2026Complete.Ram2026.Corollary3_26"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:3-27 — Proposition 3.27 (i)"
+      lean: "Ramdas2026Complete.proposition_3_27_i"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_27"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:3-27 — Proposition 3.27 (ii)"
+      lean: "Ramdas2026Complete.proposition_3_27_ii"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_27"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The remark that the first conclusion does not imply the second is not formalized.
+    - source: "prop:3-27 — Proposition 3.27 (iii)"
+      lean: "Ramdas2026Complete.proposition_3_27_iii"
+      module: "Ramdas2026Complete.Ram2026.Proposition3_27"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The uncountability statements at the levels rho in (rho*, 1] and d in [0, Delta*) are not formalized.
+    - source: "cor:3-28 — Corollary 3.28"
+      lean: "Ramdas2026Complete.corollary_3_28"
+      module: "Ramdas2026Complete.Ram2026.Corollary3_28"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "lem:4-2 — Lemma 4.2"
+      lean: "Ramdas2026Complete.lemma_4_2"
+      module: "Ramdas2026Complete.Ram2026.Lemma4_2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:4-5 — Proposition 4.5"
+      lean: "Ramdas2026Complete.proposition_4_5"
+      module: "Ramdas2026Complete.Ram2026.Proposition4_5"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        E-detectors are LMLExplore's IsEDetector (inequality at everywhere finite stopping times) with D_0 = 0, equivalent to the paper's notion by Lemma 4.2.
+    - source: "thm:4-6 — Theorem 4.6"
+      lean: "Ramdas2026Complete.theorem_4_6"
+      module: "Ramdas2026Complete.Ram2026.Theorem4_6"
+      status: "stated"
+      relation: "narrowMatch"
+      note: >-
+        Alarms use no auxiliary randomization (sufficient by Remark 4.13); B_Q does not depend on eta.
+    - source: "thm:4-6 — Theorem 4.6, one e-detector"
+      lean: "Ramdas2026Complete.theorem_4_6_detector"
+      module: "Ramdas2026Complete.Ram2026.Theorem4_6"
+      status: "stated"
+      relation: "hasPart"
+    - source: "prop:4-7 — Proposition 4.7"
+      lean: "Ramdas2026Complete.proposition_4_7"
+      module: "Ramdas2026Complete.Ram2026.Proposition4_7"
+      status: "stated"
+      relation: "narrowMatch"
+      note: >-
+        Non-randomized alarms.
+    - source: "prop:4-7 — Proposition 4.7, (4.25)"
+      lean: "Ramdas2026Complete.proposition_4_7_asymptotic"
+      module: "Ramdas2026Complete.Ram2026.Proposition4_7"
+      status: "stated"
+      relation: "narrowMatch"
+      note: >-
+        Non-randomized alarms.
+    - source: "thm:4-8 — Theorem 4.8"
+      lean: "Ramdas2026Complete.theorem_4_8"
+      module: "Ramdas2026Complete.Ram2026.Theorem4_8"
+      status: "stated"
+      relation: "narrowMatch"
+      note: >-
+        Non-randomized alarms.
+    - source: "cor:4-9 — Corollary 4.9"
+      lean: "Ramdas2026Complete.corollary_4_9"
+      module: "Ramdas2026Complete.Ram2026.Corollary4_9"
+      status: "stated"
+      relation: "narrowMatch"
+      note: >-
+        Non-randomized alarms.
+    - source: "cor:4-10 — Corollary 4.10, separable alternatives"
+      lean: "Ramdas2026Complete.corollary_4_10"
+      module: "Ramdas2026Complete.Ram2026.Corollary4_10"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The dominated example is not formalized.
+    - source: "cor:4-10 — Corollary 4.10, KL projection"
+      lean: "Ramdas2026Complete.corollary_4_10_klInf"
+      module: "Ramdas2026Complete.Ram2026.Corollary4_10"
+      status: "stated"
+      relation: "hasPart"
+    - source: "cor:4-15 — Corollary 4.15"
+      lean: "Ramdas2026Complete.corollary_4_15"
+      module: "Ramdas2026Complete.Ram2026.Corollary4_15"
+      status: "stated"
+      relation: "narrowMatch"
+      note: >-
+        Non-randomized alarms; O(log gamma) as a bound C (1 + log gamma) for gamma >= 1.
+    - source: "cor:4-15 — Corollary 4.15, one e-detector"
+      lean: "Ramdas2026Complete.corollary_4_15_detector"
+      module: "Ramdas2026Complete.Ram2026.Corollary4_15"
+      status: "stated"
+      relation: "hasPart"
+    - source: "cor:4-19 — Corollary 4.19"
+      lean: "Ramdas2026Complete.corollary_4_19"
+      module: "Ramdas2026Complete.Ram2026.Corollary4_19"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:4-14 — Example 4.14"
+      lean: "Ramdas2026Complete.example_4_14"
+      module: "Ramdas2026Complete.Ram2026.Example4_14"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The total-variation distance is written as sup_A (Q^n(A) - P^n(A)).
+    - source: "ex:4-18 — Example 4.18"
+      lean: "Ramdas2026Complete.example_4_18"
+      module: "Ramdas2026Complete.Ram2026.Example4_18"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:4-21 — Example 4.21"
+      lean: "Ramdas2026Complete.example_4_21"
+      module: "Ramdas2026Complete.Ram2026.Example4_21"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:5-1 — Example 5.1"
+      lean: "Ramdas2026Complete.example_5_1"
+      module: "Ramdas2026Complete.Ram2026.Example5_1"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The certificates; the detection consequence is Theorem 4.6.
+    - source: "ex:5-2 — Example 5.2"
+      lean: "Ramdas2026Complete.example_5_2"
+      module: "Ramdas2026Complete.Ram2026.Example5_2"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The certificates; the detection consequence is Theorem 4.6.
+    - source: "ex:5-3 — Example 5.3"
+      lean: "Ramdas2026Complete.example_5_3"
+      module: "Ramdas2026Complete.Ram2026.Example5_3"
+      status: "stated"
+      relation: "hasPart"
+      note: >-
+        The certificates and the expectation identity; the detection consequence is Theorem 4.6.

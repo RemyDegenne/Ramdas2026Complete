@@ -1,6 +1,7 @@
 # Ramdas2026Complete
 
-A Lean 4 formalization of *<title of the paper>* (<authors>, <venue, year>), on top of
+A Lean 4 formalization of *A complete characterization of sequential testability and change
+detectability in i.i.d. models* (Aaditya Ramdas, arXiv:2609.05752, 2026), main text, on top of
 [LMLExplore](https://github.com/LeanMachineLearning/LMLExplore), and so of
 [LML](https://github.com/LeanMachineLearning/LML), [Tau Ceti](https://github.com/TauCetiProject/TauCeti)
 and [Mathlib](https://github.com/leanprover-community/mathlib4). Made from
@@ -15,6 +16,15 @@ and [Mathlib](https://github.com/leanprover-community/mathlib4). Made from
   `formalization.yaml`; comparator challenges in `comparator/`.
 - Library-shaped material: `Ramdas2026Complete/ForLMLExplore/`, which Tau Ceti workers port to LMLExplore;
   `PAPER_ROADMAP.md` says where each item goes.
+
+## Status
+
+Phase 1 is done (2026-12-04): 46 headline statements of the main text, with comparator challenges,
+checked against the paper by the formalizing agent (no human yet). Lemma 2.3 is proved from
+LMLExplore; the others are left to phase 2. The blueprint has one chapter per area (power-one
+testing, geometry, assembly, rates, change detection, detection rates, applications), so that
+parallel rounds of `scripts/formalize.sh` work on disjoint chapters. No error of the paper was
+found at the statement check.
 
 ## Building
 

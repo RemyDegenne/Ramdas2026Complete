@@ -1,14 +1,14 @@
 {
   "Ram26": {
-    "uri": "",
+    "uri": "https://arxiv.org/abs/2609.05752",
     "citation": {
       "id": "Ram26",
       "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
+      "title": "A complete characterization of sequential testability and change detectability in i.i.d. models",
+      "author": [{"family": "Ramdas", "given": "Aaditya"}],
       "issued": {"date-parts": [[2026]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2609.05752"},
+    "version": "v2"
   }
 }

@@ -1,0 +1,45 @@
+\chapter{Fixed-block geometry and uniform testability}
+\label{chap:geometry}
+
+Section 3.1 of \cite{Ram26}: the weak-$*$ geometric form of the finite-block condition and the uniform regime.
+
+\begin{definition}[{\cite[(3.1)]{Ram26}}]
+  \label{def:block-hull}
+  \lean{Ramdas2026Complete.blockHull, Ramdas2026Complete.hullTVDist, Ramdas2026Complete.IsBlockMixture}
+  \leanok
+  The weak-$*$ closed convex hulls $\mathscr C_n$ and $\mathscr D_n(\mathcal A)$ of the block laws $P^n$, $P \in \mathcal P$, and $Q^n$, $Q \in \mathcal A$, in the dual of the bounded measurable functions of $n$ observations, and the total-variation distance $\inf_{\mu, \nu} \sup_{0 \le f \le 1}(\mu f - \nu f)$ between them. In Lean, a functional belongs to the hull when it is approximated by finite convex combinations on every finite family of bounded measurable functions.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 3.8]{Ram26}}]
+  \label{prop:3-8}
+  \lean{Ramdas2026Complete.proposition_3_8}
+  \uses{def:block-hull}
+  $\sup_{0 \le \varphi \le 1}\{\inf_{Q \in \mathcal A}\mathbb E_{Q^n}\varphi - \sup_{P}\mathbb E_{P^n}\varphi\} = d_{\mathrm{TV}}(\mathscr C_n, \mathscr D_n(\mathcal A))$, and the infimum defining the distance is attained.
+\end{proposition}
+
+\begin{proof}
+  A minimax theorem on the product of the weak-$*$ compact convex hulls and the convex set of tests, with the bilinear payoff $\nu\varphi - \mu\varphi$.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3.9]{Ram26}}]
+  \label{cor:3-9}
+  \lean{Ramdas2026Complete.corollary_3_9}
+  \uses{thm:3-1, prop:3-8}
+  The conditions of Theorem~\ref{thm:3-1} hold exactly when $\mathcal Q$ is a countable union of subfamilies $\mathcal A_m$ with $d_{\mathrm{TV}}(\mathscr C_{n_m}, \mathscr D_{n_m}(\mathcal A_m)) > 0$.
+\end{corollary}
+
+\begin{proof}
+  Split the alternatives by rational lower bounds on their gaps for each certificate; Proposition~\ref{prop:3-8} in both directions.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.10]{Ram26}}]
+  \label{prop:3-10}
+  \lean{Ramdas2026Complete.proposition_3_10}
+  \uses{prop:3-8}
+  A uniform power-size gap of one randomized test of $n$ observations, a positive distance $d_{\mathrm{TV}}(\mathscr C_n, \mathscr D_n(\mathcal Q))$, power-one tests with $\sup_Q \mathbb E_{Q^\infty}\tau_\alpha \le A + B\log(1/\alpha)$, and a level-$\alpha$ test with $\sup_Q Q^\infty(\tau > k) \to 0$ are equivalent.
+\end{proposition}
+
+\begin{proof}
+  Proposition~\ref{prop:3-8}; amplification by repetition on independent blocks and Hoeffding's inequality; the rejection events of a uniformly fast test.
+\end{proof}
+

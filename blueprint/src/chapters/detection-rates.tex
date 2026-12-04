@@ -1,0 +1,49 @@
+\chapter{Sharp detection rates}
+\label{chap:detection-rates}
+
+Section 4.3 of \cite{Ram26}: the information lower bound for detection delays and its attainment.
+
+\begin{proposition}[{\cite[Proposition 4.7]{Ram26}}]
+  \label{prop:4-7}
+  \lean{Ramdas2026Complete.proposition_4_7, Ramdas2026Complete.proposition_4_7_asymptotic}
+  \uses{def:detection, prop:3-24}
+  An alarm with $P^\infty(T \le n) \le n/\gamma$ and finite mean $\mu$ under $Q$ has $\Gamma(Q)\mu + H_{\mathrm{geom}}(\mu) \ge \log\gamma$, in particular $\Gamma(Q)\mu + \log\mu + 1 \ge \log\gamma$; hence $\liminf \mathcal J_Q(T_\gamma)/\log\gamma \ge 1/\Gamma(Q)$.
+\end{proposition}
+
+\begin{proof}
+  Renewal of the alarm after each false alarm gives a test of level $\approx 1/\gamma$ whose expected sample size is controlled by $\mu$; the data-processing inequality for the geometric number of renewals and Wald's inequality.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 4.8]{Ram26}}]
+  \label{thm:4-8}
+  \lean{Ramdas2026Complete.theorem_4_8}
+  \uses{thm:4-6, prop:4-7, thm:3-23}
+  When every alternative has a positive rate, rate recovery, a fixed-horizon valid family with $\limsup\mathcal J_Q(T_\gamma)/\log\gamma \le 1/\Gamma(Q)$, and for every $\eta$ one calibrated e-detector with $\mathcal J_Q(T_\gamma)/\log\gamma \to 1/\Gamma(Q)$ are equivalent.
+\end{theorem}
+
+\begin{proof}
+  The detector of Theorem~\ref{thm:4-6} built on the e-process of Lemma~\ref{lem:3-22}, with Proposition~\ref{prop:4-7} for the lower bound; conversely, the post-change tests of a fast family give rate recovery as in Proposition~\ref{prop:3-24}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 4.9]{Ram26}}]
+  \label{cor:4-9}
+  \lean{Ramdas2026Complete.corollary_4_9}
+  \uses{thm:4-8, prop:3-27}
+  For a profile $0 < r \le \Gamma$, domination by countably many bounded block bets, a fixed-horizon valid family with $\limsup\mathcal J_Q(T_\gamma)/\log\gamma \le 1/r(Q)$, and one calibrated e-detector with this delay are equivalent.
+\end{corollary}
+
+\begin{proof}
+  As Theorem~\ref{thm:4-8}, with Proposition~\ref{prop:3-27}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 4.10]{Ram26}}]
+  \label{cor:4-10}
+  \lean{Ramdas2026Complete.corollary_4_10, Ramdas2026Complete.corollary_4_10_klInf}
+  \uses{prop:3-25, thm:4-8}
+  For alternatives separable in total variation with positive rates, or with $\Phi$ weakly lower semicontinuous and positive on a Polish space, in particular outside a weakly compact null, one calibrated e-detector attains the sharp delay.
+\end{corollary}
+
+\begin{proof}
+  Proposition~\ref{prop:3-25} and Theorem~\ref{thm:4-8}.
+\end{proof}
+

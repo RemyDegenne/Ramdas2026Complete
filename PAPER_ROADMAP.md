@@ -1,12 +1,93 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: A complete characterization of sequential testability and change detectability in i.i.d. models
 
-Paper: RemyDegenne/Ramdas2026Complete · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 942eb2f42a39 · Refreshed 2026-12-04
 
 ## Items
 
 | Id | Item | Tag | Link | Status | Files |
 |---|---|---|---|---|---|
+| R1 | Sequential tests at a level, e-processes and their threshold tests | exists | `ProbabilityTheory.IsLevelStoppingTime` | – | |
+| R2 | The intrinsic growth rate, the KL projection and the upper bounds on growth | exists | `ProbabilityTheory.bipolarRate` | – | |
+| R3 | One e-process attaining the rate on countable and dominated classes | exists | `ProbabilityTheory.exists_attainsBipolarRate_tfae` | – | |
+| R4 | E-detectors, Shiryaev–Roberts and CUSUM | exists | `ProbabilityTheory.IsEDetector` | – | |
+| R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | todo | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean` |
+| R6 | Simultaneous attainment of the intrinsic rate: rate recovery by events and bets, sharp expected stopping times, the raw KL projection | target | EValues 6.1 | todo | `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean`, `Ram2026/Proposition3_24.lean`, `Ram2026/Corollary3_26.lean` |
+| R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | todo | `Ram2026/Lemma3_22.lean` |
+| R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | staged | S1 | todo | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
+| R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | staged | S2 | todo | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean` |
+| R10 | Countable assembly criteria and two-observation certificates | staged | S3 | todo | `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
+| R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | staged | S3 | todo | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
+| R12 | Change detectability: optional-horizon and fixed-horizon ARL validity, the Lorden delay, universality of e-detectors, the characterization by finite-block certificates | staged | S4 | todo | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean` |
+| R13 | Sharp detection rates: the information lower bound and its attainment | staged | S4 | todo | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean` |
+| R14 | Examples of assembly: two observations, the countable–cocountable obstruction | paper | | todo | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
+| R15 | Examples of detection: mean changes, vacuous ARL comparisons, ordinary ARL | paper | | todo | `Ram2026/Example4_14.lean`, `Ram2026/Example4_18.lean`, `Ram2026/Example4_21.lean` |
 
 ## Notes
 
+- R5: EValues 6.2 asks for [Ram26, Theorem 3.1] for i.i.d. data on any measurable space, with the
+  equivalent forms listed there, [Ram26, Corollary 3.2] and [Ram26, Corollary 3.6]. The port keeps
+  the paper's generality: any null and any alternatives of probability measures, the filtration
+  `Filtration.piLT`.
+- R6: EValues 6.1's "classes on which one e-process attains the rate" is [Ram26, Theorem 3.23]
+  through [EVR26, Note 55]; LMLExplore has (ii) ⇔ (iii) almost surely
+  (`exists_attainsBipolarRate_tfae`). The port adds the event form (i) through the one-sided
+  binary divergence, the convergence in expectation and the cash reserve.
+- R7: the block-bet construction of `BipolarRate/AttainsRate.lean` (`familyBet` and its lemmas) is
+  private; [Ram26, Lemma 3.22] needs it public, with `E_n ≥ 1/2`, finiteness everywhere and the
+  explicit bound (3.11) on the expected sample size.
+- Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
+  parallel rounds of `formalize.sh` claim disjoint items.
+
 ## Proposed targets
+
+### S1. Rate recovery beyond domination and attainable rate profiles
+
+For i.i.d. data on any measurable space and any null, prove that countable rate recovery holds for
+alternatives separable in total variation, with no condition on the null, and on a Polish space
+for alternatives at which the KL projection is weakly lower semicontinuous, where `Γ = Φ`
+[Ram26, Proposition 3.25]; characterize the attainable lower rate profiles of cash-hedged
+e-processes by countable families of bounded block bets, their closure under countable suprema,
+the uncountability of the deficits of an unattainable oracle profile and the attainment of the
+best worst-case relative and additive rates [Ram26, Proposition 3.27], and their expected-sample-
+size form [Ram26, Corollary 3.28].
+
+- [Ram26] A. Ramdas, *A complete characterization of sequential testability and change
+  detectability in i.i.d. models*, arXiv:2609.05752v2.
+
+### S2. Fixed-block geometry of sequential testability
+
+Define the weak-* closed convex hulls of the block laws of a null and of a set of alternatives in
+the dual of the bounded measurable functions of `n` observations, prove the minimax identity
+between the best uniform power-size gap of a randomized test and their total-variation distance
+[Ram26, Proposition 3.8; LRR26], the geometric characterization of power-one testing by a
+countable cover [Ram26, Corollary 3.9], and the equivalent forms of uniform sequential
+testability [Ram26, Proposition 3.10].
+
+- [Ram26] as above.
+- [LRR26] M. Larsson, J. Ruf and A. Ramdas, the unrestricted fixed-sample closure theorem, as
+  cited by [Ram26].
+
+### S3. Countable assembly and two-observation certificates
+
+Prove the Lindelöf assembly criterion and its consequence for bounded continuous certificates on
+Polish spaces [Ram26, Propositions 3.14, 3.15], the kernel certificate of two observations for a
+bounded positive definite kernel [Ram26, Lemma 3.16], the characterization on countable discrete
+spaces [Ram26, Proposition 3.17] and the degree-two certificates outside a weakly compact null
+[Ram26, Proposition 3.18]; and the universal sequential goodness-of-fit, two-sample and
+independence certificates on countably generated spaces [Ram26, Examples 5.1–5.3].
+
+- [Ram26] as above.
+
+### S4. Change detectability under ARL control
+
+On top of the e-detectors of EValues 9.3, define optional-horizon and fixed-horizon ARL validity
+and the robust Lorden delay; prove that optional-horizon validity at a scale is exactly
+e-detector representability [Ram26, Proposition 4.5], that i.i.d. change detectability with delay
+`o(γ)` under fixed-horizon validity is characterized by finite-block certificates, with one
+calibrated e-detector attaining delay `O_Q(log γ)` [Ram26, Theorem 4.6, Corollaries 4.15, 4.19],
+the information lower bound for detection delays [Ram26, Proposition 4.7], and its attainment
+exactly under countable rate recovery [Ram26, Theorem 4.8, Corollaries 4.9, 4.10].
+
+- [Ram26] as above.
+- [SRR24] J. Shin, A. Ramdas and A. Rinaldo, *E-detectors: a nonparametric framework for sequential
+  change detection*, as cited by EValues 9.3.

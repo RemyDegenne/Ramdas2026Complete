@@ -1,0 +1,103 @@
+\chapter{Change detection}
+\label{chap:detection}
+
+Section 4 of \cite{Ram26}, qualitative part: e-detectors, the two validity notions, and the characterization of change detectability by finite-block certificates.
+
+\begin{definition}[{\cite[Definitions 4.1, 4.3, 4.4, (4.6), (4.7)]{Ram26}}]
+  \label{def:detection}
+  \lean{Ramdas2026Complete.robustARL, Ramdas2026Complete.IsAlarmTime, Ramdas2026Complete.IsOptionallyARLValid, Ramdas2026Complete.IsFixedHorizonARLValid, Ramdas2026Complete.lordenDelay, Ramdas2026Complete.IsCalibratedARL}
+  \leanok
+  Alarm times, the robust average run length $\inf_P \mathbb E_{P^\infty}T$, optional-horizon validity $P^\infty(T \le \sigma) \le \mathbb E_{P^\infty}\sigma / \gamma$ for every stopping time $\sigma$, fixed-horizon validity ($\mathrm{ARL} \ge \gamma$ and $P^\infty(T \le n) \le n/\gamma$), the robust Lorden delay $\mathcal J_Q(T)$, and calibrated average run lengths in $[\gamma, (1+\eta)\gamma + 1]$. E-detectors are LMLExplore's \texttt{IsEDetector}. Alarms use no auxiliary randomization: by \cite[Remark 4.13]{Ram26} the deterministic clock suffices for the constructions.
+\end{definition}
+
+\begin{lemma}[{\cite[Lemma 4.2]{Ram26}}]
+  \label{lem:4-2}
+  \lean{Ramdas2026Complete.lemma_4_2}
+  \uses{def:detection}
+  A nonnegative adapted process with $\mathbb E D_\sigma \le \mathbb E\sigma$ at bounded stopping times satisfies it at every stopping time, with $D_\infty = \liminf_t D_t$.
+\end{lemma}
+
+\begin{proof}
+  Fatou's lemma along $\tau \wedge n$ and monotone convergence.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 4.5]{Ram26}}]
+  \label{prop:4-5}
+  \lean{Ramdas2026Complete.proposition_4_5}
+  \uses{def:detection}
+  An alarm time is optionally ARL-valid at scale $\gamma$ exactly when it is the threshold rule at $\gamma$ of an e-detector, and $\gamma\mathbf 1\{T \le t\}$ is one.
+\end{proposition}
+
+\begin{proof}
+  Optional stopping of the e-detector inequality at $\sigma \wedge T$; conversely, check the inequality for the canonical witness.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 4.6]{Ram26}}]
+  \label{thm:4-6}
+  \lean{Ramdas2026Complete.theorem_4_6, Ramdas2026Complete.theorem_4_6_detector}
+  \uses{thm:3-1, prop:4-5}
+  Finite-block certificates exist exactly when calibrated optionally ARL-valid families with delay $O_Q(\log\gamma)$ exist for every $\eta > 0$, exactly when a fixed-horizon ARL-valid family has delay $o(\gamma)$, exactly when one has delay below $\gamma/2$ at one scale for every alternative; the families can be the threshold families of one e-detector, with delays eventually below the average run length.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:block-mixture, lem:restart}
+  Shiryaev--Roberts-type restarts of the mixture e-process of Theorem~\ref{thm:3-1} at sparse times, combined with a calibration clock, give the detector; the hitting time of a positive-drift random walk bounds the delay. Conversely, an alarm with small delay yields, after any changepoint, a test whose rejection events are finite-block certificates.
+\end{proof}
+
+\begin{proposition}[{\cite[Corollary 4.15]{Ram26}}]
+  \label{cor:4-15}
+  \lean{Ramdas2026Complete.corollary_4_15, Ramdas2026Complete.corollary_4_15_detector}
+  \uses{thm:4-6, prop:3-10}
+  A uniform power-size gap of one randomized block test, uniform $O(\log\gamma)$ delay of calibrated optionally valid families, and uniform $o(\gamma)$ delay of a fixed-horizon valid family are equivalent; one e-detector then works, with a common scale from which delays are below the average run length.
+\end{proposition}
+
+\begin{proof}
+  As Theorem~\ref{thm:4-6}, with the single uniformly separating factor of Proposition~\ref{prop:3-10}.
+\end{proof}
+
+\begin{proposition}[{\cite[Corollary 4.19]{Ram26}}]
+  \label{cor:4-19}
+  \lean{Ramdas2026Complete.corollary_4_19}
+  \uses{thm:4-6}
+  Certificates with null probability zero give calibrated detectors with delay bounded uniformly in the scale.
+\end{proposition}
+
+\begin{proof}
+  The sure-certificate factors make the restarted detector reach any threshold at the first block where the event occurs.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 4.14]{Ram26}}]
+  \label{ex:4-14}
+  \lean{Ramdas2026Complete.example_4_14}
+  \uses{thm:4-6, cor:4-15}
+  One-sided mean changes on $[0,1]$: the score $x - m$ separates every alternative, the bets $1 + \lambda(x - m)$ have log drift at least $3\delta_Q^2/16$, giving delays $C_{Q,\eta} + C\delta_Q^{-2}\log\gamma$, uniform $C_\eta\Delta^{-2}(1+\log\gamma)$ on the alternatives with mean at least $m + \Delta$, and no uniform bound over all alternatives.
+\end{proposition}
+
+\begin{proof}
+  $\log(1+u) \ge u - u^2$ for $|u| \le 1/2$; the hitting-time bound (4.18); $Q_\varepsilon^n$ and $\delta_m^n$ differ only off the all-$m$ point.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 4.18]{Ram26}}]
+  \label{ex:4-18}
+  \lean{Ramdas2026Complete.example_4_18}
+  \uses{def:detection}
+  For the point masses on $[0,1]$, the alarm at the first change of value never rings under the null and has delay at most $2/\beta_Q$ under every alternative that is not a point mass.
+\end{proposition}
+
+\begin{proof}
+  Inspect disjoint pairs of post-change observations: independent Bernoulli($\beta_Q$) trials.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 4.21]{Ram26}}]
+  \label{ex:4-21}
+  \lean{Ramdas2026Complete.example_4_21}
+  \uses{def:detection}
+  On $[0,1] \times \{0,1\}^{\mathbb N}$, an alternative with $\Gamma(Q) = 0$ admits an alarm family with every null average run length in $[\gamma, \gamma+2)$ and delay at most $2$: ordinary ARL control does not characterize testability.
+\end{proposition}
+
+\begin{proof}
+  The paper's explicit construction of the alarm family. For $\Gamma(Q) = 0$: every event of $n$
+  observations is approximated, under $Q^n$, by events that depend on finitely many bits, on which
+  $P_k^n$ and $Q^n$ agree once $k$ exceeds those bits.
+\end{proof}
+
