@@ -89,15 +89,31 @@ Section 3.1 of \cite{Ram26}: the weak-$*$ geometric form of the finite-block con
   The left side is at most the distance by Lemma~\ref{lem:geom-weak-duality}, and the pair of Lemma~\ref{lem:geom-existence} is at distance at most the left side. The paper applies Fan's minimax theorem on the product of the weak-$*$ compact hulls; the proof here reduces to finitely many tests and Sion's theorem on a simplex.
 \end{proof}
 
+\begin{lemma}[Subfamilies at positive distance]
+  \label{lem:geom-cover}
+  \lean{Ramdas2026Complete.exists_cover_hullTVDist_pos_of_testSize_lt}
+  \leanok
+  \uses{lem:geom-3-10-i-ii}
+  For a nonempty null and nonempty alternatives, if every $Q \in \mathcal Q$ has $\mathbb E_{Q^{n_m}}\varphi_m > \sup_P \mathbb E_{P^{n_m}}\varphi_m$ for one of countably many randomized tests $\varphi_m$ of $n_m$ observations, then $\mathcal Q$ is a countable union of nonempty subfamilies $\mathcal A_k$ with $d_{\mathrm{TV}}(\mathscr C_{n'_k}, \mathscr D_{n'_k}(\mathcal A_k)) > 0$, each $n'_k$ among the $n_m$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For each $m$ and each rational $r$ above the size of $\varphi_m$, let $\mathcal A_{m, r}$ be the set of the alternatives with $\mathbb E_{Q^{n_m}}\varphi_m > r$. Every alternative lies in one of them, since a rational lies between the size and the power. On $\mathcal A_{m, r}$ the test $\varphi_m$ has a uniform gap, so the hulls are at positive distance by Lemma~\ref{lem:geom-3-10-i-ii}. The nonempty ones are countably many.
+\end{proof}
+
 \begin{corollary}[{\cite[Corollary 3.9]{Ram26}}]
   \label{cor:3-9}
   \lean{Ramdas2026Complete.corollary_3_9}
+  \leanok
   \uses{thm:3-1, prop:3-8}
   The conditions of Theorem~\ref{thm:3-1} hold exactly when $\mathcal Q$ is a countable union of subfamilies $\mathcal A_m$ with $d_{\mathrm{TV}}(\mathscr C_{n_m}, \mathscr D_{n_m}(\mathcal A_m)) > 0$.
 \end{corollary}
 
 \begin{proof}
-  Split the alternatives by rational lower bounds on their gaps for each certificate; Proposition~\ref{prop:3-8} in both directions.
+  \leanok
+  \uses{thm:3-1, lem:geom-cover, lem:geom-3-10-i-ii}
+  Both directions go through condition (vi) of Theorem~\ref{thm:3-1}, countably many randomized tests, each with power above its size at some alternative. Lemma~\ref{lem:geom-cover} gives the subfamilies. Conversely, by Lemma~\ref{lem:geom-3-10-i-ii} (Proposition~\ref{prop:3-8}), each $\mathcal A_m$ has a randomized test with a uniform gap, and these tests give (vi).
 \end{proof}
 
 \begin{lemma}[Block tests uniform over the alternatives]
