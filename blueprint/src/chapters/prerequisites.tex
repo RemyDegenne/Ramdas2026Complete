@@ -79,10 +79,13 @@ Library-shaped material the paper needs beyond LMLExplore, at the generality of 
 
 \begin{lemma}[Restarted e-processes]
   \label{lem:restart}
-  Shiryaev--Roberts sums of e-processes restarted at every time are e-detectors (LMLExplore's \texttt{isEDetector\_shiryaevRoberts}); restarting only at sparse times and adding a calibration clock keeps the e-detector inequality.
+  \lean{ProbabilityTheory.isEDetector_shiryaevRoberts, ProbabilityTheory.convex_isEDetector, ProbabilityTheory.isEDetector_natCast, ProbabilityTheory.calibrateDetector, ProbabilityTheory.IsEDetector.calibrateDetector}
+  \leanok
+  For e-processes $\Lambda^j$ from each time $j$, for a filtration and a null, the Shiryaev--Roberts process $D_t = \sum_{j<t}\Lambda^j_t$ is an e-detector. The clock $t \mapsto t$ is an e-detector, and e-detectors form a convex set: for $\rho \le 1$, the calibrated process $(1-\rho)D_t + \rho t$ of an e-detector $D$ is an e-detector.
 \end{lemma}
 
 \begin{proof}
-  Optional stopping of each restarted component (LMLExplore's \texttt{IsEProcessFrom}).
+  \leanok
+  Optional stopping of each restarted component on $\{\sigma > j\}$ (LMLExplore's \texttt{IsEProcessFrom}), summed over $j$ by Tonelli's theorem: $\mathbb E D_\sigma \le \sum_j P(\sigma > j) = \mathbb E\sigma$. The clock has expectation $\mathbb E\sigma$ at every stopping time $\sigma$, and the e-detector inequality is linear. The Shiryaev--Roberts part and the convexity are LMLExplore's. The components restarted only at sparse times, the ends of the blocks after the change time in \cite[(4.12)]{Ram26}, are e-processes from the change time by Lemma~\ref{lem:detection-restart}; the deterministic clock replaces the exponential clock of \cite[(4.15)]{Ram26}, as \cite[Remark 4.13]{Ram26} allows.
 \end{proof}
 

@@ -78,15 +78,15 @@ Section 4 of \cite{Ram26}, qualitative part: e-detectors, the two validity notio
 
 \begin{lemma}[Calibration]
   \label{lem:detection-calibration}
-  \lean{ProbabilityTheory.calibrateDetector, ProbabilityTheory.isEDetector_natCast, ProbabilityTheory.IsEDetector.calibrateDetector, ProbabilityTheory.hittingAfter_calibrateDetector_le_of_le_mul, ProbabilityTheory.hittingAfter_calibrateDetector_le_of_le, Ramdas2026Complete.calibratedDetector, Ramdas2026Complete.isEDetector_calibratedDetector, Ramdas2026Complete.calibratedDetector_zero, Ramdas2026Complete.hittingAfter_calibratedDetector_le, Ramdas2026Complete.isCalibratedARL_calibratedDetector, Ramdas2026Complete.lintegral_hittingAfter_calibratedDetector_ne_top}
+  \lean{ProbabilityTheory.hittingAfter_calibrateDetector_le_of_le_mul, ProbabilityTheory.hittingAfter_calibrateDetector_le_of_le, Ramdas2026Complete.calibratedDetector, Ramdas2026Complete.isEDetector_calibratedDetector, Ramdas2026Complete.calibratedDetector_zero, Ramdas2026Complete.hittingAfter_calibratedDetector_le, Ramdas2026Complete.isCalibratedARL_calibratedDetector, Ramdas2026Complete.lintegral_hittingAfter_calibratedDetector_ne_top}
   \leanok
-  \uses{lem:detection-restart, lem:detection-threshold}
+  \uses{lem:restart, lem:detection-restart, lem:detection-threshold}
   For $\rho = 1/(1+\eta)$, the process $(1-\rho)D_t + \rho t$ is an e-detector whose threshold rule at $\gamma \ge 1$ rings by the time $\lceil(1+\eta)\gamma\rceil$, so that its null average run lengths lie in $[\gamma, (1+\eta)\gamma + 1]$.
 \end{lemma}
 
 \begin{proof}
   \leanok
-  The clock $t$ is an e-detector and e-detectors form a convex set; the deterministic clock replaces the exponential clock of \cite{Ram26}, as \cite[Remark 4.13]{Ram26} allows. The lower bound is Lemma~\ref{lem:detection-threshold}.
+  The clock $t$ is an e-detector and e-detectors form a convex set (Lemma~\ref{lem:restart}); the deterministic clock replaces the exponential clock of \cite{Ram26}, as \cite[Remark 4.13]{Ram26} allows. The lower bound is Lemma~\ref{lem:detection-threshold}.
 \end{proof}
 
 \begin{lemma}[Detection delay]
