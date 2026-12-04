@@ -32,7 +32,8 @@ frozen Lean statement missed (`notes/statement-corrections.md`). The change-dete
 Proposition 4.5, Theorem 4.6, Corollaries 4.15 and 4.19, Examples 4.14, 4.18 and 4.21) is proved,
 with a calibrated restarted block-bet e-detector and the deterministic clock of Remark 4.13
 (`notes/detection.md`). Theorem 4.8, the sharp detection rates, is proved, its converse through
-bets on restarted alarms (`notes/detection-rates.md`). The others are left to phase 2. The
+bets on restarted alarms, and so are Corollaries 4.9 and 4.10 (`notes/detection-rates.md`). The
+others are left to phase 2. The
 design decisions of power-one testing are in `notes/power-one.md`. The blueprint has one chapter
 per area (power-one
 testing, geometry, assembly, rates, change detection, detection rates, applications), so that

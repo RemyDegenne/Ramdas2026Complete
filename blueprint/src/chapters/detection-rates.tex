@@ -94,28 +94,28 @@ Section 4.3 of \cite{Ram26}: the information lower bound for detection delays an
 
 \begin{lemma}[{\cite[proof of Theorem 4.8, (ii) $\Rightarrow$ (i)]{Ram26}}]
   \label{lem:4-8-recovery}
-  \lean{Ramdas2026Complete.tendsto_renewal_bound, Ramdas2026Complete.log_sub_log_sub_one_div_le, Ramdas2026Complete.tendsto_log_add_two_add_one_div, Ramdas2026Complete.hasRateRecovery_empty, Ramdas2026Complete.hasRateRecovery_of_limsup_le}
+  \lean{Ramdas2026Complete.tendsto_renewal_bound, Ramdas2026Complete.log_sub_log_sub_one_div_le, Ramdas2026Complete.tendsto_log_add_two_add_one_div, Ramdas2026Complete.hasRateRecovery_empty, Ramdas2026Complete.exists_isBoundedBet_le_iSup_of_limsup_le, Ramdas2026Complete.hasRateRecovery_of_limsup_le}
   \leanok
   \uses{lem:restarted-alarm-bet, prop:4-7}
-  If $\Gamma(Q) > 0$ for every $Q \in \mathcal Q$ and a fixed-horizon ARL-valid family has $\limsup \mathcal J_Q(T_\gamma)/\log\gamma \le 1/\Gamma(Q)$, then countable rate recovery holds.
+  Let $r$ be a profile with $r(Q) > 0$ for every $Q \in \mathcal Q$. If a fixed-horizon ARL-valid family has $\limsup \mathcal J_Q(T_\gamma)/\log\gamma \le 1/r(Q)$ for every $Q \in \mathcal Q$, then countably many bounded block bets $g_j$ on $m_j$ observations have $r(Q) \le \sup_j \mathbb E_{Q^{m_j}}\log g_j / m_j$ on $\mathcal Q$. For $r = \Gamma$, countable rate recovery holds.
 \end{lemma}
 
 \begin{proof}
   \leanok
-  The bets of Lemma~\ref{lem:restarted-alarm-bet} for the alarms $T_k$ at the integer scales $k$, all $q \ge 2$ and $n \ge 1$, form a countable family. As $n \to \infty$ they reach $\log(k/q)/\mu_k + \log((q - 1)/q)$, which is at least $(\log k - \log(\mu_k + 2) - 1)/\mu_k$ for $q = \lceil\mu_k\rceil + 1$, as in (4.24). For $0 < b_1 < b_2 < \Gamma(Q)$ and $k$ large, $\mu_k \le \mathcal J_Q(T_k) \le \log k/b_2$, and the bound exceeds $b_1$. Against the empty null, the constant bets $e^j$ recover $\Gamma = \infty$. Unlike \cite{Ram26}, the proof needs no law of large numbers for the run lengths: the bet pays per completed run, and Wald's identity bounds the expected number of runs.
+  The bets of Lemma~\ref{lem:restarted-alarm-bet} for the alarms $T_k$ at the integer scales $k$, all $q \ge 2$ and $n \ge 1$, form a countable family. As $n \to \infty$ they reach $\log(k/q)/\mu_k + \log((q - 1)/q)$, which is at least $(\log k - \log(\mu_k + 2) - 1)/\mu_k$ for $q = \lceil\mu_k\rceil + 1$, as in (4.24). For $0 < b_1 < b_2 < r(Q)$ and $k$ large, $\mu_k \le \mathcal J_Q(T_k) \le \log k/b_2$, and the bound exceeds $b_1$. Against the empty null, the constant bets $e^j$ recover $\Gamma = \infty$. For $r = \Gamma$, no bounded block bet exceeds $\Gamma$, by (3.6). Unlike \cite{Ram26}, the proof needs no law of large numbers for the run lengths: the bet pays per completed run, and Wald's identity bounds the expected number of runs.
 \end{proof}
 
 \begin{lemma}[{\cite[proof of Theorem 4.8, (i) $\Rightarrow$ (iii)]{Ram26}}]
   \label{lem:4-8-detector}
-  \lean{Ramdas2026Complete.limsup_div_log_le_of_le_add_mul_log, Ramdas2026Complete.exists_detector_of_hasRateRecovery}
+  \lean{Ramdas2026Complete.limsup_div_log_le_of_le_add_mul_log, Ramdas2026Complete.exists_detector_of_le_iSup, Ramdas2026Complete.exists_detector_of_hasRateRecovery}
   \leanok
   \uses{thm:4-6}
-  Under countable rate recovery, for every $\eta > 0$, the calibrated restarted e-detector of the recovering bets is optionally ARL-valid, has calibrated average run lengths and $\limsup \mathcal J_Q(T_\gamma)/\log\gamma \le 1/\Gamma(Q)$.
+  Let countably many bounded block bets $g_j$ on $m_j$ observations have $r(Q) \le \sup_j \mathbb E_{Q^{m_j}}\log g_j / m_j$ for every $Q \in \mathcal Q$. For every $\eta > 0$, the calibrated restarted e-detector of these bets is optionally ARL-valid, has calibrated average run lengths and $\limsup \mathcal J_Q(T_\gamma)/\log\gamma \le 1/r(Q)$. In particular, under countable rate recovery, this holds with $r = \Gamma$.
 \end{lemma}
 
 \begin{proof}
   \leanok
-  The construction of Theorem~\ref{thm:4-6} with the recovering bets: a bet of positive mean $a$ under $Q$ on $m$ observations gives $\mathcal J_Q(T_\gamma) \le (m/a)\log\gamma + O(1)$ by Wald's identity, and $\Gamma(Q) = \sup m/a$ over the recovering bets.
+  The construction of Theorem~\ref{thm:4-6} with the recovering bets: a bet of positive mean $a$ under $Q$ on $m$ observations gives $\mathcal J_Q(T_\gamma) \le (m/a)\log\gamma + O(1)$ by Wald's identity, and $r(Q) \le \sup a/m$ over the bets.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 4.8]{Ram26}}]
@@ -134,22 +134,38 @@ Section 4.3 of \cite{Ram26}: the information lower bound for detection delays an
 \begin{corollary}[{\cite[Corollary 4.9]{Ram26}}]
   \label{cor:4-9}
   \lean{Ramdas2026Complete.corollary_4_9}
-  \uses{thm:4-8, prop:3-27}
+  \leanok
+  \uses{lem:4-8-detector, lem:4-8-recovery}
   For a profile $0 < r \le \Gamma$, domination by countably many bounded block bets, a fixed-horizon valid family with $\limsup\mathcal J_Q(T_\gamma)/\log\gamma \le 1/r(Q)$, and one calibrated e-detector with this delay are equivalent.
 \end{corollary}
 
 \begin{proof}
-  As Theorem~\ref{thm:4-8}, with Proposition~\ref{prop:3-27}.
+  \leanok
+  As Theorem~\ref{thm:4-8}, with $r$ in place of $\Gamma$: (i) $\Rightarrow$ (iii) is Lemma~\ref{lem:4-8-detector}, (iii) $\Rightarrow$ (ii) holds since optional validity with $\gamma \le \mathrm{ARL}$ gives fixed-horizon validity, and (ii) $\Rightarrow$ (i) is Lemma~\ref{lem:4-8-recovery}. The proof does not use $r \le \Gamma$.
+\end{proof}
+
+\begin{lemma}[{The KL projection outside a weakly compact null}]
+  \label{lem:klInf-pos-compact}
+  \lean{ProbabilityTheory.klInf_pos_of_isCompact}
+  \leanok
+  On a pseudo-metrizable space with its Borel $\sigma$-algebra, if the null $\mathcal P$ is weakly compact, then $\Phi(Q) = \inf_{P \in \mathcal P} \mathrm{KL}(Q, P) > 0$ for every probability measure $Q \notin \mathcal P$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The relative entropy $P \mapsto \mathrm{KL}(Q, P)$ is weakly lower semicontinuous, so it attains its infimum on the compact set $\mathcal P$, when nonempty, at some $P_0 \ne Q$, and $\mathrm{KL}(Q, P_0) > 0$. For the empty null, $\Phi = \infty$.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 4.10]{Ram26}}]
   \label{cor:4-10}
   \lean{Ramdas2026Complete.corollary_4_10, Ramdas2026Complete.corollary_4_10_klInf}
-  \uses{prop:3-25, thm:4-8}
+  \leanok
+  \uses{prop:3-25, thm:4-8, lem:klInf-pos-compact}
   For alternatives separable in total variation with positive rates, or with $\Phi$ weakly lower semicontinuous and positive on a Polish space, in particular outside a weakly compact null, one calibrated e-detector attains the sharp delay.
 \end{corollary}
 
 \begin{proof}
-  Proposition~\ref{prop:3-25} and Theorem~\ref{thm:4-8}.
+  \leanok
+  Proposition~\ref{prop:3-25} gives countable rate recovery, and $\Gamma = \Phi$ in the second case; outside a weakly compact null, $\Phi > 0$ by Lemma~\ref{lem:klInf-pos-compact}. Then Theorem~\ref{thm:4-8}, (i) $\Rightarrow$ (iii).
 \end{proof}
 

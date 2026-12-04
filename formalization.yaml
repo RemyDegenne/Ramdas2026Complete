@@ -54,7 +54,7 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 41 are proved (Lemma
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 44 are proved (Lemma
     2.3, from LMLExplore; Theorem 3.1 with Corollaries 3.2 and 3.6; Examples 5.1, 5.2 and 5.3,
     the last two through Theorem 3.1, condition (vi) to (iv); Propositions 3.8 and 3.10 and
     Corollary 3.9, through Theorem 3.1, condition (vi); the
@@ -65,7 +65,8 @@ status:
     change-detection chapter: Lemma 4.2, Proposition 4.5, Theorem 4.6
     and its one-detector form, Corollaries 4.15 (both parts) and 4.19, Examples 4.14, 4.18 and
     4.21, with the deterministic calibration clock of Remark 4.13; Theorem 4.8, its converse
-    through bets on restarted alarms and Wald's identity instead of the law of large numbers)
+    through bets on restarted alarms and Wald's identity instead of the law of large numbers;
+    Corollary 4.9, as Theorem 4.8 for a rate profile, and Corollary 4.10, both parts)
     (2026-12-04). Proposition 3.24
     (3.17) was blocked: its frozen Lean statement omitted the paper's tau >= 1 and failed for the
     empty null; on 2026-12-04 the user decided to add the hypothesis
@@ -73,7 +74,7 @@ status:
     Nobel, an external result), and alarms with auxiliary randomization (not needed for the
     constructions by Remark 4.13; the converses are stated for non-randomized alarms). No error of
     the paper found at the statement check.
-  sorry_count: 5
+  sorry_count: 2
   sorry_in_definitions: 0
 
 automation:
@@ -319,21 +320,21 @@ alignment:
     - source: "cor:4-9 — Corollary 4.9"
       lean: "Ramdas2026Complete.corollary_4_9"
       module: "Ramdas2026Complete.Ram2026.Corollary4_9"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       note: >-
-        Non-randomized alarms.
+        Non-randomized alarms. The proof does not use r <= Gamma.
     - source: "cor:4-10 — Corollary 4.10, separable alternatives"
       lean: "Ramdas2026Complete.corollary_4_10"
       module: "Ramdas2026Complete.Ram2026.Corollary4_10"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The dominated example is not formalized.
     - source: "cor:4-10 — Corollary 4.10, KL projection"
       lean: "Ramdas2026Complete.corollary_4_10_klInf"
       module: "Ramdas2026Complete.Ram2026.Corollary4_10"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
     - source: "cor:4-15 — Corollary 4.15"
       lean: "Ramdas2026Complete.corollary_4_15"

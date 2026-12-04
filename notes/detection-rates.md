@@ -69,3 +69,22 @@ wait for Theorem 4.6 (chap:detection) and for Theorem 3.23, Propositions 3.25 an
   hypothesis `Γ(Q) > 0` is used only in (ii) ⇒ (i).
 - **Degenerate cases.** An empty observation space has no alternative; against the empty null,
   `Γ = ∞` and the constant bets `e^j` recover it (`Ramdas2026Complete.hasRateRecovery_empty`).
+
+## Corollaries 4.9 and 4.10 (round of 2026-12-04, slot 1)
+
+- **Corollary 4.9 is Theorem 4.8 for a profile.** The two halves of the proof of Theorem 4.8 are
+  now stated for a profile `r` in place of `Γ`: `Ramdas2026Complete.exists_detector_of_le_iSup`
+  (bets whose rates dominate `r` give a calibrated detector with delay `(1 + o(1)) log γ / r(Q)`)
+  and `Ramdas2026Complete.exists_isBoundedBet_le_iSup_of_limsup_le` (a fixed-horizon valid family
+  with this delay gives such bets, by the restarted alarm bets). The Theorem 4.8 forms are
+  one-line specializations, with `Γ ≥ sup` of the bets by (3.6) for rate recovery. The paper
+  proves Corollary 4.9 "as Theorem 4.8, with Proposition 3.27"; the Lean proof does not use
+  Proposition 3.27, nor the hypothesis `r ≤ Γ` of the statement (which makes the delay bound sharp
+  by Proposition 4.7, but is not needed for the equivalences).
+- **Corollary 4.10** is Proposition 3.25 (rate recovery, and `Γ = Φ` on a Polish space) and
+  Theorem 4.8, (i) ⇒ (iii). The case of a weakly compact null disjoint from `𝒬` needs `Φ > 0` on
+  `𝒬`: `ProbabilityTheory.klInf_pos_of_isCompact`
+  (`ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean`), since the lower semicontinuous
+  `P ↦ KL(Q, P)` attains its infimum on the compact null at some `P₀ ≠ Q`. A port puts it in
+  LMLExplore's `EValues/BipolarRate/WeakSemicontinuity.lean`, next to
+  `lowerSemicontinuous_klInf_of_isCompact`.

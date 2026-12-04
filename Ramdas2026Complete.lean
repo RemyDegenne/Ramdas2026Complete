@@ -3,6 +3,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import Ramdas2026Complete.ForLMLExplore.EValues.BipolarRate.FamilyBet
 public import Ramdas2026Complete.ForLMLExplore.EValues.BipolarRate.OffsetBlockBet
 public import Ramdas2026Complete.ForLMLExplore.EValues.BipolarRate.WeakNeighbourhood
+public import Ramdas2026Complete.ForLMLExplore.EValues.BipolarRate.WeakSemicontinuity
 public import Ramdas2026Complete.ForLMLExplore.EValues.BlockTest
 public import Ramdas2026Complete.ForLMLExplore.EValues.Detection.Basic
 public import Ramdas2026Complete.ForLMLExplore.EValues.Detection.BlockRestart

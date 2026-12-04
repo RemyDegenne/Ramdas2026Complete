@@ -25,9 +25,15 @@ exactly when, for every `η > 0`, one e-detector with calibrated average run len
 
 ## Main statements
 
+* `Ramdas2026Complete.exists_detector_of_le_iSup`: the calibrated detector of countably many bets
+  whose rates dominate a profile `r` has delay at most `(1 + o(1)) log γ / r(Q)`
+  [Ram26, proof of Corollary 4.9].
 * `Ramdas2026Complete.exists_detector_of_hasRateRecovery`: the calibrated detector of a
   rate-recovering family has delay at most `(1 + o(1)) log γ / Γ(Q)` [Ram26, proof of Theorem 4.8,
   (i) ⇒ (iii)].
+* `Ramdas2026Complete.exists_isBoundedBet_le_iSup_of_limsup_le`: a fixed-horizon ARL-valid family
+  with delay at most `(1 + o(1)) log γ / r(Q)` gives countably many bets whose rates dominate `r`
+  [Ram26, proof of Corollary 4.9].
 * `Ramdas2026Complete.hasRateRecovery_of_limsup_le`: a fixed-horizon ARL-valid family with delay
   at most `(1 + o(1)) log γ / Γ(Q)` gives rate recovery [Ram26, proof of Theorem 4.8,
   (ii) ⇒ (i)].
@@ -81,16 +87,21 @@ lemma limsup_div_log_le_of_le_add_mul_log {f : ℝ → ℝ≥0∞} {A B : ℝ}
     exact ENNReal.div_le_div_right (h γ hγ1) _
   _ = ENNReal.ofReal B := (ENNReal.tendsto_ofReal hlim).limsup_eq
 
-/-- **The calibrated detector of a rate-recovering family** [Ram26, proof of Theorem 4.8,
-(i) ⇒ (iii)]: under countable rate recovery by the bets `g j`, for every `η > 0`, the calibrated
-restarted e-detector of the bets with the weights `2⁻¹ ^ (j + 1)` has an optionally ARL-valid
-threshold family with calibrated average run lengths and
-`limsup_γ J_Q(T_γ) / log γ ≤ 1 / Γ(Q)` for every `Q ∈ 𝒬`: each bet `g j` of positive mean
-`a_j` under `Q` gives the delay bound `(len j / a_j) log γ + O(1)` by Wald's identity
-(`Ramdas2026Complete.lordenDelay_calibratedDetector_le`), and `Γ(Q) = sup_j a_j / len j`. -/
-lemma exists_detector_of_hasRateRecovery {Pcal Qcal : Set (Measure 𝓧)}
+/-- **The calibrated detector of countably many bets** [Ram26, proof of Theorem 4.8,
+(i) ⇒ (iii)], for a rate profile as in [Ram26, proof of Corollary 4.9]: if the bounded block bets
+`g j` have `r(Q) ≤ sup_j (1 / m j) 𝔼_{Q^{m j}} log (g j)` for every `Q ∈ 𝒬`, then for every
+`η > 0` the calibrated restarted e-detector of the bets with the weights `2⁻¹ ^ (j + 1)` has an
+optionally ARL-valid threshold family with calibrated average run lengths and
+`limsup_γ J_Q(T_γ) / log γ ≤ 1 / r(Q)` for every `Q ∈ 𝒬`: each bet `g j` of positive mean `a_j`
+under `Q` gives the delay bound `(m j / a_j) log γ + O(1)` by Wald's identity
+(`Ramdas2026Complete.lordenDelay_calibratedDetector_le`). -/
+lemma exists_detector_of_le_iSup {Pcal Qcal : Set (Measure 𝓧)}
     (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
-    (h : HasRateRecovery Pcal Qcal) {η : ℝ} (hη : 0 < η) :
+    {r : Measure 𝓧 → EReal} {m : ℕ → ℕ} {g : (j : ℕ) → (Fin (m j) → 𝓧) → ℝ} (hm : ∀ j, 1 ≤ m j)
+    (hg : ∀ j, IsBoundedBet Pcal (m j) (g j))
+    (hr : ∀ Q ∈ Qcal, r Q ≤
+      ⨆ j, (((∫ x, Real.log (g j x) ∂Measure.pi (fun _ : Fin (m j) ↦ Q)) / m j : ℝ) : EReal))
+    {η : ℝ} (hη : 0 < η) :
     ∃ D : ℕ → (ℕ → 𝓧) → ℝ≥0∞, IsEDetector D (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧))
         (iidNull Pcal) ∧ (∀ ω, D 0 ω = 0) ∧
       (∀ γ : ℝ, 1 ≤ γ → IsOptionallyARLValid Pcal (ENNReal.ofReal γ) (hittingAfter D (Ici
@@ -98,8 +109,7 @@ lemma exists_detector_of_hasRateRecovery {Pcal Qcal : Set (Measure 𝓧)}
       IsCalibratedARL Pcal η (fun γ ↦ hittingAfter D (Ici (ENNReal.ofReal γ)) 1) ∧
       ∀ Q ∈ Qcal, limsup (fun γ : ℝ ↦ lordenDelay Pcal Q (hittingAfter D (Ici
           (ENNReal.ofReal γ)) 1) / ENNReal.ofReal (Real.log γ)) atTop ≤
-        (bipolarRate Q Pcal).toENNReal⁻¹ := by
-  obtain ⟨m, g, hm, hg, hrec⟩ := h
+        (r Q).toENNReal⁻¹ := by
   set V : (j : ℕ) → (Fin (m j) → 𝓧) → ℝ≥0∞ := fun j x ↦
     ENNReal.ofReal (Real.exp (Real.log (g j x)))
   set w : ℕ → ℝ≥0∞ := fun j ↦ 2⁻¹ ^ (j + 1)
@@ -132,14 +142,12 @@ lemma exists_detector_of_hasRateRecovery {Pcal Qcal : Set (Measure 𝓧)}
     exact congrArg ENNReal.ofReal (key _ _ _ _ _ ha.ne')
   -- the infimum over the bets of positive mean
   refine le_of_forall_gt_imp_ge_of_dense fun c hc ↦ ?_
-  have hc' : c⁻¹ < (bipolarRate Q Pcal).toENNReal := ENNReal.inv_lt_iff_inv_lt.1 hc
-  have hΓ0 : 0 ≤ bipolarRate Q Pcal :=
-    bipolarRate_nonneg Q fun P hPm ↦ (hP P hPm).measure_univ.le
-  have hc'' : ((c⁻¹ : ℝ≥0∞) : EReal) < bipolarRate Q Pcal := by
-    rw [← EReal.coe_toENNReal hΓ0]
+  have hc' : c⁻¹ < (r Q).toENNReal := ENNReal.inv_lt_iff_inv_lt.1 hc
+  have hr0 : 0 ≤ r Q := (EReal.toENNReal_pos_iff.1 (zero_le.trans_lt hc')).le
+  have hc'' : ((c⁻¹ : ℝ≥0∞) : EReal) < r Q := by
+    rw [← EReal.coe_toENNReal hr0]
     exact EReal.coe_ennreal_lt_coe_ennreal_iff.2 hc'
-  rw [hrec Q hQm] at hc''
-  obtain ⟨j, hj⟩ := lt_iSup_iff.1 hc''
+  obtain ⟨j, hj⟩ := lt_iSup_iff.1 (hc''.trans_le (hr Q hQm))
   have haj : 0 < a j / m j := by
     have := (EReal.coe_ennreal_nonneg c⁻¹).trans_lt hj
     exact_mod_cast this
@@ -152,6 +160,25 @@ lemma exists_detector_of_hasRateRecovery {Pcal Qcal : Set (Measure 𝓧)}
     have h2 := ENNReal.inv_lt_inv.2 h1
     rwa [inv_inv, ← ENNReal.ofReal_inv_of_pos haj, inv_div] at h2
   exact (hbet j ha).trans hlt.le
+
+/-- **The calibrated detector of a rate-recovering family** [Ram26, proof of Theorem 4.8,
+(i) ⇒ (iii)]: under countable rate recovery by the bets `g j`, for every `η > 0`, the calibrated
+restarted e-detector of the bets with the weights `2⁻¹ ^ (j + 1)` has an optionally ARL-valid
+threshold family with calibrated average run lengths and `limsup_γ J_Q(T_γ) / log γ ≤ 1 / Γ(Q)`
+for every `Q ∈ 𝒬`: `Ramdas2026Complete.exists_detector_of_le_iSup` with the profile `Γ`. -/
+lemma exists_detector_of_hasRateRecovery {Pcal Qcal : Set (Measure 𝓧)}
+    (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
+    (h : HasRateRecovery Pcal Qcal) {η : ℝ} (hη : 0 < η) :
+    ∃ D : ℕ → (ℕ → 𝓧) → ℝ≥0∞, IsEDetector D (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧))
+        (iidNull Pcal) ∧ (∀ ω, D 0 ω = 0) ∧
+      (∀ γ : ℝ, 1 ≤ γ → IsOptionallyARLValid Pcal (ENNReal.ofReal γ) (hittingAfter D (Ici
+          (ENNReal.ofReal γ)) 1)) ∧
+      IsCalibratedARL Pcal η (fun γ ↦ hittingAfter D (Ici (ENNReal.ofReal γ)) 1) ∧
+      ∀ Q ∈ Qcal, limsup (fun γ : ℝ ↦ lordenDelay Pcal Q (hittingAfter D (Ici
+          (ENNReal.ofReal γ)) 1) / ENNReal.ofReal (Real.log γ)) atTop ≤
+        (bipolarRate Q Pcal).toENNReal⁻¹ :=
+  let ⟨_, _, hm, hg, hrec⟩ := h
+  exists_detector_of_le_iSup hP hQ hm hg (fun Q hQm ↦ (hrec Q hQm).le) hη
 
 /-! ### Sharp detection gives rate recovery -/
 
@@ -492,19 +519,22 @@ lemma hasRateRecovery_empty {Qcal : Set (Measure 𝓧)} (hQ : ∀ Q ∈ Qcal, Is
     obtain ⟨j, hj⟩ := exists_nat_gt r
     exact lt_of_lt_of_le (EReal.coe_lt_coe_iff.2 hj) (le_iSup_of_le j (by simp))
 
-/-- **Sharp detection gives rate recovery** [Ram26, proof of Theorem 4.8, (ii) ⇒ (i)]: if
-`Γ(Q) > 0` for every `Q ∈ 𝒬` and a fixed-horizon ARL-valid family has
-`limsup J_Q(T_γ) / log γ ≤ 1 / Γ(Q)` for every `Q ∈ 𝒬`, then countable rate recovery holds, by
-the restarted alarm bets at the integer scales `k`, with `q ≥ 2` and `n ≥ 1` observations. For
-`b₁ < b₂ < Γ(Q)`, at a large scale `k`, `μ_k = 𝔼_{Q^∞} T_k ≤ J_Q(T_k) ≤ log k / b₂`, the bets with
+/-- **Sharp detection gives bets at the same rate** [Ram26, proof of Theorem 4.8, (ii) ⇒ (i)],
+for a rate profile as in [Ram26, proof of Corollary 4.9]: if `r(Q) > 0` for every `Q ∈ 𝒬` and a
+fixed-horizon ARL-valid family has `limsup J_Q(T_γ) / log γ ≤ 1 / r(Q)` for every `Q ∈ 𝒬`, then
+countably many bounded block bets have `r(Q) ≤ sup_j (1 / m j) 𝔼_{Q^{m j}} log (g j)` on `𝒬`: the
+restarted alarm bets at the integer scales `k`, with `q ≥ 2` and `n ≥ 1` observations. For
+`b₁ < b₂ < r(Q)`, at a large scale `k`, `μ_k = 𝔼_{Q^∞} T_k ≤ J_Q(T_k) ≤ log k / b₂`, the bets with
 `q = ⌈μ_k⌉ + 1` reach `(log k - log (μ_k + 2) - 1) / μ_k` as `n → ∞`, and this exceeds `b₁`. -/
-lemma hasRateRecovery_of_limsup_le {Pcal Qcal : Set (Measure 𝓧)}
+lemma exists_isBoundedBet_le_iSup_of_limsup_le {Pcal Qcal : Set (Measure 𝓧)}
     (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
-    (hpos : ∀ Q ∈ Qcal, 0 < bipolarRate Q Pcal) {T : ℝ → (ℕ → 𝓧) → WithTop ℕ}
+    {r : Measure 𝓧 → EReal} (hpos : ∀ Q ∈ Qcal, 0 < r Q) {T : ℝ → (ℕ → 𝓧) → WithTop ℕ}
     (hT : ∀ γ : ℝ, 1 ≤ γ → IsFixedHorizonARLValid Pcal (ENNReal.ofReal γ) (T γ))
     (hrate : ∀ Q ∈ Qcal, limsup (fun γ : ℝ ↦ lordenDelay Pcal Q (T γ) /
-      ENNReal.ofReal (Real.log γ)) atTop ≤ (bipolarRate Q Pcal).toENNReal⁻¹) :
-    HasRateRecovery Pcal Qcal := by
+      ENNReal.ofReal (Real.log γ)) atTop ≤ (r Q).toENNReal⁻¹) :
+    ∃ (m : ℕ → ℕ) (g : (j : ℕ) → (Fin (m j) → 𝓧) → ℝ), (∀ j, 1 ≤ m j) ∧
+      (∀ j, IsBoundedBet Pcal (m j) (g j)) ∧ ∀ Q ∈ Qcal, r Q ≤
+        ⨆ j, (((∫ x, Real.log (g j x) ∂Measure.pi (fun _ : Fin (m j) ↦ Q)) / m j : ℝ) : EReal) := by
   rcases isEmpty_or_nonempty 𝓧 with h𝓧 | ⟨⟨a⟩⟩
   · -- no probability measure lives on an empty space: there is no alternative
     refine ⟨fun _ ↦ 1, fun _ _ ↦ 1, fun _ ↦ le_rfl, fun _ ↦ isBoundedBet_one hP 1,
@@ -514,7 +544,11 @@ lemma hasRateRecovery_of_limsup_le {Pcal Qcal : Set (Measure 𝓧)}
     rw [Set.univ_eq_empty_iff.2 h𝓧, measure_empty] at h1
     exact absurd h1 zero_ne_one
   rcases Pcal.eq_empty_or_nonempty with rfl | ⟨P₀, hP₀⟩
-  · exact hasRateRecovery_empty hQ
+  · obtain ⟨m, g, hm, hg, hrec⟩ := hasRateRecovery_empty hQ
+    refine ⟨m, g, hm, hg, fun Q hQm ↦ ?_⟩
+    have := hQ Q hQm
+    rw [← hrec Q hQm, bipolarRate_empty]
+    exact le_top
   -- the bets, indexed by `(k₀, q₀, n₀)`: the alarm at the scale `k₀ + 1`, `q = q₀ + 2`, and
   -- `n₀ + 1` observations
   have hTk (k₀ : ℕ) : IsFixedHorizonARLValid Pcal (ENNReal.ofReal ((k₀ + 1 : ℕ) : ℝ))
@@ -531,11 +565,9 @@ lemma hasRateRecovery_of_limsup_le {Pcal Qcal : Set (Measure 𝓧)}
   have := hQ Q hQm
   set F : ℕ × ℕ × ℕ → EReal := fun p ↦ (((∫ x, Real.log (G p x)
     ∂Measure.pi (fun _ : Fin (p.2.2 + 1) ↦ Q)) / (p.2.2 + 1 : ℕ) : ℝ) : EReal)
-  change bipolarRate Q Pcal = ⨆ j, F (e j)
+  change r Q ≤ ⨆ j, F (e j)
   rw [he.iSup_comp F]
-  refine le_antisymm ?_
-    (iSup_le fun p ↦ (hG p).integral_log_div_le_bipolarRate hP (Nat.succ_ne_zero _) Q)
-  -- `Γ(Q) ≤ sup`: every `c < Γ(Q)` is below some `0 < b₁ < b₂ < Γ(Q)`
+  -- every `c < r(Q)` is below some `0 < b₁ < b₂ < r(Q)`
   refine le_of_forall_lt_imp_le_of_dense fun c hc ↦ ?_
   obtain ⟨b₁, hcb₁, hb₁Γ⟩ := EReal.lt_iff_exists_real_btwn.1 (max_lt hc (hpos Q hQm))
   obtain ⟨b₂, hb₁₂, hb₂Γ⟩ := EReal.lt_iff_exists_real_btwn.1 hb₁Γ
@@ -543,12 +575,11 @@ lemma hasRateRecovery_of_limsup_le {Pcal Qcal : Set (Measure 𝓧)}
   have hb₁₂' : b₁ < b₂ := by exact_mod_cast hb₁₂
   have hb₂0 : 0 < b₂ := hb₁0.trans hb₁₂'
   refine ((le_max_left c 0).trans hcb₁.le).trans ?_
-  -- `1 / Γ(Q) < 1 / b₂`
-  have hΓ0 : 0 ≤ bipolarRate Q Pcal :=
-    bipolarRate_nonneg Q fun P hPm ↦ (hP P hPm).measure_univ.le
-  have hinv : (bipolarRate Q Pcal).toENNReal⁻¹ < ENNReal.ofReal (1 / b₂) := by
-    have h1 : ENNReal.ofReal b₂ < (bipolarRate Q Pcal).toENNReal := by
-      rw [← EReal.coe_ennreal_lt_coe_ennreal_iff, EReal.coe_toENNReal hΓ0,
+  -- `1 / r(Q) < 1 / b₂`
+  have hr0 : 0 ≤ r Q := (hpos Q hQm).le
+  have hinv : (r Q).toENNReal⁻¹ < ENNReal.ofReal (1 / b₂) := by
+    have h1 : ENNReal.ofReal b₂ < (r Q).toENNReal := by
+      rw [← EReal.coe_ennreal_lt_coe_ennreal_iff, EReal.coe_toENNReal hr0,
         EReal.coe_ennreal_ofReal, max_eq_left hb₂0.le]
       exact hb₂Γ
     rw [one_div, ENNReal.ofReal_inv_of_pos hb₂0]
@@ -654,6 +685,23 @@ lemma hasRateRecovery_of_limsup_le {Pcal Qcal : Set (Measure 𝓧)}
   _ ≤ K / μr := div_le_div_of_nonneg_left hK0.le hμr0 hμU
   _ ≤ (Real.log ((k₀ + 1 : ℕ) : ℝ) - Real.log (μr + 2) - 1) / μr :=
     div_le_div_of_nonneg_right (by simp only [K]; linarith) hμr0.le
+
+/-- **Sharp detection gives rate recovery** [Ram26, proof of Theorem 4.8, (ii) ⇒ (i)]: if
+`Γ(Q) > 0` for every `Q ∈ 𝒬` and a fixed-horizon ARL-valid family has
+`limsup J_Q(T_γ) / log γ ≤ 1 / Γ(Q)` for every `Q ∈ 𝒬`, then countable rate recovery holds:
+`Ramdas2026Complete.exists_isBoundedBet_le_iSup_of_limsup_le` with the profile `Γ`, and no bounded
+block bet exceeds `Γ` [Ram26, (3.6)]. -/
+lemma hasRateRecovery_of_limsup_le {Pcal Qcal : Set (Measure 𝓧)}
+    (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
+    (hpos : ∀ Q ∈ Qcal, 0 < bipolarRate Q Pcal) {T : ℝ → (ℕ → 𝓧) → WithTop ℕ}
+    (hT : ∀ γ : ℝ, 1 ≤ γ → IsFixedHorizonARLValid Pcal (ENNReal.ofReal γ) (T γ))
+    (hrate : ∀ Q ∈ Qcal, limsup (fun γ : ℝ ↦ lordenDelay Pcal Q (T γ) /
+      ENNReal.ofReal (Real.log γ)) atTop ≤ (bipolarRate Q Pcal).toENNReal⁻¹) :
+    HasRateRecovery Pcal Qcal := by
+  obtain ⟨m, g, hm, hg, hle⟩ := exists_isBoundedBet_le_iSup_of_limsup_le hP hQ hpos hT hrate
+  refine ⟨m, g, hm, hg, fun Q hQm ↦ le_antisymm (hle Q hQm) (iSup_le fun j ↦ ?_)⟩
+  have := hQ Q hQm
+  exact (hg j).integral_log_div_le_bipolarRate hP (Nat.one_le_iff_ne_zero.1 (hm j)) Q
 
 /-- **Countable recovery and optimal change detection** [Ram26, Theorem 4.8]: if `Γ(Q) > 0` for
 every `Q ∈ 𝒬`, the following are equivalent: countable rate recovery; a fixed-horizon ARL-valid
