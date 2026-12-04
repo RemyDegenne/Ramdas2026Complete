@@ -76,18 +76,42 @@ case, Proposition 3.27 (ii) and (iii).
   countable subcover `TopologicalSpace.isOpen_iUnion_countable`. The bets are
   `1/2 + (1/2) e^{n c} 1_A` (`exists_isBoundedBet_sub_log_two_le`), with the weak law of large
   numbers `one_sub_div_le_measureReal_pi_forall_abs_sum_div_sub_le` on the boxes of half width.
-- **Plan for the converse of Proposition 3.24 and Corollary 3.28.** The converse of Proposition
-  3.24 is Corollary 3.28 (2) ⇒ (1) for `r = Γ`, followed by Theorem 3.23 (iv) ⇒ (ii)
-  (`hasRateRecovery_of_le_growthRate`). For (2) ⇒ (1): for the levels `e^{-ℓ}`, bets on the events
-  `{S_k ≤ N}` of the tests restarted `k` times (LMLExplore's `ProbabilityTheory.restartTime`, with
-  the finite duration `min (τ, N + 1)`, whose `k` rounds end by `N` exactly when the `k` rounds of
-  `τ` do), whose null probability is at most `α^k` by the strong Markov property
-  (`DependsOnBefore.lintegral_indicator_mul_comp_shift_iterate`), with the bet of
-  `exists_isBoundedBet_sub_log_two_le` at `t = k ℓ`; the missing piece is
-  `Q^∞(S_k ≤ k (𝔼_Q τ + ε)) → 1`, a weak law for the restarted rounds, which needs their
-  independence under `Q^∞`. Proposition 3.27 (i) then gives attainability. (1) ⇒ (3) is the
-  second half of the proof of `proposition_3_24_sharp` for a profile `r` in place of `Γ`, and
-  (3) ⇒ (2) its level-`α` threshold tests.
+Round of 2026-12-04, slot 2 (third round on chap:rates): the converse of Proposition 3.24 and
+Corollary 3.28, which complete the chapter.
+
+- **The converse without the law of large numbers.** [Ram26] repeats the test `τ_α` at the levels
+  `e^{-ℓ}` on fresh portions of the sequence and applies the law of large numbers to the
+  completion times. Here the tests at the levels `1/k` are alarm times with
+  `P^∞(τ ≤ t) ≤ P^∞(τ < ∞) ≤ 1/k ≤ t / k`, and the restarted alarm bets of the proof of Theorem 4.8
+  (`Ramdas2026Complete.restartedAlarmWealth`, in `Ram2026/Theorem4_8.lean`, see
+  `notes/detection-rates.md`) apply as they are: their expected logarithm is bounded through
+  Wald's identity, and at a large `k`, with `q = ⌈𝔼_Q τ_{1/k}⌉ + 1`, they reach
+  `(log k - log (𝔼_Q τ_{1/k} + 2) - 1) / 𝔼_Q τ_{1/k}`. The plan of the previous round (bets on the
+  events `{S_k ≤ N}` and a weak law for the restarted rounds) was not needed.
+- **One lemma for both directions (2) ⇒ (1).** `exists_isBoundedBet_le_iSup_of_restartedAlarm`
+  states the restart argument for any family of alarm times `T_k`, `k ≥ 2`, with
+  `P^∞(T_k ≤ t) ≤ t / k`. From it, `exists_isBoundedBet_le_iSup_of_isLevelStoppingTime` gives bets
+  dominating any positive profile `r` from tests with `limsup 𝔼_Q τ_α / log (1/α) ≤ 1 / r(Q)`:
+  with `r = Γ` and `hasRateRecovery_of_le_iSup` it is the converse of Proposition 3.24, and with
+  Proposition 3.27 (i) it is Corollary 3.28 (2) ⇒ (1). `Proposition3_24.lean` imports
+  `Theorem4_8.lean` for the restarted alarm bets.
+- **Duplication left for a cleanup.** In the same round, slot 1 stated the detection form of the
+  argument for a profile, `exists_isBoundedBet_le_iSup_of_limsup_le` in `Theorem4_8.lean` (alarms
+  with fixed-horizon ARL validity and Lorden delays), with the restart argument inline. It is
+  `exists_isBoundedBet_le_iSup_of_restartedAlarm` for the alarms `T_k` at the integer scales, with
+  `𝔼_Q T_k ≤ J_Q(T_k)`. A later round can move `exists_isBoundedBet_le_iSup_of_restartedAlarm`
+  into `Theorem4_8.lean` (or a file of the restarted alarm bets that both import) and derive the
+  detection form from it; this round left `Theorem4_8.lean`, claimed by slot 1, unchanged.
+- **Tests take values at least `1`.** The statements of the converse and of Corollary 3.28 do not
+  ask `τ ≥ 1`; for a nonempty null and `α < 1`, it follows: the event `τ = 0` is in the trivial
+  σ-algebra `piLT 0`, and `τ = 0` everywhere would give size `1`
+  (`one_le_of_isLevelStoppingTime`). The empty null has `Γ = ∞` and is recovered by the constant
+  bets `e^j` (`hasRateRecovery_empty`).
+- **(1) ⇒ (3) of Corollary 3.28** is the upper bound of the proof of `proposition_3_24_sharp`,
+  now the lemma `exists_isCashHedged_limsup_le` for any bets, with `1 / s(Q)` for
+  `s(Q) = sup_j (1 / m j) 𝔼 log (g j)`; `proposition_3_24_sharp` uses it with `s = Γ`.
+- **Corollary 3.28 does not use `r ≤ Γ`**: attainability, the tests of (2) and the threshold tests
+  of (3) are equivalent for every profile `r > 0` on `𝒬`.
 
 No error of the paper was found in these proofs.
 

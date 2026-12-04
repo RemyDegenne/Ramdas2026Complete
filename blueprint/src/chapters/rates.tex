@@ -76,6 +76,32 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
   A surjection from $\mathbb N$ onto the index type, and the bound (3.6) of Lemma~\ref{lem:bounded-bets}. On a countable class, LMLExplore attains the rate with one e-process (\texttt{exists\_isEProcess\_attainsBipolarRate\_of\_countable}); the bounded functions $g_i$ of its third equivalent condition (\texttt{exists\_attainsBipolarRate\_tfae}) give the bets $e^{g_i}$. Theorem~\ref{thm:3-23} turns rate recovery into a cash-hedged e-process attaining $\Gamma$ in expectation.
 \end{proof}
 
+\begin{lemma}[Threshold tests of the e-process of Lemma~\ref{lem:3-22}]
+  \label{lem:threshold-tests}
+  \lean{Ramdas2026Complete.isLevelStoppingTime_hittingAfter_one, Ramdas2026Complete.exists_isCashHedged_limsup_le}
+  \leanok
+  \uses{lem:3-22}
+  The threshold tests $\tau_\alpha = \inf\{n \ge 1 : \mathcal E_n \ge 1/\alpha\}$ of an e-process are level-$\alpha$ sequential tests. For bets $g_j \in \mathcal G_{m_j}$, the e-process of Lemma~\ref{lem:3-22} has, at every $Q$ with $s(Q) = \sup_j m_j^{-1}\mathbb E_{Q^{m_j}}\log g_j > 0$, threshold tests of finite expectation with $\limsup_{\alpha \to 0} \mathbb E_{Q^\infty}\tau_\alpha / \log(1/\alpha) \le 1/s(Q)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The threshold test comes after the first time $\mathcal E$ reaches $1/\alpha$, a level-$\alpha$ test by Ville's inequality. For each bet of positive mean, the bound (3.11) of Lemma~\ref{lem:3-22} gives $\limsup \le m_j / \mathbb E_{Q^{m_j}}\log g_j$; these bounds approach $1/s(Q)$.
+\end{proof}
+
+\begin{lemma}[Bets of restarted tests]
+  \label{lem:restarted-tests}
+  \lean{Ramdas2026Complete.one_le_of_isLevelStoppingTime, Ramdas2026Complete.exists_isBoundedBet_le_iSup_of_restartedAlarm, Ramdas2026Complete.exists_isBoundedBet_le_iSup_of_isLevelStoppingTime}
+  \leanok
+  \uses{lem:restarted-alarm-bet, lem:bounded-bets}
+  A level-$\alpha$ sequential test, $\alpha < 1$, for a nonempty null takes values at least $1$. For alarm times $T_k$, $k \ge 2$, with $P^\infty(T_k \le t) \le t/k$ for $P \in \mathcal P$ and $t \ge 1$, countably many bounded block bets have $b \le \sup_j m_j^{-1}\mathbb E_{Q^{m_j}}\log g_j$ whenever $b > 0$ and $\mathbb E_{Q^\infty}T_k \le \log k / b$ for large $k$. Consequently, if level-$\alpha$ tests have $\limsup_{\alpha \to 0} \mathbb E_{Q^\infty}\tau_\alpha / \log(1/\alpha) \le 1/r(Q)$ with $r > 0$ on $\mathcal Q$, countably many bounded block bets have $r(Q) \le \sup_j m_j^{-1}\mathbb E_{Q^{m_j}}\log g_j$ on $\mathcal Q$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The event $\tau = 0$ is decided before any observation, so it is empty or everything. The bets are the restarted alarm bets of Lemma~\ref{lem:restarted-alarm-bet}, as in the proof of Theorem~\ref{thm:4-8}: at a large scale $k$ and with $q = \lceil \mathbb E_Q T_k\rceil + 1$, they reach $(\log k - \log(\mathbb E_Q T_k + 2) - 1)/\mathbb E_Q T_k$. The tests at the levels $1/k$ are alarm times with $P^\infty(\tau \le t) \le 1/k \le t/k$. This replaces the completion events of the tests at the levels $e^{-\ell}$ and the law of large numbers of \cite{Ram26} by Wald's identity.
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 3.24]{Ram26}}]
   \label{prop:3-24}
   \lean{Ramdas2026Complete.proposition_3_24, Ramdas2026Complete.proposition_3_24_sharp, Ramdas2026Complete.proposition_3_24_converse, Ramdas2026Complete.exists_counterexample_proposition_3_24}
@@ -85,7 +111,9 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 \end{proposition}
 
 \begin{proof}
-  Wald's inequality (LMLExplore's \texttt{toENNReal\_log\_inv\_div\_bipolarRate\_le\_lintegral}); Lemma~\ref{lem:3-22}; the completion events of the tests at levels $e^{-\ell}$ and the binary bets.
+  \leanok
+  \uses{lem:threshold-tests, lem:restarted-tests, lem:countable-rate-recovery}
+  Wald's inequality (LMLExplore's \texttt{toENNReal\_log\_inv\_div\_bipolarRate\_le\_lintegral}); Lemma~\ref{lem:threshold-tests} for the threshold tests of the bets that recover the rates; conversely, the bets of the restarted tests (Lemma~\ref{lem:restarted-tests}) recover the rates (Lemma~\ref{lem:countable-rate-recovery}).
 \end{proof}
 
 \begin{lemma}[Bets for Proposition 3.25]
@@ -164,6 +192,8 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 \end{corollary}
 
 \begin{proof}
-  Lemma~\ref{lem:3-22} and (3.11); conversely the completion events as in Proposition~\ref{prop:3-24} and Proposition~\ref{prop:3-27}.
+  \leanok
+  \uses{lem:threshold-tests, lem:restarted-tests}
+  An attainable profile is dominated by countably many bounded block bets (Proposition~\ref{prop:3-27} (i)), whose e-process of Lemma~\ref{lem:3-22} has the stated threshold tests (Lemma~\ref{lem:threshold-tests}); conversely the bets of the restarted tests dominate $r$ (Lemma~\ref{lem:restarted-tests}), and Proposition~\ref{prop:3-27} (i) gives attainability. The hypothesis $r \le \Gamma$ is not used.
 \end{proof}
 

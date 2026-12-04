@@ -54,14 +54,16 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 44 are proved (Lemma
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. All 46 are proved (Lemma
     2.3, from LMLExplore; Theorem 3.1 with Corollaries 3.2 and 3.6; Examples 5.1, 5.2 and 5.3,
     the last two through Theorem 3.1, condition (vi) to (iv); Propositions 3.8 and 3.10 and
     Corollary 3.9, through Theorem 3.1, condition (vi); the
     assembly chapter: Example 3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21;
     Proposition 4.7, both parts, through LMLExplore's Wald inequality at the bipolar rate; in the
-    rates chapter, Lemma 3.22, Theorem 3.23, Corollary 3.26, Proposition 3.24 (3.17) and (3.18),
-    Proposition 3.25 (a), (b) and its compact case, and Proposition 3.27 (i), (ii), (iii); the
+    rates chapter, Lemma 3.22, Theorem 3.23, Corollary 3.26,
+    Proposition 3.24 (3.17), (3.18) and its converse, Proposition 3.25 (a), (b) and its compact
+    case, Proposition 3.27 (i), (ii), (iii) and Corollary 3.28, the converses through bets on
+    restarted tests and Wald's identity instead of the law of large numbers; the
     change-detection chapter: Lemma 4.2, Proposition 4.5, Theorem 4.6
     and its one-detector form, Corollaries 4.15 (both parts) and 4.19, Examples 4.14, 4.18 and
     4.21, with the deterministic calibration clock of Remark 4.13; Theorem 4.8, its converse
@@ -74,7 +76,7 @@ status:
     Nobel, an external result), and alarms with auxiliary randomization (not needed for the
     constructions by Remark 4.13; the converses are stated for non-randomized alarms). No error of
     the paper found at the statement check.
-  sorry_count: 2
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -222,7 +224,7 @@ alignment:
     - source: "prop:3-24 — Proposition 3.24, converse"
       lean: "Ramdas2026Complete.proposition_3_24_converse"
       module: "Ramdas2026Complete.Ram2026.Proposition3_24"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
     - source: "prop:3-25 — Proposition 3.25 (a)"
       lean: "Ramdas2026Complete.proposition_3_25_a"
@@ -270,8 +272,10 @@ alignment:
     - source: "cor:3-28 — Corollary 3.28"
       lean: "Ramdas2026Complete.corollary_3_28"
       module: "Ramdas2026Complete.Ram2026.Corollary3_28"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
+      note: >-
+        The hypothesis r <= Gamma is not used by the proof.
     - source: "lem:4-2 — Lemma 4.2"
       lean: "Ramdas2026Complete.lemma_4_2"
       module: "Ramdas2026Complete.Ram2026.Lemma4_2"
