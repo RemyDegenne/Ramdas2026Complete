@@ -22,38 +22,122 @@ Sections 2 and 3 (up to \S 3.1) of \cite{Ram26}. Observations are i.i.d.\ on a m
   Fatou's lemma along $\tau \wedge n$; in Lean, LMLExplore's \texttt{IsEProcess.isEVar\_stoppedValue\_liminf} for the null $\{P^\infty\}$.
 \end{proof}
 
+\begin{lemma}[{\cite[proof of Theorem 3.1, (iii$'$) $\Rightarrow$ (ii)]{Ram26}}]
+  \label{lem:3-1-threshold}
+  \lean{Ramdas2026Complete.hasPowerOneTest_of_isEProcess, ProbabilityTheory.IsLevelStoppingTime.max_natCast}
+  \leanok
+  \uses{def:power-one}
+  If an e-process for the i.i.d.\ null is unbounded almost surely under every alternative, then for every $\alpha \ne 0$ the first time $\tau \ge 1$ at which it reaches $1/\alpha$ is a level-$\alpha$ sequential test with power one.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Ville's inequality for e-processes (LMLExplore's \texttt{IsEProcess.exists\_isLevelStoppingTime\_ae\_lt\_top}); taking the maximum with $1$ keeps the rejection event.
+\end{proof}
+
+\begin{lemma}[{\cite[proof of Theorem 3.1, (i) $\Rightarrow$ (iv)]{Ram26}}]
+  \label{lem:3-1-events}
+  \lean{Ramdas2026Complete.hasFiniteBlockCertificates_of_hasPowerOneTest}
+  \leanok
+  \uses{def:power-one, lem:block-events}
+  The rejection events $\{\tau \le n\}$ of a level-$\alpha$ power-one test, $\alpha < 1$, are finite-block certificates.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\pi_n(B_n) \le \alpha$, and $Q^n(B_n) = Q^\infty(\tau \le n) \uparrow 1 > \alpha$.
+\end{proof}
+
+\begin{lemma}[{\cite[proof of Theorem 3.1, (iv) $\Rightarrow$ (v) $\Rightarrow$ (vi)]{Ram26}}]
+  \label{lem:3-1-scores}
+  \lean{Ramdas2026Complete.exists_tests_of_hasFiniteBlockCertificates, Ramdas2026Complete.exists_scores_of_tests}
+  \leanok
+  \uses{def:power-one}
+  Finite-block certificates give randomized-test certificates with rational declared levels (the indicators of the events, each declared at every rational level), and randomized-test certificates give bounded scores $\varphi_m - \operatorname{size}(\varphi_m)$ (or $\varphi_m + 1$ when the null is empty).
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Density of the rationals; centering.
+\end{proof}
+
+\begin{lemma}[{\cite[proof of Theorem 3.1, (vi) $\Leftrightarrow$ (vii)]{Ram26}}]
+  \label{lem:3-1-estimable}
+  \lean{Ramdas2026Complete.isBoundedEstimable_integral, Ramdas2026Complete.exists_scores_of_isBoundedEstimable}
+  \leanok
+  \uses{def:power-one}
+  The integral against $R^n$ of a bounded measurable function of $n$ observations is a bounded estimable functional; conversely the kernels of bounded estimable functionals, read on one more observation, are scores.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Symmetrization $(1/n!) \sum_\sigma h(x \circ \sigma)$, with the invariance of product laws under permutations of the coordinates.
+\end{proof}
+
+\begin{lemma}[{\cite[proof of Theorem 3.1, (viii) $\Rightarrow$ (ii)]{Ram26}}]
+  \label{lem:3-1-ville}
+  \lean{Ramdas2026Complete.hasPowerOneTest_of_supermartingale, ProbabilityTheory.IsLevelStoppingTime.map}
+  \leanok
+  \uses{def:power-one}
+  A nonnegative supermartingale $S$ with $S_0 = 1$ for the filtration sampled at a monotone clock $t_k$ gives, for every $\alpha \ne 0$, the level-$\alpha$ test $t_\kappa$, $\kappa$ the first time $S$ reaches $1/\alpha$, with power one where $S \to \infty$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Ville's inequality for the test supermartingale on the sampled filtration; a stopping time of the sampled filtration, read on the original clock, is a stopping time.
+\end{proof}
+
 \begin{theorem}[{\cite[Theorem 3.1]{Ram26}}]
   \label{thm:3-1}
   \lean{Ramdas2026Complete.theorem_3_1}
+  \leanok
   \uses{def:power-one}
   The following are equivalent: (i) for some $\alpha \in (0,1)$, (ii) for every $\alpha$, a level-$\alpha$ power-one test exists; (iii) an e-process tends to $\infty$, (iii$'$) has $\limsup = \infty$, under every alternative; (iv) finite-block certificates exist; (v) randomized-test certificates exist, also with rational declared levels; (vi) bounded scores with nonpositive null expectations separate every alternative; (vii) bounded estimable functionals do; (viii) a test supermartingale on a reduced deterministic time scale $t_k \le k$, $t_k / k \to 1$, tends to $\infty$ under every alternative.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:block-mixture, lem:block-events}
-  (iii)$\Rightarrow$(iii$'$)$\Rightarrow$(ii)$\Rightarrow$(i)$\Rightarrow$(iv)$\Rightarrow$(v)$\Rightarrow$(vi)$\Rightarrow$(iii), (vi)$\Leftrightarrow$(vii), (vi)$\Rightarrow$(viii)$\Rightarrow$(ii). The threshold test of an e-process; the rejection events $\{\tau \le n\}$ of a power-one test; centering $h_m = \varphi_m - \operatorname{size}(\varphi_m)$; and, for (vi)$\Rightarrow$(iii), the block betting factors $1 + \lambda h_m$, $\lambda$ rational, with positive log drift under the alternatives they separate, averaged over block offsets and mixed over the countable family (\texttt{lem:block-mixture}). Symmetrizing $h_m$ gives (vii).
+  \leanok
+  \uses{lem:3-1-threshold, lem:3-1-events, lem:3-1-scores, lem:3-1-estimable, lem:3-1-ville, lem:score-eprocess, lem:sq-block-supermartingale}
+  (iii)$\Rightarrow$(iii$'$)$\Rightarrow$(ii)$\Rightarrow$(i)$\Rightarrow$(iv)$\Rightarrow$(v$'$)$\Rightarrow$(v)$\Rightarrow$(vi)$\Rightarrow$(iii), (vi)$\Leftrightarrow$(vii), (vi)$\Rightarrow$(viii)$\Rightarrow$(ii). For (vi)$\Rightarrow$(iii), the e-process of Lemma~\ref{lem:score-eprocess}; for (vi)$\Rightarrow$(viii), the test supermartingale of Lemma~\ref{lem:sq-block-supermartingale} on the clock $t_k = \lfloor \sqrt k \rfloor^2$.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 3.2]{Ram26}}]
   \label{cor:3-2}
   \lean{Ramdas2026Complete.corollary_3_2}
+  \leanok
   \uses{thm:3-1}
   Under the conditions of Theorem~\ref{thm:3-1}, the level-$\alpha$ tests can be chosen with $\mathbb E_{Q^\infty}\tau_\alpha \le A_Q + B_Q \log(1/\alpha)$.
 \end{corollary}
 
 \begin{proof}
-  \uses{lem:block-mixture}
-  The threshold tests of the mixture e-process, with the expected hitting time of a positive-drift block random walk (Wald).
+  \leanok
+  \uses{lem:3-1-scores, lem:score-eprocess}
+  The threshold tests of the e-process of Lemma~\ref{lem:score-eprocess}, whose expected values are bounded by Wald's bound on first passage times along the blocks of one bet with a positive drift.
+\end{proof}
+
+\begin{lemma}[{\cite[proof of Corollary 3.6]{Ram26}}]
+  \label{lem:3-6-events}
+  \lean{Ramdas2026Complete.exists_measure_ne_of_hasFiniteBlockCertificates}
+  \leanok
+  \uses{def:power-one, lem:countable-rectangles}
+  Finite-block certificates against a simple null $\{P_0\}$ give countably many measurable sets $A_j$ such that every alternative $Q$ has $Q(A_j) \ne P_0(A_j)$ for some $j$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Each event lies in the $\sigma$-algebra of the rectangles with sides in a countable family (Lemma~\ref{lem:countable-rectangles}); take the finite intersections of all these sides. If $Q$ agreed with $P_0$ on them, $Q^n$ and $P_0^n$ would agree on that $\sigma$-algebra by the $\pi$-$\lambda$ theorem.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 3.6]{Ram26}}]
   \label{cor:3-6}
   \lean{Ramdas2026Complete.corollary_3_6}
+  \leanok
   \uses{thm:3-1}
   For a simple null $\{P_0\}$, the conditions of Theorem~\ref{thm:3-1} hold exactly when countably many sets $A$ with $Q(A) \ne P_0(A)$ separate every alternative, and then the one-observation scores $\pm(\mathbf 1_A - P_0(A))$ suffice.
 \end{corollary}
 
 \begin{proof}
-  A finite-block event with $Q^n(B) \ne P_0^n(B)$ gives, by approximating $B$ by finite unions of rectangles of a countable algebra, a one-dimensional marginal discrepancy; conversely the scores are certificates.
+  \leanok
+  \uses{lem:3-6-events, lem:score-certificates}
+  Lemma~\ref{lem:3-6-events}; the signs of $Q(A_j) - P_0(A_j)$ give the scores; the scores give finite-block certificates by Lemma~\ref{lem:score-certificates}.
 \end{proof}
-

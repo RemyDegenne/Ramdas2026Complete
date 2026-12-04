@@ -1,6 +1,9 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Ramdas2026Complete.ForLMLExplore.EValues.BipolarRate.FamilyBet
 public import Ramdas2026Complete.ForLMLExplore.EValues.BlockTest
+public import Ramdas2026Complete.ForLMLExplore.EValues.PowerOne.FiniteBlock
+public import Ramdas2026Complete.ForLMLExplore.MeasureTheory.MeasurableSpace.CountableGenerators
 public import Ramdas2026Complete.Ram2026.Corollary3_2
 public import Ramdas2026Complete.Ram2026.Corollary3_26
 public import Ramdas2026Complete.Ram2026.Corollary3_28

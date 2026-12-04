@@ -10,13 +10,13 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R2 | The intrinsic growth rate, the KL projection and the upper bounds on growth | exists | `ProbabilityTheory.bipolarRate` | – | |
 | R3 | One e-process attaining the rate on countable and dominated classes | exists | `ProbabilityTheory.exists_attainsBipolarRate_tfae` | – | |
 | R4 | E-detectors, Shiryaev–Roberts and CUSUM | exists | `ProbabilityTheory.IsEDetector` | – | |
-| R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | todo | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean` |
+| R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | proved | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
 | R6 | Simultaneous attainment of the intrinsic rate: rate recovery by events and bets, sharp expected stopping times, the raw KL projection | target | EValues 6.1 | todo | `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean`, `Ram2026/Proposition3_24.lean`, `Ram2026/Corollary3_26.lean` |
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | todo | `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | staged | S1 | todo | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | staged | S2 | todo | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and two-observation certificates | staged | S3 | proved | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
-| R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | staged | S3 | todo | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
+| R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | staged | S3 | proved | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
 | R12 | Change detectability: optional-horizon and fixed-horizon ARL validity, the Lorden delay, universality of e-detectors, the characterization by finite-block certificates | staged | S4 | todo | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean` |
 | R13 | Sharp detection rates: the information lower bound and its attainment | staged | S4 | todo | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean` |
 | R14 | Examples of assembly: two observations, the countable–cocountable obstruction | paper | | proved | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
@@ -27,7 +27,12 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 - R5: EValues 6.2 asks for [Ram26, Theorem 3.1] for i.i.d. data on any measurable space, with the
   equivalent forms listed there, [Ram26, Corollary 3.2] and [Ram26, Corollary 3.6]. The port keeps
   the paper's generality: any null and any alternatives of probability measures, the filtration
-  `Filtration.piLT`.
+  `Filtration.piLT`. `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean` is the private block-bet
+  construction of `BipolarRate/AttainsRate.lean` made public, with new lemmas (positivity,
+  divergence, summable small bets, the expected hitting time of one bounded member): a port moves
+  it into `AttainsRate.lean` as public API rather than duplicating it (see R7). The reduced-clock
+  supermartingale of `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean` uses the clock
+  `⌊√k⌋²` and blocks `[j², (j + 1)²)`, not the paper's interleaving.
 - R6: EValues 6.1's "classes on which one e-process attains the rate" is [Ram26, Theorem 3.23]
   through [EVR26, Note 55]; LMLExplore has (ii) ⇔ (iii) almost surely
   (`exists_attainsBipolarRate_tfae`). The port adds the event form (i) through the one-sided
@@ -47,7 +52,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   their certificates through `hasFiniteBlockCertificates_of_scores` instead of Theorem 3.1.
 - R11: the three examples are proved in their files. Examples 5.2 and 5.3 reach the certificates
   through `hasFiniteBlockCertificates_of_integral_ne_zero` (`Ram2026/Example5_2.lean`), which
-  applies [Ram26, Theorem 3.1] (vi) ⇒ (iv): the item is `proved` once `theorem_3_1` is. Example
+  applies [Ram26, Theorem 3.1] (vi) ⇒ (iv), proved since `theorem_3_1` is. Example
   5.1 uses Tau Ceti's `MeasurableSpace.exists_countable_isPiSystem_generateFrom`.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.

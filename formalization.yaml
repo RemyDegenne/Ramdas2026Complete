@@ -54,15 +54,15 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 11 are proved (Lemma
-    2.3, from LMLExplore; Example 5.1; Propositions 3.8 and 3.10; the assembly chapter: Example
-    3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21). Examples 5.2 and 5.3 are
-    proved from Theorem 3.1, condition (vi) to (iv), and are complete once it is (2026-12-04). Not
-    formalized: the remarks, Example 3.29 (it rests on Theorem 1 of Lalley and Nobel, an external
-    result), and alarms with auxiliary randomization (not needed for the constructions by Remark
-    4.13; the converses are stated for non-randomized alarms). No error of the paper found at the
-    statement check.
-  sorry_count: 33
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 16 are proved (Lemma
+    2.3, from LMLExplore; Theorem 3.1 with Corollaries 3.2 and 3.6; Examples 5.1, 5.2 and 5.3,
+    the last two through Theorem 3.1, condition (vi) to (iv); Propositions 3.8 and 3.10; the
+    assembly chapter: Example 3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21)
+    (2026-12-04). Not formalized: the remarks, Example 3.29 (it rests on Theorem 1 of Lalley and
+    Nobel, an external result), and alarms with auxiliary randomization (not needed for the
+    constructions by Remark 4.13; the converses are stated for non-randomized alarms). No error of
+    the paper found at the statement check.
+  sorry_count: 30
   sorry_in_definitions: 0
 
 automation:
@@ -106,19 +106,19 @@ alignment:
     - source: "thm:3-1 — Theorem 3.1"
       lean: "Ramdas2026Complete.theorem_3_1"
       module: "Ramdas2026Complete.Ram2026.Theorem3_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: >-
         The rational-level form of (v) is a separate item of the list; the supermartingale property of (viii) is stated through set integrals, for a nonnegative process.
     - source: "cor:3-2 — Corollary 3.2"
       lean: "Ramdas2026Complete.corollary_3_2"
       module: "Ramdas2026Complete.Ram2026.Corollary3_2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "cor:3-6 — Corollary 3.6"
       lean: "Ramdas2026Complete.corollary_3_6"
       module: "Ramdas2026Complete.Ram2026.Corollary3_6"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:3-8 — Proposition 3.8"
       lean: "Ramdas2026Complete.proposition_3_8"
@@ -364,17 +364,16 @@ alignment:
     - source: "ex:5-2 — Example 5.2"
       lean: "Ramdas2026Complete.example_5_2"
       module: "Ramdas2026Complete.Ram2026.Example5_2"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
-        The certificates; the detection consequence is Theorem 4.6. The proof is complete up to
-        theorem_3_1 (condition (vi) to (iv)), on which it rests, as in the paper.
+        The certificates; the detection consequence is Theorem 4.6. The proof rests on theorem_3_1
+        (condition (vi) to (iv)), as in the paper.
     - source: "ex:5-3 — Example 5.3"
       lean: "Ramdas2026Complete.example_5_3"
       module: "Ramdas2026Complete.Ram2026.Example5_3"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The certificates and the expectation identity; the detection consequence is Theorem 4.6.
-        The proof is complete up to theorem_3_1 (condition (vi) to (iv)), on which it rests, as in
-        the paper.
+        The proof rests on theorem_3_1 (condition (vi) to (iv)), as in the paper.

@@ -5,20 +5,76 @@ Library-shaped material the paper needs beyond LMLExplore, at the generality of 
 
 \begin{lemma}[Finite-block events]
   \label{lem:block-events}
+  \lean{MeasureTheory.IsStoppingTime.exists_measurableSet_initSeg_preimage}
+  \leanok
   For a stopping time $\tau$ of the coordinate filtration and $n \ge 1$, $\{\tau \le n\} = \{(X_1, \dots, X_n) \in B_n\}$ for a measurable $B_n$, with $P^n(B_n) = P^\infty(\tau \le n)$.
 \end{lemma}
 
 \begin{proof}
-  Doob--Dynkin for the $\sigma$-algebra of the first $n$ coordinates (LMLExplore's \texttt{initSeg} and \texttt{measurePreserving\_initSeg}).
+  \leanok
+  Doob--Dynkin for the $\sigma$-algebra of the first $n$ coordinates (LMLExplore's \texttt{piLT\_eq\_comap\_initSeg} and \texttt{measurePreserving\_initSeg}).
 \end{proof}
 
-\begin{lemma}[Block-offset mixtures]
+\begin{lemma}[Block mixtures]
   \label{lem:block-mixture}
-  For a bounded block bet $g$ of $m$ observations with null expectation at most one, the average over the $m$ offsets of its running block products is an e-process for the i.i.d.\ null, and countable positive mixtures of e-processes are e-processes; under $Q^\infty$ its logarithm grows like $(1/m)\mathbb E_{Q^m}\log g$.
+  \lean{ProbabilityTheory.familyBet, ProbabilityTheory.familyBet_pos, ProbabilityTheory.isEVar_familyBet, ProbabilityTheory.isEProcess_timeMixture_familyBet, ProbabilityTheory.ae_le_liminf_log_familyBet, ProbabilityTheory.ae_le_liminf_log_timeMixture_familyBet, ProbabilityTheory.ae_tendsto_timeMixture_familyBet_top, ENNReal.tendsto_atTop_top_of_pos_lt_liminf_log_div, ProbabilityTheory.tsum_measure_familyBet_lt_two_ne_top, ProbabilityTheory.exists_lintegral_hittingAfter_timeMixture_familyBet_le}
+  \leanok
+  Let $g_i$ be functions of blocks of $m_i$ observations with $e^{g_i}$ an e-variable for the $m_i$-sample null. The bet of $n$ observations of the family, the mixture with weights $2^{-(i+1)}$ of the products of $e^{g_i}$ over the $\lfloor n/m_i \rfloor$ complete blocks, is an e-variable for the $n$-sample null, and its time mixture is an e-process for the i.i.d.\ null. Under $Q^\infty$ its logarithm grows at least like $(1/m_i)\mathbb E_{Q^{m_i}} g_i$; it tends to $\infty$ when some $g_i$, $m_i \ge 1$, has a positive mean; the bets are below $2$ with summable probabilities when $g_i$ is moreover bounded; and the first time the time mixture reaches $1/\alpha$ has expectation $O(\log(1/\alpha))$ when $g_i$ is bounded above.
 \end{lemma}
 
 \begin{proof}
-  Optional stopping on each offset (LMLExplore's \texttt{isEVar\_seqBlockProd}, \texttt{timeMixture}, \texttt{isEProcess\_tsum\_mul}) and the strong law along blocks (\texttt{strong\_law\_ae\_seqBlock\_nat\_div}).
+  \leanok
+  Products of e-variables over disjoint blocks (LMLExplore's \texttt{isEVar\_seqBlockProd}), the time mixture (\texttt{isEProcess\_timeMixture}, \texttt{liminf\_log\_div\_le\_liminf\_log\_timeMixture\_div}), the strong law along blocks (\texttt{strong\_law\_ae\_seqBlock\_nat\_div}), the summability of lower deviations along blocks (\texttt{tsum\_measure\_sum\_seqBlock\_lt\_mul\_ne\_top}) and Wald's bound (\texttt{lintegral\_hittingAfter\_sum\_seqBlock\_le}). The construction is the private one of LMLExplore's \texttt{BipolarRate/AttainsRate.lean}, made public. It replaces the block-offset averages of \cite[proof of Theorem 3.1]{Ram26}.
+\end{proof}
+
+\begin{lemma}[Bets from scores]
+  \label{lem:score-bets}
+  \lean{ProbabilityTheory.exists_bets_of_scores, ProbabilityTheory.sub_two_mul_sq_le_log_one_add}
+  \leanok
+  For bounded measurable scores $h_m$ of $N_m$ observations with nonpositive null means, the bets $\log(1 + h_m / (2C_m(k+1)))$, $k \in \mathbb N$, $C_m$ a bound of $h_m$, are bounded by $\log 2$ and the logarithms of e-variables, and one of them has a positive mean under $Q^{N_m}$ as soon as $h_m$ has.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\log(1+u) \ge u - 2u^2$ for $u \ge -1/2$.
+\end{proof}
+
+\begin{lemma}[One e-process from scores]
+  \label{lem:score-eprocess}
+  \lean{ProbabilityTheory.exists_isEProcess_of_scores}
+  \leanok
+  \uses{lem:block-mixture, lem:score-bets}
+  For bounded measurable scores $h_m$ of $N_m \ge 1$ observations with nonpositive null means, one e-process for the i.i.d.\ null tends to $\infty$ under $Q^\infty$, and its first time above $1/\alpha$ has expectation at most $A_Q + B_Q \log(1/\alpha)$, for every $Q$ under which some $h_m$ has a positive mean.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The time mixture of the bets of Lemma~\ref{lem:score-bets} (Lemma~\ref{lem:block-mixture}).
+\end{proof}
+
+\begin{lemma}[One test supermartingale on the clock $\lfloor\sqrt k\rfloor^2$]
+  \label{lem:sq-block-supermartingale}
+  \lean{ProbabilityTheory.sqBlockProd, ProbabilityTheory.monotone_sqrt_sq, ProbabilityTheory.sqrt_sq_le, ProbabilityTheory.tendsto_sqrt_sq_div, ProbabilityTheory.isTestSupermartingale_sqBlockProd, ENNReal.tendsto_prod_range_top, ProbabilityTheory.ae_tendsto_sqBlockProd_top, ProbabilityTheory.exists_isTestSupermartingale_sqBlockProd_of_scores}
+  \leanok
+  \uses{lem:block-mixture, lem:score-bets}
+  The product of the bets $G_{2j+1}$ of e-variables of the sample nulls on the blocks $[j^2, (j+1)^2)$ of observations, $j < \lfloor \sqrt k \rfloor$, is a test supermartingale for the i.i.d.\ null and the filtration sampled at the clock $t_k = \lfloor\sqrt k\rfloor^2$, which has $t_k \le k$ and $t_k/k \to 1$. It tends to $\infty$ under $Q^\infty$ when the probabilities $Q^n(G_n < 2)$ are summable; with the bets of the family of the scores, for every $Q$ under which some score has a positive mean.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Each block is independent of the observations before it (LMLExplore's \texttt{lintegral\_mul\_comp\_shift\_iterate}); Borel--Cantelli. This replaces the interleaving of the blocks of \cite[proof of Theorem 3.1, (vi) $\Rightarrow$ (viii)]{Ram26}.
+\end{proof}
+
+\begin{lemma}[Countably many rectangles]
+  \label{lem:countable-rectangles}
+  \lean{MeasurableSpace.exists_countable_measurableSet_generateFrom, MeasurableSet.exists_countable_measurableSet_generateFrom_pi}
+  \leanok
+  A set measurable for the $\sigma$-algebra generated by a family is measurable for the $\sigma$-algebra generated by a countable subfamily; a measurable set of $\mathsf X^n$ is measurable for the $\sigma$-algebra generated by the rectangles whose sides lie in a countable family of measurable sets.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The sets with the property form a $\sigma$-algebra that contains the generators.
 \end{proof}
 
 \begin{lemma}[Restarted e-processes]
