@@ -6,76 +6,104 @@ Sections 3.2--3.4 of \cite{Ram26}: when individual testability assembles into on
 \begin{proposition}[{\cite[Example 3.11]{Ram26}}]
   \label{ex:3-11}
   \lean{Ramdas2026Complete.example_3_11}
+  \leanok
   For the point masses on $[0,1]$ against the laws that are not point masses, no one-observation randomized test separates any alternative, the event $\{x_1 \ne x_2\}$ is a certificate of two observations, and the separation is not uniform: $Q_\varepsilon^2(x_1 \ne x_2) = 2\varepsilon(1-\varepsilon)$.
 \end{proposition}
 
 \begin{proof}
+  \leanok
   $\sup_x \varphi(x) \ge \mathbb E_Q\varphi$; the diagonal is closed; $Q^2(x_1 \ne x_2) = 1 - \sum_x Q\{x\}^2 > 0$ for non-point masses.
+\end{proof}
+
+\begin{lemma}[{\cite[Remark 3.13]{Ram26}}]
+  \label{lem:score-certificates}
+  \lean{Ramdas2026Complete.exists_certificate_of_score, Ramdas2026Complete.hasFiniteBlockCertificates_of_scores}
+  \leanok
+  A bounded score $h$ of $n$ observations with $\mathbb E_{P^n}h \le 0$ for every $P \in \mathcal P$ gives, for every $\delta > 0$, an event $B$ of $N \ge 1$ observations with $\pi_N(B) < Q^N(B)$ for every $Q$ with $\mathbb E_{Q^n}h \ge \delta$. Hence countably many such scores separating every alternative give finite-block certificates: the implication (vi)$\Rightarrow$(iv) of Theorem~\ref{thm:3-1}, without its other conditions.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The event that the sum of $h$ over $k$ independent blocks exceeds $k\delta/2$: by Hoeffding's inequality its null probability is at most $1/4$ and its probability under such $Q$ at least $3/4$ once $k > 32 \lVert h\rVert_\infty^2/\delta^2$ (LMLExplore's \texttt{iIndepFun\_seqBlock} and \texttt{measureReal\_le\_abs\_sum\_sub\_integral\_le}). For the countable family, one event per score and per margin $1/(j+1)$.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 3.14]{Ram26}}]
   \label{prop:3-14}
   \lean{Ramdas2026Complete.proposition_3_14}
-  \uses{thm:3-1}
+  \leanok
+  \uses{lem:score-certificates}
   If every alternative is separated by an admissible score and $\mathcal Q$ is Lindelöf for the topology with subbase $\{Q \mid \mathbb E_{Q^n}h > 0\}$, finite-block certificates exist.
 \end{proposition}
 
 \begin{proof}
-  The individual separating sets form an open cover; a countable subcover gives countably many certificates.
+  \leanok
+  \uses{lem:score-certificates}
+  The individual separating sets form an open cover; a countable subcover gives countably many separating scores, hence certificates by Lemma~\ref{lem:score-certificates}.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 3.15]{Ram26}}]
   \label{prop:3-15}
   \lean{Ramdas2026Complete.proposition_3_15}
-  \uses{prop:3-14}
+  \leanok
+  \uses{lem:score-certificates}
   On a Polish space, if every alternative is separated by a bounded continuous score, finite-block certificates exist.
 \end{proposition}
 
 \begin{proof}
-  The sets $\{Q \mid \mathbb E_{Q^n}h > 0\}$ are weakly open and the space of probability measures is second countable, hence hereditarily Lindelöf: Proposition~\ref{prop:3-14}.
+  \leanok
+  \uses{lem:score-certificates}
+  The sets $\{Q \mid \mathbb E_{Q^n}h > 0\}$ are weakly open, since $R \mapsto R^n$ is weakly continuous (Mathlib's \texttt{ProbabilityMeasure.continuous\_pi}), and the space of probability measures is second countable (LMLExplore's \texttt{instSecondCountableTopologyProbabilityMeasure}): countably many of them cover the alternatives, and Lemma~\ref{lem:score-certificates} concludes. The topology of Proposition~\ref{prop:3-14} is not used: its subbasic sets need not be weakly open.
 \end{proof}
 
 \begin{lemma}[{\cite[Lemma 3.16]{Ram26}}]
   \label{lem:3-16}
-  \lean{Ramdas2026Complete.lemma_3_16}
+  \lean{Ramdas2026Complete.lemma_3_16, Ramdas2026Complete.integral_centeredKernel_prod_self}
+  \leanok
   For a bounded measurable symmetric positive definite kernel $k$ and $r_Q = \inf_P \mathrm{MMD}_k(P, Q) > 0$, the score $r_Q^2 - k_Q$ is a two-observation certificate for $Q$, continuous when $k$ is.
 \end{lemma}
 
 \begin{proof}
-  $\mathbb E_{P^2}k_Q = \mathrm{MMD}_k^2(P,Q) \ge r_Q^2$ and $\mathbb E_{Q^2}k_Q = 0$.
+  \leanok
+  $\mathbb E_{P^2}k_Q = \mathrm{MMD}_k^2(P,Q) \ge r_Q^2$, since $0 < r_Q \le \mathrm{MMD}_k(P, Q)$, and $\mathbb E_{Q^2}k_Q = 0$ by Fubini; continuity by dominated convergence. Neither the symmetry nor the positive definiteness of $k$ is used.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 3.17]{Ram26}}]
   \label{prop:3-17}
-  \lean{Ramdas2026Complete.proposition_3_17}
-  \uses{lem:3-16, thm:3-1}
+  \lean{Ramdas2026Complete.proposition_3_17, Ramdas2026Complete.exists_le_tvDist_of_hasFiniteBlockCertificates, Ramdas2026Complete.exists_finset_rat_of_le_tvDist}
+  \leanok
+  \uses{lem:score-certificates}
   On a countable discrete space, finite-block certificates exist exactly when every alternative is outside the $\ell^1$-closure of the null, and symmetric two-observation scores then suffice.
 \end{proposition}
 
 \begin{proof}
-  Block probabilities are $\ell^1$-continuous functions of the law, which gives the converse; the
-  forward direction builds symmetric two-observation scores from the $\ell^1$ separation of each
-  alternative and assembles them countably, the alternatives being $\ell^1$-separable.
+  \leanok
+  \uses{lem:score-certificates}
+  The $\ell^1$ distance is the total-variation distance, and $d_{\mathrm{TV}}(P^n, Q^n) \le n\, d_{\mathrm{TV}}(P, Q)$ (LMLExplore's \texttt{etvDist\_pi\_const\_le\_card\_mul}), which gives necessity. Conversely, the scores $c - \sum_{(z, a) \in F}(\mathbf 1\{x = z\} - a)(\mathbf 1\{y = z\} - a)$, for finite sets $F$ of points with rational weights and rational $c$, have mean $c - \sum_{(z,a) \in F}(P\{z\} - a)^2$ under $P^2$ and are countably many: a finite set carrying all but $\varepsilon/8$ of the mass of $Q$, the Cauchy--Schwarz inequality and rational approximations of the masses of $Q$ give one for every alternative at distance at least $\varepsilon$ from the null. Lemma~\ref{lem:score-certificates} concludes; the paper's kernel $\mathbf 1\{x = y\}$ and Proposition~\ref{prop:3-15} are not needed.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 3.18]{Ram26}}]
   \label{prop:3-18}
-  \lean{Ramdas2026Complete.proposition_3_18}
-  \uses{lem:3-16, prop:3-15}
+  \lean{Ramdas2026Complete.proposition_3_18, Ramdas2026Complete.exists_certificate_two_of_isCompact}
+  \leanok
+  \uses{prop:3-15}
   On a Polish space, every law outside a weakly compact null has a bounded continuous symmetric two-observation certificate, so finite-block certificates exist against every set of alternatives outside the null.
 \end{proposition}
 
 \begin{proof}
-  Lemma~\ref{lem:3-16} with a bounded continuous characteristic kernel, whose MMD is weakly continuous and positive on the compact null; Proposition~\ref{prop:3-15}.
+  \leanok
+  \uses{prop:3-15}
+  Each law of the null differs from $Q$ on some bounded continuous $f$, on a weak neighbourhood; compactness gives finitely many $f$, and the finite feature kernel $\sum_f (f(x) - \mathbb E_Q f)(f(y) - \mathbb E_Q f)$, whose mean $\sum_f (\mathbb E_P f - \mathbb E_Q f)^2$ under $P^2$ is weakly continuous and positive on the compact null, has a positive minimum $c$ there: the score is $c$ minus the kernel. Proposition~\ref{prop:3-15} gives the certificates.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 3.21]{Ram26}}]
   \label{ex:3-21}
-  \lean{Ramdas2026Complete.example_3_21}
+  \lean{Ramdas2026Complete.example_3_21, Ramdas2026Complete.exists_countable_pi_compl_subset_or_disjoint}
+  \leanok
   On an uncountable set with the countable--cocountable $\sigma$-algebra, the measure $P_0$ that vanishes on countable sets exists, every point mass is perfectly separated from it, and yet no finite-block certificates separate all point masses.
 \end{proposition}
 
 \begin{proof}
+  \leanok
   Every bounded measurable function of $n$ observations is constant off $S^n$ for a countable $S$, so each test separates at most countably many point masses.
 \end{proof}
 

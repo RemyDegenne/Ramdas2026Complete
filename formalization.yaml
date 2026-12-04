@@ -54,13 +54,15 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 4 are proved (Lemma
-    2.3, from LMLExplore; Example 5.1; Propositions 3.8 and 3.10). Examples 5.2 and 5.3 are proved
-    from Theorem 3.1, condition (vi) to (iv), and are complete once it is (2026-12-04). Not formalized: the remarks, Example
-    3.29 (it rests on Theorem 1 of Lalley and Nobel, an external result), and alarms with auxiliary
-    randomization (not needed for the constructions by Remark 4.13; the converses are stated for
-    non-randomized alarms). No error of the paper found at the statement check.
-  sorry_count: 40
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 11 are proved (Lemma
+    2.3, from LMLExplore; Example 5.1; Propositions 3.8 and 3.10; the assembly chapter: Example
+    3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21). Examples 5.2 and 5.3 are
+    proved from Theorem 3.1, condition (vi) to (iv), and are complete once it is (2026-12-04). Not
+    formalized: the remarks, Example 3.29 (it rests on Theorem 1 of Lalley and Nobel, an external
+    result), and alarms with auxiliary randomization (not needed for the constructions by Remark
+    4.13; the converses are stated for non-randomized alarms). No error of the paper found at the
+    statement check.
+  sorry_count: 33
   sorry_in_definitions: 0
 
 automation:
@@ -142,41 +144,43 @@ alignment:
     - source: "ex:3-11 — Example 3.11"
       lean: "Ramdas2026Complete.example_3_11"
       module: "Ramdas2026Complete.Ram2026.Example3_11"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The bound on the distance of the hulls of the subfamilies is not formalized.
     - source: "prop:3-14 — Proposition 3.14"
       lean: "Ramdas2026Complete.proposition_3_14"
       module: "Ramdas2026Complete.Ram2026.Proposition3_14"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:3-15 — Proposition 3.15"
       lean: "Ramdas2026Complete.proposition_3_15"
       module: "Ramdas2026Complete.Ram2026.Proposition3_15"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "lem:3-16 — Lemma 3.16"
       lean: "Ramdas2026Complete.lemma_3_16"
       module: "Ramdas2026Complete.Ram2026.Lemma3_16"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
+      note: >-
+        The proof uses neither the symmetry nor the positive definiteness of the kernel, which the statement keeps as the paper does.
     - source: "prop:3-17 — Proposition 3.17"
       lean: "Ramdas2026Complete.proposition_3_17"
       module: "Ramdas2026Complete.Ram2026.Proposition3_17"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: >-
         Outside the l1-closure is stated as a positive l1 distance.
     - source: "prop:3-18 — Proposition 3.18"
       lean: "Ramdas2026Complete.proposition_3_18"
       module: "Ramdas2026Complete.Ram2026.Proposition3_18"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:3-21 — Example 3.21"
       lean: "Ramdas2026Complete.example_3_21"
       module: "Ramdas2026Complete.Ram2026.Example3_21"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "lem:3-22 — Lemma 3.22"
       lean: "Ramdas2026Complete.lemma_3_22"

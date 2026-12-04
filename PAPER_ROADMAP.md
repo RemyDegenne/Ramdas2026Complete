@@ -15,11 +15,11 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | todo | `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | staged | S1 | todo | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | staged | S2 | todo | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
-| R10 | Countable assembly criteria and two-observation certificates | staged | S3 | todo | `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
+| R10 | Countable assembly criteria and two-observation certificates | staged | S3 | proved | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
 | R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | staged | S3 | todo | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
 | R12 | Change detectability: optional-horizon and fixed-horizon ARL validity, the Lorden delay, universality of e-detectors, the characterization by finite-block certificates | staged | S4 | todo | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean` |
 | R13 | Sharp detection rates: the information lower bound and its attainment | staged | S4 | todo | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean` |
-| R14 | Examples of assembly: two observations, the countable–cocountable obstruction | paper | | todo | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
+| R14 | Examples of assembly: two observations, the countable–cocountable obstruction | paper | | proved | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
 | R15 | Examples of detection: mean changes, vacuous ARL comparisons, ordinary ARL | paper | | todo | `Ram2026/Example4_14.lean`, `Ram2026/Example4_18.lean`, `Ram2026/Example4_21.lean` |
 
 ## Notes
@@ -40,6 +40,11 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   observations under every alternative of positive mean; a port makes the private lemmas of that
   file public and adds this form there. Propositions 3.8 and 3.10 are proved; Corollary 3.9 waits
   for Theorem 3.1.
+- R10: `Ram2026/ScoreCertificates.lean` turns countably many admissible bounded scores into
+  finite-block certificates directly, by Hoeffding's inequality on independent blocks
+  ([Ram26, Remark 3.13]), so the assembly results do not depend on [Ram26, Theorem 3.1]. The port
+  of S3 can state its results with this lemma, before R5. Examples 5.2 and 5.3 (R11) can reach
+  their certificates through `hasFiniteBlockCertificates_of_scores` instead of Theorem 3.1.
 - R11: the three examples are proved in their files. Examples 5.2 and 5.3 reach the certificates
   through `hasFiniteBlockCertificates_of_integral_ne_zero` (`Ram2026/Example5_2.lean`), which
   applies [Ram26, Theorem 3.1] (vi) ⇒ (iv): the item is `proved` once `theorem_3_1` is. Example

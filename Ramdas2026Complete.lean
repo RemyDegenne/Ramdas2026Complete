@@ -34,6 +34,7 @@ public import Ramdas2026Complete.Ram2026.Proposition3_27
 public import Ramdas2026Complete.Ram2026.Proposition3_8
 public import Ramdas2026Complete.Ram2026.Proposition4_5
 public import Ramdas2026Complete.Ram2026.Proposition4_7
+public import Ramdas2026Complete.Ram2026.ScoreCertificates
 public import Ramdas2026Complete.Ram2026.Theorem3_1
 public import Ramdas2026Complete.Ram2026.Theorem3_23
 public import Ramdas2026Complete.Ram2026.Theorem4_6

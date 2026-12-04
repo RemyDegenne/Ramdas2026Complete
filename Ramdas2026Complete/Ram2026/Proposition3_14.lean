@@ -5,7 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import Ramdas2026Complete.Ram2026.Defs
+public import Ramdas2026Complete.Ram2026.ScoreCertificates
 
 /-!
 # A Lindelöf assembly criterion
@@ -43,6 +43,28 @@ theorem proposition_3_14 {Pcal Qcal : Set (Measure 𝓧)} (hP : ∀ P ∈ Pcal,
         (∀ P ∈ Pcal, ∫ x, h x ∂Measure.pi (fun _ : Fin n ↦ P) ≤ 0) ∧
         U = {Q : Qcal | 0 < ∫ x, h x ∂Measure.pi (fun _ : Fin n ↦ (Q : Measure 𝓧))}})) :
     HasFiniteBlockCertificates Pcal Qcal := by
-  sorry
+  let : TopologicalSpace Qcal := TopologicalSpace.generateFrom
+    {U | ∃ (n : ℕ) (h : (Fin n → 𝓧) → ℝ), Measurable h ∧ (∃ C, ∀ x, |h x| ≤ C) ∧
+      (∀ P ∈ Pcal, ∫ x, h x ∂Measure.pi (fun _ : Fin n ↦ P) ≤ 0) ∧
+      U = {Q : Qcal | 0 < ∫ x, h x ∂Measure.pi (fun _ : Fin n ↦ (Q : Measure 𝓧))}}
+  -- the admissible scores, and their positivity sets, which are subbasic open sets
+  let ι := {p : (n : ℕ) × ((Fin n → 𝓧) → ℝ) // Measurable p.snd ∧ (∃ C, ∀ x, |p.snd x| ≤ C) ∧
+    ∀ P ∈ Pcal, ∫ x, p.snd x ∂Measure.pi (fun _ : Fin p.fst ↦ P) ≤ 0}
+  let U : ι → Set Qcal := fun p ↦
+    {Q | 0 < ∫ x, p.val.snd x ∂Measure.pi (fun _ : Fin p.val.fst ↦ (Q : Measure 𝓧))}
+  have hUo (p : ι) : IsOpen (U p) := by
+    obtain ⟨⟨n, h⟩, hm, hb, hnull⟩ := p
+    exact TopologicalSpace.isOpen_generateFrom_of_mem ⟨n, h, hm, hb, hnull, rfl⟩
+  have hcover : (univ : Set Qcal) ⊆ ⋃ p, U p := by
+    rintro Q -
+    obtain ⟨n, h, hm, hb, hnull, hQh⟩ := hind Q Q.prop
+    exact mem_iUnion.2 ⟨⟨⟨n, h⟩, hm, hb, hnull⟩, hQh⟩
+  -- a countable subcover gives countably many separating scores
+  obtain ⟨r, hr, hrU⟩ := isLindelof_univ.elim_countable_subcover U hUo hcover
+  have : Countable r := hr.to_subtype
+  refine hasFiniteBlockCertificates_of_scores (ι := r) hP hQ (fun p ↦ p.val.prop.left)
+    (fun p ↦ p.val.prop.right.left) (fun p ↦ p.val.prop.right.right) fun Q hQ' ↦ ?_
+  obtain ⟨p, hp, hQp⟩ := mem_iUnion₂.1 (hrU (mem_univ ⟨Q, hQ'⟩))
+  exact ⟨⟨p, hp⟩, hQp⟩
 
 end Ramdas2026Complete
