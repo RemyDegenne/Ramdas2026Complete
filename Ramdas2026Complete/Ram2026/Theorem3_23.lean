@@ -374,4 +374,55 @@ theorem theorem_3_23 {Pcal Qcal : Set (Measure 𝓧)} (hP : ∀ P ∈ Pcal, IsPr
     exists_eq_iSup_klPlus_of_ae_tendsto hP hQ hcash.1 fun Q hQm ↦ (hlim Q hQm).1
   tfae_finish
 
+/-! ### Countable classes -/
+
+/-- **Rate recovery from a countable family of bets** [Ram26, (3.15)]: bounded block bets indexed
+by a nonempty countable type whose normalized expected log payoffs have supremum at least the
+intrinsic rate at every alternative recover the rates; the reverse inequality holds for every bet
+[Ram26, (3.6)]. -/
+lemma hasRateRecovery_of_le_iSup {Pcal Qcal : Set (Measure 𝓧)} {ι : Type*} [Countable ι]
+    [Nonempty ι] (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P)
+    (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
+    {m : ι → ℕ} {g : (i : ι) → (Fin (m i) → 𝓧) → ℝ} (hm : ∀ i, 1 ≤ m i)
+    (hg : ∀ i, IsBoundedBet Pcal (m i) (g i))
+    (hle : ∀ Q ∈ Qcal, bipolarRate Q Pcal ≤
+      ⨆ i, (((∫ x, Real.log (g i x) ∂Measure.pi (fun _ : Fin (m i) ↦ Q)) / m i : ℝ) : EReal)) :
+    HasRateRecovery Pcal Qcal := by
+  obtain ⟨e, he⟩ := exists_surjective_nat ι
+  refine ⟨fun j ↦ m (e j), fun j ↦ g (e j), fun j ↦ hm _, fun j ↦ hg _, fun Q hQm ↦ ?_⟩
+  have := hQ Q hQm
+  set T : ι → EReal := fun i ↦ (((∫ x, Real.log (g i x)
+    ∂Measure.pi (fun _ : Fin (m i) ↦ Q)) / m i : ℝ) : EReal)
+  change bipolarRate Q Pcal = ⨆ j, T (e j)
+  rw [he.iSup_comp T]
+  exact le_antisymm (hle Q hQm) (iSup_le fun i ↦
+    (hg i).integral_log_div_le_bipolarRate hP (Nat.one_le_iff_ne_zero.1 (hm i)) Q)
+
+/-- **Countable rate recovery on a countable class** [Ram26, proof of Proposition 3.27 (ii)]: on a
+countable class of alternatives, countably many bounded block bets recover the intrinsic rates. This
+is LMLExplore's attainment of the rate on countable classes
+(`ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_countable`), through the bounded
+bets of its third equivalent condition (`ProbabilityTheory.exists_attainsBipolarRate_tfae`). -/
+lemma hasRateRecovery_of_countable {Pcal Qcal : Set (Measure 𝓧)}
+    (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
+    (hc : Qcal.Countable) : HasRateRecovery Pcal Qcal := by
+  obtain ⟨len, g, hlen, hgm, hgb, hge, hsup⟩ :=
+    ((exists_attainsBipolarRate_tfae hP Qcal).out 1 3).1
+      (exists_isEProcess_attainsBipolarRate_of_countable hP hc)
+  choose C hC using hgb
+  have hle (i : ℕ) (x : Fin (len i) → 𝓧) : Real.exp (g i x) ≤ Real.exp (C i) :=
+    Real.exp_le_exp.2 (le_of_abs_le (hC i x))
+  refine ⟨len, fun i x ↦ Real.exp (g i x), hlen, fun i ↦ ⟨(hgm i).exp,
+    ⟨Real.exp (-C i), Real.exp (C i), Real.exp_pos _, fun x ↦
+      ⟨Real.exp_le_exp.2 (neg_le_of_abs_le (hC i x)), hle i x⟩⟩, fun P hPm ↦ ?_⟩,
+    fun Q hQm ↦ ?_⟩
+  · have := hP P hPm
+    have h1 := (hge i).lintegral_le_one (pi_mem_sampleNull hPm)
+    rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun x ↦ (Real.exp_pos _).le)
+      (hgm i).exp.aestronglyMeasurable]
+    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using h1)
+  · have := hQ Q hQm
+    simp_rw [Real.log_exp]
+    exact (hsup Q hQm).symm
+
 end Ramdas2026Complete

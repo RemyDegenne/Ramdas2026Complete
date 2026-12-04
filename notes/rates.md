@@ -46,6 +46,49 @@ Proposition 3.27 (i) of [Ram26].
   need the tests repeated on fresh portions of the sequence; Proposition 3.25; Proposition 3.27 (ii)
   and (iii).
 
+Round of 2026-12-04, slot 1 (second round on chap:rates): Proposition 3.25 (a), (b) and its compact
+case, Proposition 3.27 (ii) and (iii).
+
+- **Oracle processes on countable classes.** [Ram26] takes them from the point-alternative result
+  of Ram and Ramdas; here `Ramdas2026Complete.hasRateRecovery_of_countable` takes countable rate
+  recovery on any countable class from LMLExplore's
+  `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_countable` (through the third
+  condition of `exists_attainsBipolarRate_tfae`, whose bounded functions `g` give the bets `e^g`),
+  and Theorem 3.23 makes it a cash-hedged process.
+- **Mixtures (3.22) are not built by hand**: the closure of attainable profiles under countable
+  suprema, Proposition 3.27 (i), already gives a cash-hedged process whose rate dominates every
+  member of a countable family (`exists_isCashHedged_forall_growthRate_le`). Patching a countable
+  deficit set is a mixture of two (`exists_isCashHedged_growthRate_le_of_countable`).
+- **Scalar optima of (iii)**: the suprema and infima over cash-hedged processes are approached by
+  sequences (`exists_seq_tendsto_sSup`, `exists_seq_tendsto_sInf` in `EReal`), and one mixture
+  dominates the whole sequence. The case `Δ* = ∞` of the paper needs no separate argument.
+- **Proposition 3.25 (a) without Lindelöf's theorem**: the family is indexed by a center `R` of the
+  countable dense set, a radius `1 / (k + 1)` and a rational level `r`, with a bet whose payoff
+  exceeds `r` on the whole ball when one exists. The payoffs are Lipschitz in total variation,
+  `|𝔼_{Q^m} log g - 𝔼_{R^m} log g| ≤ B m d_TV(Q, R)`.
+- **Proposition 3.25 (b) with boxes instead of Csiszár's bound.** The weak neighbourhoods are boxes
+  `|∫ f_i dR - ∫ f_i dQ| ≤ ε` of finitely many bounded continuous functions
+  (`ProbabilityTheory.exists_forall_lt_klInf_of_lowerSemicontinuousAt`, by LMLExplore's
+  contradiction argument), whose null probabilities LMLExplore's
+  `ofReal_exp_mul_measure_pi_le_one` bounds by `e^{-n c}`; this replaces the nonasymptotic Sanov
+  bound for convex sets. Second countability of the weak topology is LMLExplore's
+  `instSecondCountableTopologyProbabilityMeasure` (separable pseudo-metrizable spaces), and the
+  countable subcover `TopologicalSpace.isOpen_iUnion_countable`. The bets are
+  `1/2 + (1/2) e^{n c} 1_A` (`exists_isBoundedBet_sub_log_two_le`), with the weak law of large
+  numbers `one_sub_div_le_measureReal_pi_forall_abs_sum_div_sub_le` on the boxes of half width.
+- **Plan for the converse of Proposition 3.24 and Corollary 3.28.** The converse of Proposition
+  3.24 is Corollary 3.28 (2) ⇒ (1) for `r = Γ`, followed by Theorem 3.23 (iv) ⇒ (ii)
+  (`hasRateRecovery_of_le_growthRate`). For (2) ⇒ (1): for the levels `e^{-ℓ}`, bets on the events
+  `{S_k ≤ N}` of the tests restarted `k` times (LMLExplore's `ProbabilityTheory.restartTime`, with
+  the finite duration `min (τ, N + 1)`, whose `k` rounds end by `N` exactly when the `k` rounds of
+  `τ` do), whose null probability is at most `α^k` by the strong Markov property
+  (`DependsOnBefore.lintegral_indicator_mul_comp_shift_iterate`), with the bet of
+  `exists_isBoundedBet_sub_log_two_le` at `t = k ℓ`; the missing piece is
+  `Q^∞(S_k ≤ k (𝔼_Q τ + ε)) → 1`, a weak law for the restarted rounds, which needs their
+  independence under `Q^∞`. Proposition 3.27 (i) then gives attainability. (1) ⇒ (3) is the
+  second half of the proof of `proposition_3_24_sharp` for a profile `r` in place of `Γ`, and
+  (3) ⇒ (2) its level-`α` threshold tests.
+
 No error of the paper was found in these proofs.
 
 [Ram26] A. Ramdas, *A complete characterization of sequential testability and change

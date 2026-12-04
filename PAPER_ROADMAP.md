@@ -13,7 +13,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | PR #781 | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
 | R6 | Simultaneous attainment of the intrinsic rate: rate recovery by events and bets, sharp expected stopping times, the raw KL projection | target | EValues 6.1 | todo | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean`, `Ram2026/Proposition3_24.lean`, `Ram2026/Corollary3_26.lean` |
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | PR #782 | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
-| R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | staged | S1 | todo | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
+| R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | staged | S1 | todo | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | staged | S2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and two-observation certificates | staged | S3 | proved | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
 | R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | staged | S3 | proved | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
@@ -54,8 +54,15 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `LMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, from commit `30d4d95` of this repository.
 - R8: [Ram26, Proposition 3.27 (i)] is proved (`Ram2026/Proposition3_27.lean`), from Lemma 3.22
   and the bounded bets that dominate the expected growth of an e-process
-  (`exists_isBoundedBet_growthRate_le_iSup`, `Ram2026/Theorem3_23.lean`); Proposition 3.25,
-  Proposition 3.27 (ii), (iii) and Corollary 3.28 are open.
+  (`exists_isBoundedBet_growthRate_le_iSup`, `Ram2026/Theorem3_23.lean`); (ii) and (iii) through
+  the closure under countable suprema and the oracle processes of countable classes
+  (`hasRateRecovery_of_countable`, from LMLExplore's `exists_isEProcess_attainsBipolarRate_of_countable`).
+  Proposition 3.25 is proved: (a) by the Lipschitz bound of expected log payoffs in total
+  variation, (b) with LMLExplore's `bipolarRate_eq_klInf_of_lowerSemicontinuousAt`, the second
+  countability of the weak topology and the Sanov-type bound `ofReal_exp_mul_measure_pi_le_one`
+  on boxes of bounded continuous functions; `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean`
+  holds the boxes, and a port puts the lemma in `EValues/BipolarRate/WeakSemicontinuity.lean`.
+  Corollary 3.28 is open.
 - R9: `ForLMLExplore/EValues/BlockTest.lean` states the block test of LMLExplore's
   `EValues/BipolarRate/SequentialTest.lean` for a given bet, with a bound on the expected number of
   observations under every alternative of positive mean; a port makes the private lemmas of that

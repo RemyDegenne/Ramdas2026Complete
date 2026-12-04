@@ -26,9 +26,9 @@ proved, which completes Examples 5.2 and 5.3. The assembly chapter (Example 3.11
 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21) is proved, with its design decisions in
 `notes/assembly.md`, and so are Propositions 3.8 and 3.10, Corollary 3.9 and Proposition 4.7, the
 information lower bound for detection delays (`notes/detection-rates.md`). In the rates chapter,
-Lemma 3.22, Theorem 3.23, Corollary 3.26, Proposition 3.24 (3.17) and (3.18) and Proposition
-3.27 (i) are proved (`notes/rates.md`); (3.17) needs the paper's `τ ≥ 1`, which its frozen Lean
-statement missed (`notes/statement-corrections.md`). The change-detection chapter (Lemma 4.2,
+Lemma 3.22, Theorem 3.23, Proposition 3.24 (3.17) and (3.18), Proposition 3.25, Corollary 3.26
+and Proposition 3.27 are proved (`notes/rates.md`); (3.17) needs the paper's `τ ≥ 1`, which its
+frozen Lean statement missed (`notes/statement-corrections.md`). The change-detection chapter (Lemma 4.2,
 Proposition 4.5, Theorem 4.6, Corollaries 4.15 and 4.19, Examples 4.14, 4.18 and 4.21) is proved,
 with a calibrated restarted block-bet e-detector and the deterministic clock of Remark 4.13
 (`notes/detection.md`). The others are left to phase 2. The

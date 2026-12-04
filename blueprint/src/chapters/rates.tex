@@ -63,6 +63,19 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
   The binary bets (3.9) of Lemma~\ref{lem:bounded-bets} give (i)$\Rightarrow$(ii); Lemma~\ref{lem:3-22} gives (ii)$\Rightarrow$(iii); the truncated logarithms of $(1+\mathcal E_n)/2$, through monotone convergence (LMLExplore's \texttt{eintegral\_le\_of\_forall\_min\_le}), give countably many bounded bets whose rates dominate the expected growth of any e-process, hence (iv)$\Rightarrow$(ii); the events $\{\mathcal E_n \ge e^{nr}\}$, $r \in \mathbb Q$, with null sizes at most $e^{-nr}$ by Markov's inequality and $\mathrm{kl}_+(q, a) \ge q\log(1/a) - \log 2$, give (iii)$\Rightarrow$(i), the reverse inequality being Lemma~\ref{lem:bounded-bets}.
 \end{proof}
 
+\begin{lemma}[Countable classes]
+  \label{lem:countable-rate-recovery}
+  \lean{Ramdas2026Complete.hasRateRecovery_of_le_iSup, Ramdas2026Complete.hasRateRecovery_of_countable, Ramdas2026Complete.isAttainableProfile_bipolarRate_of_countable}
+  \leanok
+  \uses{thm:3-23}
+  Bounded block bets indexed by a nonempty countable type whose rates have supremum at least $\Gamma$ on $\mathcal Q$ give countable rate recovery (3.15). On a countable class of alternatives, countable rate recovery holds, and $\Gamma$ is an attainable lower rate profile.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  A surjection from $\mathbb N$ onto the index type, and the bound (3.6) of Lemma~\ref{lem:bounded-bets}. On a countable class, LMLExplore attains the rate with one e-process (\texttt{exists\_isEProcess\_attainsBipolarRate\_of\_countable}); the bounded functions $g_i$ of its third equivalent condition (\texttt{exists\_attainsBipolarRate\_tfae}) give the bets $e^{g_i}$. Theorem~\ref{thm:3-23} turns rate recovery into a cash-hedged e-process attaining $\Gamma$ in expectation.
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 3.24]{Ram26}}]
   \label{prop:3-24}
   \lean{Ramdas2026Complete.proposition_3_24, Ramdas2026Complete.proposition_3_24_sharp, Ramdas2026Complete.proposition_3_24_converse, Ramdas2026Complete.exists_counterexample_proposition_3_24}
@@ -75,6 +88,19 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
   Wald's inequality (LMLExplore's \texttt{toENNReal\_log\_inv\_div\_bipolarRate\_le\_lintegral}); Lemma~\ref{lem:3-22}; the completion events of the tests at levels $e^{-\ell}$ and the binary bets.
 \end{proof}
 
+\begin{lemma}[Bets for Proposition 3.25]
+  \label{lem:3-25-bets}
+  \lean{Ramdas2026Complete.IsBoundedBet.exists_abs_integral_log_sub_le, Ramdas2026Complete.exists_isBoundedBet_sub_log_two_le, ProbabilityTheory.exists_forall_lt_klInf_of_lowerSemicontinuousAt}
+  \leanok
+  \uses{lem:bounded-bets}
+  For a bet $g \in \mathcal G_m$, $|\mathbb E_{Q^m}\log g - \mathbb E_{R^m}\log g| \le B\,m\,d_{\mathrm{TV}}(Q, R)$ for some $B$. If $e^tP^m(A) \le 1$ for every $P \in \mathcal P$, the bet $1/2 + (1/2)e^t\mathbf 1_A$ is in $\mathcal G_m$ and has $\mathbb E_{Q^m}\log g \ge tQ^m(A) - \log 2$. If $\Phi$ is weakly lower semicontinuous at $Q$ and $c < \Phi(Q)$, finitely many bounded continuous $f_i$ and $\varepsilon > 0$ have $\Phi(R) > c$ whenever $|\int f_i\,dR - \int f_i\,dQ| \le \varepsilon$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The total-variation bound for integrals of bounded functions and $d_{\mathrm{TV}}(Q^m, R^m) \le m\,d_{\mathrm{TV}}(Q, R)$ (LMLExplore's \texttt{tvDist\_pi\_le\_sum}); $\log g \ge t\mathbf 1_A - \log 2$; for the boxes, the argument of LMLExplore's \texttt{bipolarRate\_eq\_klInf\_of\_lowerSemicontinuousAt}, by contradiction along the pairs (finite set of functions, tolerance).
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 3.25]{Ram26}}]
   \label{prop:3-25}
   \lean{Ramdas2026Complete.proposition_3_25_a, Ramdas2026Complete.proposition_3_25_b, Ramdas2026Complete.proposition_3_25_compact}
@@ -84,7 +110,9 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 \end{proposition}
 
 \begin{proof}
-  Near-optimal bets for a countable dense set transfer to nearby alternatives by bounded variation; lower semicontinuity identifies $\Gamma$ with $\Phi$ (LMLExplore's \texttt{bipolarRate\_eq\_klInf\_of\_lowerSemicontinuousAt}) and countable assembly follows as in Proposition~\ref{prop:3-15}.
+  \leanok
+  \uses{lem:countable-rate-recovery, lem:3-25-bets}
+  For (a), near-optimal bets at an alternative (countable rate recovery on its singleton) stay good on a total-variation ball; the bets are indexed by the centers of a countable dense set, the radii $1/(k+1)$ and the rational levels. For (b), lower semicontinuity identifies $\Gamma$ with $\Phi$ (LMLExplore's \texttt{bipolarRate\_eq\_klInf\_of\_lowerSemicontinuousAt}); the weak boxes of half width are open in the second-countable weak topology, so countably many cover the alternatives with $\Phi > c$; the events that the empirical averages lie in a box have null probability at most $e^{-nc}$ (LMLExplore's Sanov-type bound \texttt{ofReal\_exp\_mul\_measure\_pi\_le\_one}, in place of Csisz\'ar's bound for convex sets) and probability tending to $1$ under the alternatives of the half box (weak law of large numbers). A weakly compact null has a lower semicontinuous $\Phi$ (LMLExplore's \texttt{lowerSemicontinuous\_klInf\_of\_isCompact}).
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 3.26]{Ram26}}]
@@ -109,7 +137,22 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 \end{proposition}
 
 \begin{proof}
-  Truncations of an attaining process; Lemma~\ref{lem:3-22}; countable mixtures dominate each component's rate (3.22); patching countable deficit sets with pointwise oracle processes.
+  \leanok
+  Truncations of an attaining process; Lemma~\ref{lem:3-22}; countable mixtures dominate each component's rate (3.22); patching countable deficit sets with oracle processes (Lemma~\ref{lem:rate-mixtures}); the scalar optima are attained by mixing processes along sequences approaching them.
+\end{proof}
+
+\begin{lemma}[Mixtures of cash-hedged e-processes {\cite[(3.22)]{Ram26}}]
+  \label{lem:rate-mixtures}
+  \lean{Ramdas2026Complete.IsCashHedged.growthRate_nonneg, Ramdas2026Complete.exists_isCashHedged_forall_growthRate_le, Ramdas2026Complete.exists_isCashHedged, Ramdas2026Complete.exists_isCashHedged_growthRate_le_of_countable}
+  \leanok
+  \uses{lem:countable-rate-recovery}
+  A cash-hedged e-process has $g_{\mathcal E} \ge 0$. For countably many cash-hedged e-processes, one cash-hedged e-process has $g_{\mathcal E}(Q) \ge g_{\mathcal E^{(j)}}(Q)$ for every $j$ and every $Q \in \mathcal Q$. A cash-hedged e-process mixed with an oracle process for a countable set $D \subseteq \mathcal Q$ keeps its rates and attains $\Gamma$ on $D$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prop:3-27}
+  $\log\mathcal E_n \ge -\log 2$. The profiles $g_{\mathcal E^{(j)}}$ are attainable, and so is their supremum by Proposition~\ref{prop:3-27} (i); Lemma~\ref{lem:countable-rate-recovery} gives the oracle process on $D$.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 3.28]{Ram26}}]
