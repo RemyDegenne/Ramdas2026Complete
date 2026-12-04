@@ -10,7 +10,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R2 | The intrinsic growth rate, the KL projection and the upper bounds on growth | exists | `ProbabilityTheory.bipolarRate` | – | |
 | R3 | One e-process attaining the rate on countable and dominated classes | exists | `ProbabilityTheory.exists_attainsBipolarRate_tfae` | – | |
 | R4 | E-detectors, Shiryaev–Roberts and CUSUM | exists | `ProbabilityTheory.IsEDetector` | – | |
-| R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | proved | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
+| R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | PR #781 | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
 | R6 | Simultaneous attainment of the intrinsic rate: rate recovery by events and bets, sharp expected stopping times, the raw KL projection | target | EValues 6.1 | todo | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean`, `Ram2026/Proposition3_24.lean`, `Ram2026/Corollary3_26.lean` |
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | proved | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | staged | S1 | todo | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
@@ -32,7 +32,10 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   divergence, summable small bets, the expected hitting time of one bounded member): a port moves
   it into `AttainsRate.lean` as public API rather than duplicating it (see R7). The reduced-clock
   supermartingale of `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean` uses the clock
-  `⌊√k⌋²` and blocks `[j², (j + 1)²)`, not the paper's interleaving.
+  `⌊√k⌋²` and blocks `[j², (j + 1)²)`, not the paper's interleaving. PR #781 ports [Ram26,
+  Theorem 3.1] (`EValues/PowerOne/FiniteBlock.lean`, and `familyBet` made public in
+  `EValues/BipolarRate/AttainsRate.lean`); [Ram26, Corollaries 3.2, 3.6] follow in later pull
+  requests of the item, on top of it.
 - R6: EValues 6.1's "classes on which one e-process attains the rate" is [Ram26, Theorem 3.23]
   through [EVR26, Note 55]; LMLExplore has (ii) ⇔ (iii) almost surely
   (`exists_attainsBipolarRate_tfae`). The port adds the event form (i) through the one-sided
