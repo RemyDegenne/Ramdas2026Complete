@@ -1,3 +1,3 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
-public import PaperLib.PaperResults.Basic
+public import Ramdas2026Complete.Ram2026.Basic

@@ -3,7 +3,7 @@
 Machine-checkable verification, with comparator (Lean's `lake comparator`, formerly
 [leanprover/comparator](https://github.com/leanprover/comparator)),
 that this repository proves the headline results claimed in [`formalization.yaml`](../formalization.yaml)
-without having to read or trust the Lean development in `PaperLib/`.
+without having to read or trust the Lean development in `Ramdas2026Complete/`.
 
 **Status.** <Which challenges are proved, when `scripts/comparator-verify.sh` last passed and how
 (`--insecure` or sandboxed).>
@@ -13,7 +13,7 @@ the project uses), no project modules and no sibling helpers.
 
 ## The trust story
 
-For each headline theorem `PaperLib.<name>` there is a challenge file `Challenge_<name>.lean` and a
+For each headline theorem `Ramdas2026Complete.<name>` there is a challenge file `Challenge_<name>.lean` and a
 config `<name>.json`; the list is `targets.txt`:
 
 | paper result | challenge(s) |
