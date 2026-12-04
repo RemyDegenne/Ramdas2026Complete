@@ -54,16 +54,17 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 17 are proved (Lemma
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 19 are proved (Lemma
     2.3, from LMLExplore; Theorem 3.1 with Corollaries 3.2 and 3.6; Examples 5.1, 5.2 and 5.3,
     the last two through Theorem 3.1, condition (vi) to (iv); Propositions 3.8 and 3.10 and
     Corollary 3.9, through Theorem 3.1, condition (vi); the
-    assembly chapter: Example 3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21)
+    assembly chapter: Example 3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21;
+    Proposition 4.7, both parts, through LMLExplore's Wald inequality at the bipolar rate)
     (2026-12-04). Not formalized: the remarks, Example 3.29 (it rests on Theorem 1 of Lalley and
     Nobel, an external result), and alarms with auxiliary randomization (not needed for the
     constructions by Remark 4.13; the converses are stated for non-randomized alarms). No error of
     the paper found at the statement check.
-  sorry_count: 29
+  sorry_count: 27
   sorry_in_definitions: 0
 
 automation:
@@ -283,14 +284,14 @@ alignment:
     - source: "prop:4-7 — Proposition 4.7"
       lean: "Ramdas2026Complete.proposition_4_7"
       module: "Ramdas2026Complete.Ram2026.Proposition4_7"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       note: >-
         Non-randomized alarms.
     - source: "prop:4-7 — Proposition 4.7, (4.25)"
       lean: "Ramdas2026Complete.proposition_4_7_asymptotic"
       module: "Ramdas2026Complete.Ram2026.Proposition4_7"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       note: >-
         Non-randomized alarms.

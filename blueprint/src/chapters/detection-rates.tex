@@ -3,15 +3,55 @@
 
 Section 4.3 of \cite{Ram26}: the information lower bound for detection delays and its attainment.
 
+\begin{lemma}[{Laplace transform of an alarm, \cite[proof of Proposition 4.7]{Ram26}}]
+  \label{lem:alarm-laplace}
+  \lean{ENNReal.tsum_indicator_Ici_one_sub_mul_pow, ENNReal.tsum_coe_mul_geometric_of_lt_one, ENat.toReal_toENNReal, MeasureTheory.setLIntegral_pow_toNat_eq_tsum, MeasureTheory.setLIntegral_pow_toNat_le_div}
+  \leanok
+  For a random variable $T$ with values in $\mathbb N \cup \{\infty\}$ and $r < 1$, $\mathbb E[r^T \mathbf 1\{T < \infty\}] = \sum_t (1 - r) r^t \, P(T \le t)$; if $P(T \le t) \le t/\gamma$ for every $t$, then $\mathbb E[r^T \mathbf 1\{T < \infty\}] \le r / ((1 - r)\gamma)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $r^s = \sum_{t \ge s} (1 - r) r^t$ pointwise, then monotone convergence and $\sum_t t r^t = r/(1-r)^2$.
+\end{proof}
+
+\begin{lemma}[{The information bound for one bet, \cite[proof of Proposition 4.7]{Ram26}}]
+  \label{lem:alarm-information}
+  \lean{ProbabilityTheory.log_add_log_add_mul_log_le_mul_bipolarRate}
+  \leanok
+  \uses{lem:alarm-laplace}
+  Let $T$ be a stopping time with $P^\infty(T \le n) \le n/\gamma$ for every $P$ in a nonempty null and every $n$, and $\mu = \mathbb E_{Q^\infty} T < \infty$. For every $\rho \in (0, 1)$, $\log\gamma + \log\frac{1-\rho}{\rho} + \mu\log\rho \le \Gamma(Q)\mu$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:alarm-laplace}, $Y = \gamma\frac{1-\rho}{\rho}\rho^T$ has $\mathbb E_{P^\infty}[Y\mathbf 1\{T < \infty\}] \le 1$ for every null $P$, and it is known at $T$. LMLExplore's Wald inequality at the bipolar rate (\texttt{eintegral\_log\_le\_lintegral\_mul\_bipolarRate}) gives $\mathbb E_{Q^\infty}\log Y \le \Gamma(Q)\mu$. With $\rho = e^{-\lambda}$ this is $\Gamma(Q)\mu \ge \log\gamma + \log(e^\lambda - 1) - \lambda\mu$, the bound that \cite{Ram26} obtains by restarting the alarm and the law of large numbers.
+\end{proof}
+
+\begin{lemma}[{Library form of \cite[Proposition 4.7]{Ram26}}]
+  \label{lem:alarm-information-bound}
+  \lean{ProbabilityTheory.log_le_mul_add_mul_log_sub_of_measure_le_div, ProbabilityTheory.log_le_mul_add_log_add_one_of_measure_le_div, ProbabilityTheory.inv_toENNReal_bipolarRate_le_liminf_lintegral_div_log_of_measure_le_div}
+  \leanok
+  \uses{lem:alarm-information}
+  Under the hypotheses of Lemma~\ref{lem:alarm-information}, with $T \ge 1$ under $Q^\infty$ and $\Gamma(Q) < \infty$: $\Gamma(Q)\mu + H_{\mathrm{geom}}(\mu) \ge \log\gamma$ and $\Gamma(Q)\mu + \log\mu + 1 \ge \log\gamma$; for a family $(T_\gamma)_{\gamma \ge 1}$ with these bounds, $\liminf_\gamma \mathbb E_{Q^\infty}T_\gamma / \log\gamma \ge 1/\Gamma(Q)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Take $\rho = (\mu - 1)/\mu$ in Lemma~\ref{lem:alarm-information} for $\mu > 1$, and let $\rho \to 0$ for $\mu = 1$. Then $H_{\mathrm{geom}}(\mu) \le \log\mu + 1$ by $\log(1 + x) \le x$. For the limit, $\log\mu \le \varepsilon\mu - \log\varepsilon - 1$ gives $\mu \ge (\log\gamma + \log\varepsilon)/(\Gamma(Q) + \varepsilon)$ for every $\varepsilon > 0$.
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 4.7]{Ram26}}]
   \label{prop:4-7}
-  \lean{Ramdas2026Complete.proposition_4_7, Ramdas2026Complete.proposition_4_7_asymptotic}
-  \uses{def:detection, prop:3-24}
+  \lean{Ramdas2026Complete.proposition_4_7, Ramdas2026Complete.proposition_4_7_asymptotic, Ramdas2026Complete.lintegral_le_lordenDelay, Ramdas2026Complete.measure_le_div_of_isAlarmTime}
+  \leanok
+  \uses{def:detection, lem:alarm-information-bound}
   An alarm with $P^\infty(T \le n) \le n/\gamma$ and finite mean $\mu$ under $Q$ has $\Gamma(Q)\mu + H_{\mathrm{geom}}(\mu) \ge \log\gamma$, in particular $\Gamma(Q)\mu + \log\mu + 1 \ge \log\gamma$; hence $\liminf \mathcal J_Q(T_\gamma)/\log\gamma \ge 1/\Gamma(Q)$.
 \end{proposition}
 
 \begin{proof}
-  Renewal of the alarm after each false alarm gives a test of level $\approx 1/\gamma$ whose expected sample size is controlled by $\mu$; the data-processing inequality for the geometric number of renewals and Wald's inequality.
+  \leanok
+  Lemma~\ref{lem:alarm-information-bound}: an alarm time is at least $1$, so the fixed-horizon bound also holds at $n = 0$, and $\mathcal J_Q(T) \ge \mathbb E_{Q^\infty} T$ (a change at the first observation).
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 4.8]{Ram26}}]
