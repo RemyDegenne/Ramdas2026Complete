@@ -54,20 +54,22 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 24 are proved (Lemma
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 34 are proved (Lemma
     2.3, from LMLExplore; Theorem 3.1 with Corollaries 3.2 and 3.6; Examples 5.1, 5.2 and 5.3,
     the last two through Theorem 3.1, condition (vi) to (iv); Propositions 3.8 and 3.10 and
     Corollary 3.9, through Theorem 3.1, condition (vi); the
     assembly chapter: Example 3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21;
     Proposition 4.7, both parts, through LMLExplore's Wald inequality at the bipolar rate; in the
     rates chapter, Lemma 3.22, Theorem 3.23, Corollary 3.26, Proposition 3.24 (3.18) and
-    Proposition 3.27 (i)) (2026-12-04). One is blocked: Proposition 3.24 (3.17), whose Lean
+    Proposition 3.27 (i); the change-detection chapter: Lemma 4.2, Proposition 4.5, Theorem 4.6
+    and its one-detector form, Corollaries 4.15 (both parts) and 4.19, Examples 4.14, 4.18 and
+    4.21, with the deterministic calibration clock of Remark 4.13) (2026-12-04). One is blocked: Proposition 3.24 (3.17), whose Lean
     statement omits the paper's tau >= 1 and fails for the empty null
     (notes/statement-corrections.md). Not formalized: the remarks, Example 3.29 (it rests on Theorem 1 of Lalley and
     Nobel, an external result), and alarms with auxiliary randomization (not needed for the
     constructions by Remark 4.13; the converses are stated for non-randomized alarms). No error of
     the paper found at the statement check.
-  sorry_count: 22
+  sorry_count: 12
   sorry_in_definitions: 0
 
 automation:
@@ -266,26 +268,26 @@ alignment:
     - source: "lem:4-2 — Lemma 4.2"
       lean: "Ramdas2026Complete.lemma_4_2"
       module: "Ramdas2026Complete.Ram2026.Lemma4_2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:4-5 — Proposition 4.5"
       lean: "Ramdas2026Complete.proposition_4_5"
       module: "Ramdas2026Complete.Ram2026.Proposition4_5"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
-        E-detectors are LMLExplore's IsEDetector (inequality at everywhere finite stopping times) with D_0 = 0, equivalent to the paper's notion by Lemma 4.2.
+        E-detectors are LMLExplore's IsEDetector (inequality at everywhere finite stopping times) with D_0 = 0, equivalent to the paper's notion by Lemma 4.2. The proof does not use that the members of the null are probability measures.
     - source: "thm:4-6 — Theorem 4.6"
       lean: "Ramdas2026Complete.theorem_4_6"
       module: "Ramdas2026Complete.Ram2026.Theorem4_6"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       note: >-
-        Alarms use no auxiliary randomization (sufficient by Remark 4.13); B_Q does not depend on eta.
+        Alarms use no auxiliary randomization (sufficient by Remark 4.13); B_Q does not depend on eta. The construction calibrates with the deterministic clock of Remark 4.13.
     - source: "thm:4-6 — Theorem 4.6, one e-detector"
       lean: "Ramdas2026Complete.theorem_4_6_detector"
       module: "Ramdas2026Complete.Ram2026.Theorem4_6"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
     - source: "prop:4-7 — Proposition 4.7"
       lean: "Ramdas2026Complete.proposition_4_7"
@@ -330,36 +332,36 @@ alignment:
     - source: "cor:4-15 — Corollary 4.15"
       lean: "Ramdas2026Complete.corollary_4_15"
       module: "Ramdas2026Complete.Ram2026.Corollary4_15"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       note: >-
         Non-randomized alarms; O(log gamma) as a bound C (1 + log gamma) for gamma >= 1.
     - source: "cor:4-15 — Corollary 4.15, one e-detector"
       lean: "Ramdas2026Complete.corollary_4_15_detector"
       module: "Ramdas2026Complete.Ram2026.Corollary4_15"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
     - source: "cor:4-19 — Corollary 4.19"
       lean: "Ramdas2026Complete.corollary_4_19"
       module: "Ramdas2026Complete.Ram2026.Corollary4_19"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:4-14 — Example 4.14"
       lean: "Ramdas2026Complete.example_4_14"
       module: "Ramdas2026Complete.Ram2026.Example4_14"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The total-variation distance is written as sup_A (Q^n(A) - P^n(A)).
     - source: "ex:4-18 — Example 4.18"
       lean: "Ramdas2026Complete.example_4_18"
       module: "Ramdas2026Complete.Ram2026.Example4_18"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:4-21 — Example 4.21"
       lean: "Ramdas2026Complete.example_4_21"
       module: "Ramdas2026Complete.Ram2026.Example4_21"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:5-1 — Example 5.1"
       lean: "Ramdas2026Complete.example_5_1"

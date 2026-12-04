@@ -6,12 +6,15 @@ Authors: Remy Degenne
 module
 
 public import Ramdas2026Complete.Ram2026.Defs
+public import Ramdas2026Complete.ForLMLExplore.EValues.Detection.Basic
 
 /-!
 # Bounded stopping times suffice for e-detectors
 
 [Ram26, Lemma 4.2]: a nonnegative adapted process with `𝔼 D_σ ≤ 𝔼 σ` at every bounded stopping time
-has `𝔼 D_τ ≤ 𝔼 τ` at every stopping time, with the value `liminf_t D_t` at `∞`.
+has `𝔼 D_τ ≤ 𝔼 τ` at every stopping time, with the value `liminf_t D_t` at `∞`. This is the
+i.i.d. case of `ProbabilityTheory.lintegral_liminf_stoppedValue_le_of_bounded`, which holds for
+every measure and every filtration.
 
 ## References
 
@@ -40,7 +43,7 @@ theorem lemma_4_2 {D : ℕ → (ℕ → 𝓧) → ℝ≥0∞} (hD : Adapted (Fil
     {τ : (ℕ → 𝓧) → WithTop ℕ} (hτ : IsStoppingTime (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧)) τ) :
     ∫⁻ ω, (if τ ω = ⊤ then liminf
         (fun n ↦ D n ω) atTop else stoppedValue D τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ P) ≤
-      ∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ P) := by
-  sorry
+      ∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ P) :=
+  lintegral_liminf_stoppedValue_le_of_bounded hD h hτ
 
 end Ramdas2026Complete

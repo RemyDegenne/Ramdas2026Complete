@@ -12,92 +12,199 @@ Section 4 of \cite{Ram26}, qualitative part: e-detectors, the two validity notio
 
 \begin{lemma}[{\cite[Lemma 4.2]{Ram26}}]
   \label{lem:4-2}
-  \lean{Ramdas2026Complete.lemma_4_2}
+  \lean{Ramdas2026Complete.lemma_4_2, ProbabilityTheory.lintegral_liminf_stoppedValue_le_of_bounded, ProbabilityTheory.IsEDetector.of_lintegral_le}
+  \leanok
   \uses{def:detection}
-  A nonnegative adapted process with $\mathbb E D_\sigma \le \mathbb E\sigma$ at bounded stopping times satisfies it at every stopping time, with $D_\infty = \liminf_t D_t$.
+  A nonnegative adapted process with $\mathbb E D_\sigma \le \mathbb E\sigma$ at bounded stopping times satisfies it at every stopping time, with $D_\infty = \liminf_t D_t$. In particular it is an e-detector.
 \end{lemma}
 
 \begin{proof}
-  Fatou's lemma along $\tau \wedge n$ and monotone convergence.
+  \leanok
+  Fatou's lemma along $\tau \wedge n$ and monotone convergence. The Lean proof holds for every measure and every filtration.
+\end{proof}
+
+\begin{lemma}[Threshold rules]
+  \label{lem:detection-threshold}
+  \lean{ProbabilityTheory.IsEDetector.mul_measure_hittingAfter_le_lintegral, ProbabilityTheory.IsEDetector.le_lintegral_hittingAfter, Ramdas2026Complete.isAlarmTime_hittingAfter, Ramdas2026Complete.isOptionallyARLValid_hittingAfter}
+  \leanok
+  \uses{def:detection}
+  Let $T$ be the first time at which an e-detector $D$ reaches $c$. For every stopping time $\sigma$ and every null law, $c\,P^\infty(T \le \sigma, T < \infty) \le \mathbb E\sigma$, and $c \le \mathbb E T$. In particular the threshold rule at $\gamma \ge 1$ is optionally ARL-valid at scale $\gamma$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The e-detector inequality at $T \wedge \sigma$, on whose event $\{T \le \sigma, T < \infty\}$ the e-detector is at least $c$; with $\sigma = T$ when $T$ is almost surely finite.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 4.5]{Ram26}}]
   \label{prop:4-5}
-  \lean{Ramdas2026Complete.proposition_4_5}
+  \lean{Ramdas2026Complete.proposition_4_5, Ramdas2026Complete.isEDetector_ite_le, Ramdas2026Complete.hittingAfter_ite_le}
+  \leanok
   \uses{def:detection}
   An alarm time is optionally ARL-valid at scale $\gamma$ exactly when it is the threshold rule at $\gamma$ of an e-detector, and $\gamma\mathbf 1\{T \le t\}$ is one.
 \end{proposition}
 
 \begin{proof}
-  Optional stopping of the e-detector inequality at $\sigma \wedge T$; conversely, check the inequality for the canonical witness.
+  \leanok
+  \uses{lem:detection-threshold}
+  Optional stopping of the e-detector inequality at $\sigma \wedge T$ (Lemma~\ref{lem:detection-threshold}); conversely, check the inequality for the canonical witness.
+\end{proof}
+
+\begin{lemma}[Optional implies fixed horizon]
+  \label{lem:detection-optional-fixed}
+  \lean{Ramdas2026Complete.IsOptionallyARLValid.isFixedHorizonARLValid}
+  \leanok
+  \uses{def:detection}
+  An optionally ARL-valid alarm with robust average run length at least $\gamma$ is fixed-horizon ARL-valid.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Take the deterministic horizons $\sigma = n$.
+\end{proof}
+
+\begin{lemma}[The restarted block-bet e-detector]
+  \label{lem:detection-restart}
+  \lean{ProbabilityTheory.restartBlockProd, ProbabilityTheory.setLIntegral_stoppedValue_restartBlockProd_le, ProbabilityTheory.isEProcessFrom_tsum_restartBlockProd, ProbabilityTheory.blockRestartDetector, ProbabilityTheory.isEDetector_blockRestartDetector, ProbabilityTheory.le_blockRestartDetector}
+  \leanok
+  \uses{lem:restart}
+  For bets $V_i$ of $N_i$ observations with null expectation at most one and weights of sum at most one, the products of $V_i$ over the blocks of $N_i$ observations after a change time $j$, read only at the ends $j + qN_i$ of the blocks and $0$ elsewhere, form, mixed over $i$, an e-process from time $j$; their Shiryaev--Roberts process $D_t = \sum_{j<t}\sum_i w_i \Xi^{j,i}_t$ is an e-detector, and $D_{j + qN_i} \ge w_i \prod_{r<q} V_i(\text{block } r \text{ after } j)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The products form a supermartingale on the block grid, and a stopping time stops it at the end of a block or kills it: by induction on $K$, the integrals over $\{\tau = j + (q+1)N\}$, $q < K$, of the products plus the integral over $\{\tau > j + KN\}$ of the product over $K$ blocks are at most $P(s)$ for every event $s$ of the first $j$ observations. This is \cite[(4.13)]{Ram26} without conditional expectations. LMLExplore's \texttt{isEDetector\_shiryaevRoberts} concludes.
+\end{proof}
+
+\begin{lemma}[Calibration]
+  \label{lem:detection-calibration}
+  \lean{ProbabilityTheory.calibrateDetector, ProbabilityTheory.isEDetector_natCast, ProbabilityTheory.IsEDetector.calibrateDetector, ProbabilityTheory.hittingAfter_calibrateDetector_le_of_le_mul, ProbabilityTheory.hittingAfter_calibrateDetector_le_of_le, Ramdas2026Complete.calibratedDetector, Ramdas2026Complete.isEDetector_calibratedDetector, Ramdas2026Complete.calibratedDetector_zero, Ramdas2026Complete.hittingAfter_calibratedDetector_le, Ramdas2026Complete.isCalibratedARL_calibratedDetector, Ramdas2026Complete.lintegral_hittingAfter_calibratedDetector_ne_top}
+  \leanok
+  \uses{lem:detection-restart, lem:detection-threshold}
+  For $\rho = 1/(1+\eta)$, the process $(1-\rho)D_t + \rho t$ is an e-detector whose threshold rule at $\gamma \ge 1$ rings by the time $\lceil(1+\eta)\gamma\rceil$, so that its null average run lengths lie in $[\gamma, (1+\eta)\gamma + 1]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The clock $t$ is an e-detector and e-detectors form a convex set; the deterministic clock replaces the exponential clock of \cite{Ram26}, as \cite[Remark 4.13]{Ram26} allows. The lower bound is Lemma~\ref{lem:detection-threshold}.
+\end{proof}
+
+\begin{lemma}[Detection delay]
+  \label{lem:detection-delay}
+  \lean{Ramdas2026Complete.shift_iterate_appendSeq, Ramdas2026Complete.lordenDelay_le_of_forall, Ramdas2026Complete.hittingAfter_calibratedDetector_appendSeq_le, Ramdas2026Complete.lordenDelay_calibratedDetector_le_of_hitting, Ramdas2026Complete.lordenDelay_calibratedDetector_le}
+  \leanok
+  \uses{lem:detection-calibration}
+  If $V_i = e^{g}$ with $g \le C$ and $a = \mathbb E_{Q^{N_i}} g > 0$, then $\mathcal J_Q(T_\gamma) \le N_i(\log\gamma - \log c_0 + C)/a$, with $c_0 = \eta w_i/(1+\eta)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Pathwise, after any change and any pre-change history, the alarm rings at most $N_i\sigma$ observations after the change, where $\sigma$ is the number of post-change blocks the walk of the values of $g$ needs to reach $\log(\gamma/c_0) > 0$; Wald's bound along blocks (LMLExplore's \texttt{lintegral\_hittingAfter\_sum\_seqBlock\_le}) bounds $\mathbb E\sigma$.
+\end{proof}
+
+\begin{lemma}[From alarms to tests]
+  \label{lem:detection-alarm-test}
+  \lean{Ramdas2026Complete.measurable_appendSeq_left, Ramdas2026Complete.exists_test_of_isFixedHorizonARLValid}
+  \leanok
+  \uses{def:detection}
+  For an alarm $T$ fixed-horizon ARL-valid at an integer scale $\gamma$, the test $\varphi = \gamma^{-1}\sum_{t<\gamma}\mathbf 1\{T \le t\}$ of $\gamma$ observations has size at most $(\gamma-1)/(2\gamma)$ and mean above $1/2$ under $Q^\gamma$ whenever $\mathbb E_{Q^\infty}T < \gamma/2$; and $\mathbb E_{Q^\infty}T \le \mathcal J_Q(T)$ for a nonempty null.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \cite[(4.19)--(4.22)]{Ram26}: $\{T \le t\}$ depends on the first $t$ observations, $P^\infty(T \le t) \le t/\gamma$, and $\sum_{t<\gamma}\mathbf 1\{T \le t\} + T \ge \gamma$. The bound $\mathbb E_{Q^\infty}T \le \mathcal J_Q(T)$ is \texttt{lintegral\_le\_lordenDelay} of the proof of Proposition~\ref{prop:4-7}.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 4.6]{Ram26}}]
   \label{thm:4-6}
-  \lean{Ramdas2026Complete.theorem_4_6, Ramdas2026Complete.theorem_4_6_detector}
+  \lean{Ramdas2026Complete.theorem_4_6, Ramdas2026Complete.theorem_4_6_detector, Ramdas2026Complete.exists_bets_of_hasFiniteBlockCertificates, Ramdas2026Complete.tsum_inv_two_pow_succ, Ramdas2026Complete.eventually_add_mul_log_lt, Ramdas2026Complete.exists_detector_of_hasFiniteBlockCertificates, Ramdas2026Complete.tendsto_div_of_le_add_mul_log, Ramdas2026Complete.hasFiniteBlockCertificates_of_lordenDelay_lt}
+  \leanok
   \uses{thm:3-1, prop:4-5}
   Finite-block certificates exist exactly when calibrated optionally ARL-valid families with delay $O_Q(\log\gamma)$ exist for every $\eta > 0$, exactly when a fixed-horizon ARL-valid family has delay $o(\gamma)$, exactly when one has delay below $\gamma/2$ at one scale for every alternative; the families can be the threshold families of one e-detector, with delays eventually below the average run length.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:block-mixture, lem:restart}
-  Shiryaev--Roberts-type restarts of the mixture e-process of Theorem~\ref{thm:3-1} at sparse times, combined with a calibration clock, give the detector; the hitting time of a positive-drift random walk bounds the delay. Conversely, an alarm with small delay yields, after any changepoint, a test whose rejection events are finite-block certificates.
+  \leanok
+  \uses{lem:block-mixture, lem:restart, lem:detection-restart, lem:detection-calibration, lem:detection-delay, lem:detection-optional-fixed, lem:detection-alarm-test}
+  Theorem~\ref{thm:3-1} turns certificates into bounded bets $e^{g_i}$, $g_i \le \log 2$, one with positive mean under every alternative. The calibrated restarted e-detector of these bets, with weights $2^{-(i+1)}$, gives (ii) by Lemmas~\ref{lem:detection-calibration} and~\ref{lem:detection-delay}, with $B_Q = N_i/a$ independent of $\eta$; $\log\gamma = o(\gamma)$ gives the last assertion and (iii). Conversely, an alarm with small delay yields the tests of Lemma~\ref{lem:detection-alarm-test}, whose rejection events are finite-block certificates by Theorem~\ref{thm:3-1}.
 \end{proof}
 
 \begin{proposition}[{\cite[Corollary 4.15]{Ram26}}]
   \label{cor:4-15}
-  \lean{Ramdas2026Complete.corollary_4_15, Ramdas2026Complete.corollary_4_15_detector}
+  \lean{Ramdas2026Complete.corollary_4_15, Ramdas2026Complete.corollary_4_15_detector, Ramdas2026Complete.exists_bet_of_testSize_lt, Ramdas2026Complete.exists_detector_of_testSize_lt}
+  \leanok
   \uses{thm:4-6, prop:3-10}
   A uniform power-size gap of one randomized block test, uniform $O(\log\gamma)$ delay of calibrated optionally valid families, and uniform $o(\gamma)$ delay of a fixed-horizon valid family are equivalent; one e-detector then works, with a common scale from which delays are below the average run length.
 \end{proposition}
 
 \begin{proof}
-  As Theorem~\ref{thm:4-6}, with the single uniformly separating factor of Proposition~\ref{prop:3-10}.
+  \leanok
+  \uses{lem:detection-calibration, lem:detection-delay, lem:detection-alarm-test}
+  As Theorem~\ref{thm:4-6}, with the single bet $1 + \lambda(\varphi - c)$, $\lambda = \delta/4$, of the proof of Proposition~\ref{prop:3-10}, whose logarithm has mean at least $\delta^2/8$ under every alternative.
 \end{proof}
 
 \begin{proposition}[{\cite[Corollary 4.19]{Ram26}}]
   \label{cor:4-19}
   \lean{Ramdas2026Complete.corollary_4_19}
+  \leanok
   \uses{thm:4-6}
   Certificates with null probability zero give calibrated detectors with delay bounded uniformly in the scale.
 \end{proposition}
 
 \begin{proof}
-  The sure-certificate factors make the restarted detector reach any threshold at the first block where the event occurs.
+  \leanok
+  \uses{lem:detection-calibration, lem:detection-delay}
+  The bets $1 + \infty\mathbf 1_{B_m}$ are e-variables, and make the restarted detector infinite from the end of the first post-change block in which $B_m$ occurs, so $\mathcal J_Q(T_\gamma) \le 2n_m/Q^{n_m}(B_m)$ for every $\gamma$ by Wald's bound. The paper uses the bounded bets $1 + \ell\mathbf 1_{B_m}$ and waits for the third success.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 4.14]{Ram26}}]
   \label{ex:4-14}
-  \lean{Ramdas2026Complete.example_4_14}
+  \lean{Ramdas2026Complete.example_4_14, Ramdas2026Complete.sub_sq_le_integral_log_one_add_mul_sub, Ramdas2026Complete.three_div_sixteen_mul_sq_le_integral_log, Ramdas2026Complete.isEVar_ofReal_exp_log_one_add_mul_sub}
+  \leanok
   \uses{thm:4-6, cor:4-15}
   One-sided mean changes on $[0,1]$: the score $x - m$ separates every alternative, the bets $1 + \lambda(x - m)$ have log drift at least $3\delta_Q^2/16$, giving delays $C_{Q,\eta} + C\delta_Q^{-2}\log\gamma$, uniform $C_\eta\Delta^{-2}(1+\log\gamma)$ on the alternatives with mean at least $m + \Delta$, and no uniform bound over all alternatives.
 \end{proposition}
 
 \begin{proof}
-  $\log(1+u) \ge u - u^2$ for $|u| \le 1/2$; the hitting-time bound (4.18); $Q_\varepsilon^n$ and $\delta_m^n$ differ only off the all-$m$ point.
+  \leanok
+  \uses{lem:detection-calibration, lem:detection-delay}
+  The bets $1 + \lambda_i(x - m)$ with dyadic $\lambda_i = 2^{-(i+1)}$, one of which lies in $[\delta_Q/4, \delta_Q/2]$, give the constant $C = 16/3$; the single bet $\lambda = \Delta/4$ gives the uniform bound. $\log(1+u) \ge u - u^2$ for $|u| \le 1/2$; the hitting-time bound (4.18); $Q_\varepsilon^n$ and $\delta_m^n$ differ only off the all-$m$ point.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 4.18]{Ram26}}]
   \label{ex:4-18}
   \lean{Ramdas2026Complete.example_4_18}
+  \leanok
   \uses{def:detection}
   For the point masses on $[0,1]$, the alarm at the first change of value never rings under the null and has delay at most $2/\beta_Q$ under every alternative that is not a point mass.
 \end{proposition}
 
 \begin{proof}
-  Inspect disjoint pairs of post-change observations: independent Bernoulli($\beta_Q$) trials.
+  \leanok
+  Inspect disjoint pairs of post-change observations: independent Bernoulli($\beta_Q$) trials, so the number of pairs inspected has mean $1/\beta_Q$. A law $Q$ with $Q^2(X_1 \ne X_2) = 0$ takes only the values $0$ and $1$, hence is a point mass on the standard Borel space $[0,1]$.
+\end{proof}
+
+\begin{lemma}[Pairwise independent events]
+  \label{lem:detection-pairwise}
+  \lean{ProbabilityTheory.tendsto_measureReal_inter_of_pairwise}
+  \leanok
+  Pairwise independent events $E_k$ of probability $p \in (0,1)$ have $\mu(A \cap E_k) \to p\,\mu(A)$ for every measurable $A$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The normalized centred indicators of the $E_k$ are orthonormal in $L^2(\mu)$, and Bessel's inequality makes the inner products with $\mathbf 1_A$ square-summable.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 4.21]{Ram26}}]
   \label{ex:4-21}
   \lean{Ramdas2026Complete.example_4_21}
-  \uses{def:detection}
+  \leanok
+  \uses{def:detection, lem:detection-pairwise}
   On $[0,1] \times \{0,1\}^{\mathbb N}$, an alternative with $\Gamma(Q) = 0$ admits an alarm family with every null average run length in $[\gamma, \gamma+2)$ and delay at most $2$: ordinary ARL control does not characterize testability.
 \end{proposition}
 
 \begin{proof}
-  The paper's explicit construction of the alarm family. For $\Gamma(Q) = 0$: every event of $n$
-  observations is approximated, under $Q^n$, by events that depend on finitely many bits, on which
-  $P_k^n$ and $Q^n$ agree once $k$ exceeds those bits.
+  \leanok
+  The paper's construction of the alarm family, with the selector $J = \lfloor 1/U_1\rfloor - 1$ and the weights $w_j = P(J = j)$. For $\Gamma(Q) = 0$: $P_k^n = 2^n Q^n$ restricted to the event $E_k$ that the $k$-th bit of every observation is $1$; these events are pairwise independent under $Q^n$, so $P_k^n \to Q^n$ setwise by Lemma~\ref{lem:detection-pairwise}, and $Q^n$ lies in the effective null of every $n$-sample null. This replaces the paper's $L^2$ convergence of averages of the densities.
 \end{proof}
-

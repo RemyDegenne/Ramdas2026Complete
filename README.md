@@ -28,7 +28,10 @@ proved, which completes Examples 5.2 and 5.3. The assembly chapter (Example 3.11
 information lower bound for detection delays (`notes/detection-rates.md`). In the rates chapter,
 Lemma 3.22, Theorem 3.23, Corollary 3.26, Proposition 3.24 (3.18) and Proposition 3.27 (i) are
 proved (`notes/rates.md`); Proposition 3.24 (3.17) is blocked, its Lean statement missing the
-paper's `τ ≥ 1` (`notes/statement-corrections.md`). The others are left to phase 2. The
+paper's `τ ≥ 1` (`notes/statement-corrections.md`). The change-detection chapter (Lemma 4.2,
+Proposition 4.5, Theorem 4.6, Corollaries 4.15 and 4.19, Examples 4.14, 4.18 and 4.21) is proved,
+with a calibrated restarted block-bet e-detector and the deterministic clock of Remark 4.13
+(`notes/detection.md`). The others are left to phase 2. The
 design decisions of power-one testing are in `notes/power-one.md`. The blueprint has one chapter
 per area (power-one
 testing, geometry, assembly, rates, change detection, detection rates, applications), so that

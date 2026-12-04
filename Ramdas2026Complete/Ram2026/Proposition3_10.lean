@@ -112,23 +112,20 @@ private lemma integral_add_mul_sub {R : Measure 𝓧} [IsProbabilityMeasure R] {
     integral_sub hφ (integrable_const t)]
   simp
 
-/-- (i) ⇒ (iii) of [Ram26, Proposition 3.10]: a randomized test `φ` of `n ≥ 1` observations whose
-power under every alternative exceeds its size `c` by at least `δ > 0` gives, for every level
-`α ∈ (0, 1)`, a level-`α` power-one test with `sup_{Q ∈ 𝒬} 𝔼_{Q^∞} τ_α ≤ A + B log (1/α)`. The
-test bets `1 + λ (φ - c)`, with `λ = δ / 4`, on consecutive blocks of `n` observations; the
-logarithm of the bet is at most `1` and has mean at least `δ² / 8` under every alternative, and
-Wald's argument bounds the expected number of blocks. -/
-lemma exists_isLevelStoppingTime_lintegral_le_of_testSize_lt {Pcal Qcal : Set (Measure 𝓧)}
+/-- **The bet of a uniformly separating test** [Ram26, proof of Proposition 3.10, (i) ⇒ (iii)]: a
+randomized test `φ` of `n` observations whose power under every alternative exceeds its size `c` by
+at least `δ > 0` gives the bet `1 + λ (φ - c)`, `λ = δ / 4`: its logarithm `v` is measurable, at
+most `1`, `exp v` has expectation at most `1` under every `P^n`, `P ∈ 𝒫`, and `v` has mean at least
+`g = δ² / 8 > 0` under every `Q^n`, `Q ∈ 𝒬`. -/
+lemma exists_bet_of_testSize_lt {Pcal Qcal : Set (Measure 𝓧)}
     (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
-    (hPne : Pcal.Nonempty) (hQne : Qcal.Nonempty) {n : ℕ} (hn : 1 ≤ n)
+    (hPne : Pcal.Nonempty) (hQne : Qcal.Nonempty) {n : ℕ}
     {φ : (Fin n → 𝓧) → ℝ} (hφm : Measurable φ) (hφ : ∀ x, φ x ∈ Icc (0 : ℝ) 1)
     (hlt : testSize Pcal n φ <
       ⨅ Q ∈ Qcal, ((∫ x, φ x ∂Measure.pi (fun _ : Fin n ↦ Q) : ℝ) : EReal)) :
-    ∃ A B : ℝ, ∀ α : ℝ, 0 < α → α < 1 → ∃ τ : (ℕ → 𝓧) → WithTop ℕ,
-      IsLevelStoppingTime τ (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧)) (iidNull Pcal)
-          (ENNReal.ofReal α) ∧ (∀ ω, 1 ≤ τ ω) ∧
-      ∀ Q ∈ Qcal, ∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ Q) ≤
-        ENNReal.ofReal (A + B * Real.log (1 / α)) := by
+    ∃ (v : (Fin n → 𝓧) → ℝ) (g : ℝ), Measurable v ∧ (∀ x, v x ≤ 1) ∧
+      (∀ P ∈ Pcal, ∫⁻ x, ENNReal.ofReal (Real.exp (v x)) ∂Measure.pi (fun _ : Fin n ↦ P) ≤ 1) ∧
+      0 < g ∧ ∀ Q ∈ Qcal, g ≤ ∫ x, v x ∂Measure.pi (fun _ : Fin n ↦ Q) := by
   obtain ⟨i, t, hi, ht, -, hi_le, -, ht_le, ht_ge⟩ := exists_testGap_eq hP hQ hPne hQne hφ
   rw [hi, ht, EReal.coe_lt_coe_iff] at hlt
   have hint : ∀ R : Measure 𝓧, IsProbabilityMeasure R →
@@ -194,6 +191,26 @@ lemma exists_isLevelStoppingTime_lintegral_le_of_testSize_lt {Pcal Qcal : Set (M
       mul_le_mul_of_nonneg_left (by linarith) hl0.le
     rw [hg, hl] at *
     nlinarith
+  exact ⟨v, g, hvm, hvC, hvP, hg0, hmean⟩
+
+/-- (i) ⇒ (iii) of [Ram26, Proposition 3.10]: a randomized test `φ` of `n ≥ 1` observations whose
+power under every alternative exceeds its size `c` by at least `δ > 0` gives, for every level
+`α ∈ (0, 1)`, a level-`α` power-one test with `sup_{Q ∈ 𝒬} 𝔼_{Q^∞} τ_α ≤ A + B log (1/α)`. The
+test bets `1 + λ (φ - c)`, with `λ = δ / 4`, on consecutive blocks of `n` observations; the
+logarithm of the bet is at most `1` and has mean at least `δ² / 8` under every alternative, and
+Wald's argument bounds the expected number of blocks. -/
+lemma exists_isLevelStoppingTime_lintegral_le_of_testSize_lt {Pcal Qcal : Set (Measure 𝓧)}
+    (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) (hQ : ∀ Q ∈ Qcal, IsProbabilityMeasure Q)
+    (hPne : Pcal.Nonempty) (hQne : Qcal.Nonempty) {n : ℕ} (hn : 1 ≤ n)
+    {φ : (Fin n → 𝓧) → ℝ} (hφm : Measurable φ) (hφ : ∀ x, φ x ∈ Icc (0 : ℝ) 1)
+    (hlt : testSize Pcal n φ <
+      ⨅ Q ∈ Qcal, ((∫ x, φ x ∂Measure.pi (fun _ : Fin n ↦ Q) : ℝ) : EReal)) :
+    ∃ A B : ℝ, ∀ α : ℝ, 0 < α → α < 1 → ∃ τ : (ℕ → 𝓧) → WithTop ℕ,
+      IsLevelStoppingTime τ (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧)) (iidNull Pcal)
+          (ENNReal.ofReal α) ∧ (∀ ω, 1 ≤ τ ω) ∧
+      ∀ Q ∈ Qcal, ∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ Q) ≤
+        ENNReal.ofReal (A + B * Real.log (1 / α)) := by
+  obtain ⟨v, g, hvm, hvC, hvP, hg0, hmean⟩ := exists_bet_of_testSize_lt hP hQ hPne hQne hφm hφ hlt
   refine ⟨n / g, n / g, fun α hα0 hα1 ↦ ?_⟩
   obtain ⟨τ, hτ, hτ1, hτQ⟩ := exists_isLevelStoppingTime_forall_lintegral_le hP
     (by omega : n ≠ 0) hvm hvC hvP (ENNReal.ofReal_pos.2 hα0) (ENNReal.ofReal_lt_one.2 hα1)
