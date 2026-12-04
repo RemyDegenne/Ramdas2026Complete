@@ -10,15 +10,83 @@ Section 3.1 of \cite{Ram26}: the weak-$*$ geometric form of the finite-block con
   The weak-$*$ closed convex hulls $\mathscr C_n$ and $\mathscr D_n(\mathcal A)$ of the block laws $P^n$, $P \in \mathcal P$, and $Q^n$, $Q \in \mathcal A$, in the dual of the bounded measurable functions of $n$ observations, and the total-variation distance $\inf_{\mu, \nu} \sup_{0 \le f \le 1}(\mu f - \nu f)$ between them. In Lean, a functional belongs to the hull when it is approximated by finite convex combinations on every finite family of bounded measurable functions.
 \end{definition}
 
+\begin{lemma}[Values of the members of a hull]
+  \label{lem:geom-hull-values}
+  \lean{Ramdas2026Complete.apply_le_of_mem_blockHull, Ramdas2026Complete.le_apply_of_mem_blockHull}
+  \leanok
+  \uses{def:block-hull}
+  For a member $L$ of the hull of the block laws of $\mathcal S$ and a bounded measurable $f$ of $n$ observations, every upper (lower) bound of $\mathbb E_{P^n} f$ over $P \in \mathcal S$ bounds $L f$ above (below).
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $L f$ is approximated by finite convex combinations of the $\mathbb E_{P^n} f$.
+\end{proof}
+
+\begin{lemma}[Weak duality]
+  \label{lem:geom-weak-duality}
+  \lean{Ramdas2026Complete.exists_testGap_eq, Ramdas2026Complete.testGap_le_of_mem_blockHull, Ramdas2026Complete.coe_le_testGap}
+  \leanok
+  \uses{lem:geom-hull-values}
+  For a nonempty null and a nonempty $\mathcal A$, the gap $\inf_{Q \in \mathcal A}\mathbb E_{Q^n}\varphi - \sup_{P}\mathbb E_{P^n}\varphi$ of a randomized test is a difference of two reals, it is at most $\sup_{0 \le f \le 1}(\mu f - \nu f)$ for every $\mu \in \mathscr C_n$ and $\nu \in \mathscr D_n(\mathcal A)$, and it is at least $c$ when $\mathbb E_{Q^n}\varphi - \mathbb E_{P^n}\varphi \ge c$ for all $P$ and $Q \in \mathcal A$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Take $f = 1 - \varphi$: by Lemma~\ref{lem:geom-hull-values}, $\mu f \ge 1 - \sup_P \mathbb E_{P^n}\varphi$ and $\nu f \le 1 - \inf_{Q}\mathbb E_{Q^n}\varphi$.
+\end{proof}
+
+\begin{lemma}[The hulls are compact]
+  \label{lem:geom-hull-compact}
+  \lean{Ramdas2026Complete.blockLawValues, Ramdas2026Complete.extendBounded, Ramdas2026Complete.isCompact_closure_convexHull_blockLawValues, Ramdas2026Complete.extendBounded_mem_blockHull}
+  \leanok
+  \uses{def:block-hull}
+  Let $\mathscr B_n$ be the set of bounded measurable functions of $n$ observations. The closure of the convex hull of the maps $f \mapsto \mathbb E_{P^n} f$, $P \in \mathcal S$, in the product space $\mathbb R^{\mathscr B_n}$ is compact, and each of its points, extended by $0$ outside $\mathscr B_n$, belongs to the hull of the block laws of $\mathcal S$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The closure lies in the product of the intervals $[-\lVert f\rVert_\infty, \lVert f\rVert_\infty]$, compact by Tychonoff's theorem. A point of the closure is approximated on every finite family by points of the convex hull, which are finite convex combinations of block laws.
+\end{proof}
+
+\begin{lemma}[Finitely many tests]
+  \label{lem:geom-finite-minimax}
+  \lean{Ramdas2026Complete.exists_mem_prod_forall_finset_le}
+  \leanok
+  \uses{lem:geom-hull-compact, lem:geom-weak-duality}
+  For finitely many randomized tests $g_1, \dots, g_k$, some pair $(a, b)$ of the two compact hulls of Lemma~\ref{lem:geom-hull-compact} has $a g_i - b g_i \le \sup_{0 \le \varphi \le 1}\{\inf_{Q \in \mathcal A}\mathbb E_{Q^n}\varphi - \sup_P\mathbb E_{P^n}\varphi\}$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Sion's minimax theorem for the bilinear payoff $\sum_i \lambda_i (a g_i - b g_i)$, on the product of the two compact convex hulls and the simplex of weights $\lambda$, gives a saddle point $((a, b), \lambda)$. With $\psi = \sum_i \lambda_i g_i$, the saddle point property at the vertex $e_i$ and at the pairs of block laws gives $a g_i - b g_i \le \mathbb E_{P^n}\psi - \mathbb E_{Q^n}\psi$ for all $P$ and $Q \in \mathcal A$, and the test $1 - \psi$ has gap at least $a g_i - b g_i$ by Lemma~\ref{lem:geom-weak-duality}.
+\end{proof}
+
+\begin{lemma}[A pair at distance at most the best gap]
+  \label{lem:geom-existence}
+  \lean{Ramdas2026Complete.exists_mem_blockHull_forall_le}
+  \leanok
+  \uses{lem:geom-finite-minimax, lem:geom-hull-compact}
+  Some $\mu \in \mathscr C_n$ and $\nu \in \mathscr D_n(\mathcal A)$ have $\mu f - \nu f \le \sup_{0 \le \varphi \le 1}\{\inf_{Q \in \mathcal A}\mathbb E_{Q^n}\varphi - \sup_P\mathbb E_{P^n}\varphi\}$ for every measurable $f$ with values in $[0, 1]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The conditions on $(a, b)$, one for each test, are closed subsets of the compact product of the hulls with the finite intersection property, by Lemma~\ref{lem:geom-finite-minimax}; a point of their intersection, extended by $0$, is the pair.
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 3.8]{Ram26}}]
   \label{prop:3-8}
   \lean{Ramdas2026Complete.proposition_3_8}
+  \leanok
   \uses{def:block-hull}
   $\sup_{0 \le \varphi \le 1}\{\inf_{Q \in \mathcal A}\mathbb E_{Q^n}\varphi - \sup_{P}\mathbb E_{P^n}\varphi\} = d_{\mathrm{TV}}(\mathscr C_n, \mathscr D_n(\mathcal A))$, and the infimum defining the distance is attained.
 \end{proposition}
 
 \begin{proof}
-  A minimax theorem on the product of the weak-$*$ compact convex hulls and the convex set of tests, with the bilinear payoff $\nu\varphi - \mu\varphi$.
+  \leanok
+  \uses{lem:geom-weak-duality, lem:geom-existence}
+  The left side is at most the distance by Lemma~\ref{lem:geom-weak-duality}, and the pair of Lemma~\ref{lem:geom-existence} is at distance at most the left side. The paper applies Fan's minimax theorem on the product of the weak-$*$ compact hulls; the proof here reduces to finitely many tests and Sion's theorem on a simplex.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 3.9]{Ram26}}]
@@ -32,14 +100,78 @@ Section 3.1 of \cite{Ram26}: the weak-$*$ geometric form of the finite-block con
   Split the alternatives by rational lower bounds on their gaps for each certificate; Proposition~\ref{prop:3-8} in both directions.
 \end{proof}
 
+\begin{lemma}[Block tests uniform over the alternatives]
+  \label{lem:geom-block-test}
+  \lean{ProbabilityTheory.exists_isLevelStoppingTime_forall_lintegral_le}
+  \leanok
+  Let $v$ be measurable on blocks of $m \ge 1$ observations, bounded above by $C$, with $\mathbb E_{P^m} e^{v} \le 1$ for every $P \in \mathcal P$. For every $\alpha \in (0, 1)$ there is a level-$\alpha$ sequential test $\tau \ge 1$ with $\mathbb E_{Q^\infty}\tau \le m(\log(1/\alpha) + C)/\mathbb E_{Q^m}v$ for every $Q$ with $\mathbb E_{Q^m} v > 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The test stops at the end of the first complete block where the product of the bets $e^{v}$ over the blocks reaches $1/\alpha$: Ville's inequality for the level, Wald's argument for the expected number of blocks (LMLExplore's \texttt{measure\_exists\_le\_seqBlockProd\_le} and \texttt{lintegral\_hittingAfter\_seqBlockProd\_le}).
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 3.10]{Ram26}}, (i) $\Leftrightarrow$ (ii)]
+  \label{lem:geom-3-10-i-ii}
+  \lean{Ramdas2026Complete.exists_testSize_lt_iff_hullTVDist_pos}
+  \leanok
+  \uses{prop:3-8}
+  A randomized test of $n$ observations has $\inf_{Q \in \mathcal Q}\mathbb E_{Q^n}\varphi > \sup_P\mathbb E_{P^n}\varphi$ exactly when $d_{\mathrm{TV}}(\mathscr C_n, \mathscr D_n(\mathcal Q)) > 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:3-8} with $\mathcal A = \mathcal Q$.
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 3.10]{Ram26}}, (i) $\Rightarrow$ (iii)]
+  \label{lem:geom-3-10-i-iii}
+  \lean{Ramdas2026Complete.exists_isLevelStoppingTime_lintegral_le_of_testSize_lt}
+  \leanok
+  \uses{lem:geom-weak-duality, lem:geom-block-test}
+  A randomized test of $n \ge 1$ observations with a uniform power-size gap gives finite $A, B$ and level-$\alpha$ power-one tests with $\sup_{Q}\mathbb E_{Q^\infty}\tau_\alpha \le A + B\log(1/\alpha)$ for every $\alpha \in (0, 1)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $c$ be the size, $\delta > 0$ the gap and $\lambda = \delta/4$. The bet $1 + \lambda(\varphi - c)$ has null expectation at most one, its logarithm $v$ is at most $1$, and $\log(1 + u) \ge u - 2u^2$ for $|u| \le 1/2$ gives $\mathbb E_{Q^n} v \ge \lambda\delta - 2\lambda^2 = \delta^2/8$ under every alternative. Lemma~\ref{lem:geom-block-test} gives $A = B = 8n/\delta^2$. The paper uses Hoeffding's inequality and a tail sum instead of Wald's argument.
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 3.10]{Ram26}}, (iii) $\Rightarrow$ (iv)]
+  \label{lem:geom-3-10-iii-iv}
+  \lean{Ramdas2026Complete.tendsto_iSup_measure_lt_of_lintegral_le}
+  \leanok
+  The tests of (iii) at level $1/2$ have $\sup_Q Q^\infty(\tau > k) \to 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Markov's inequality: $Q^\infty(\tau > k) \le K/(k+1)$ with $K = A + B \log 2$.
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 3.10]{Ram26}}, (iv) $\Rightarrow$ (i)]
+  \label{lem:geom-3-10-iv-i}
+  \lean{Ramdas2026Complete.exists_testSize_lt_of_tendsto_iSup_measure_lt}
+  \leanok
+  A level-$\alpha$ test $\tau \ge 1$ with $\sup_Q Q^\infty(\tau > k) \to 0$ gives a deterministic test of some $k \ge 1$ observations with a uniform power-size gap.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $k$ with $\sup_Q Q^\infty(\tau > k) < 1 - \alpha$, the rejection event $\{\tau \le k\}$ is an event $B$ of the first $k$ observations (Doob--Dynkin, LMLExplore's \texttt{initSeg}), with $P^k(B) \le \alpha$ and $Q^k(B) \ge 1 - \sup_Q Q^\infty(\tau > k) > \alpha$.
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 3.10]{Ram26}}]
   \label{prop:3-10}
   \lean{Ramdas2026Complete.proposition_3_10}
+  \leanok
   \uses{prop:3-8}
   A uniform power-size gap of one randomized test of $n$ observations, a positive distance $d_{\mathrm{TV}}(\mathscr C_n, \mathscr D_n(\mathcal Q))$, power-one tests with $\sup_Q \mathbb E_{Q^\infty}\tau_\alpha \le A + B\log(1/\alpha)$, and a level-$\alpha$ test with $\sup_Q Q^\infty(\tau > k) \to 0$ are equivalent.
 \end{proposition}
 
 \begin{proof}
-  Proposition~\ref{prop:3-8}; amplification by repetition on independent blocks and Hoeffding's inequality; the rejection events of a uniformly fast test.
+  \leanok
+  \uses{lem:geom-3-10-i-ii, lem:geom-3-10-i-iii, lem:geom-3-10-iii-iv, lem:geom-3-10-iv-i}
+  Lemmas~\ref{lem:geom-3-10-i-ii}, \ref{lem:geom-3-10-i-iii}, \ref{lem:geom-3-10-iii-iv} and~\ref{lem:geom-3-10-iv-i}.
 \end{proof}
-

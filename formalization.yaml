@@ -54,13 +54,13 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 2 are proved (Lemma
-    2.3, from LMLExplore; Example 5.1). Examples 5.2 and 5.3 are proved from Theorem 3.1, condition
-    (vi) to (iv), and are complete once it is (2026-12-04). Not formalized: the remarks, Example
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 4 are proved (Lemma
+    2.3, from LMLExplore; Example 5.1; Propositions 3.8 and 3.10). Examples 5.2 and 5.3 are proved
+    from Theorem 3.1, condition (vi) to (iv), and are complete once it is (2026-12-04). Not formalized: the remarks, Example
     3.29 (it rests on Theorem 1 of Lalley and Nobel, an external result), and alarms with auxiliary
     randomization (not needed for the constructions by Remark 4.13; the converses are stated for
     non-randomized alarms). No error of the paper found at the statement check.
-  sorry_count: 42
+  sorry_count: 40
   sorry_in_definitions: 0
 
 automation:
@@ -121,7 +121,7 @@ alignment:
     - source: "prop:3-8 — Proposition 3.8"
       lean: "Ramdas2026Complete.proposition_3_8"
       module: "Ramdas2026Complete.Ram2026.Proposition3_8"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         The weak-* closed hulls are sets of functionals approximated by finite convex combinations on every finite family of bounded measurable functions, rather than subsets of the dual Banach space.
@@ -135,7 +135,7 @@ alignment:
     - source: "prop:3-10 — Proposition 3.10"
       lean: "Ramdas2026Complete.proposition_3_10"
       module: "Ramdas2026Complete.Ram2026.Proposition3_10"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
         The closing remark on exponential tails is not formalized.

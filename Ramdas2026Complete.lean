@@ -1,5 +1,6 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Ramdas2026Complete.ForLMLExplore.EValues.BlockTest
 public import Ramdas2026Complete.Ram2026.Corollary3_2
 public import Ramdas2026Complete.Ram2026.Corollary3_26
 public import Ramdas2026Complete.Ram2026.Corollary3_28
