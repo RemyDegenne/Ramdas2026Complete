@@ -54,15 +54,81 @@ Section 4.3 of \cite{Ram26}: the information lower bound for detection delays an
   Lemma~\ref{lem:alarm-information-bound}: an alarm time is at least $1$, so the fixed-horizon bound also holds at $n = 0$, and $\mathcal J_Q(T) \ge \mathbb E_{Q^\infty} T$ (a change at the first observation).
 \end{proof}
 
+\begin{lemma}[{The elementary renewal bound}]
+  \label{lem:restart-renewal}
+  \lean{ProbabilityTheory.restartCount, ProbabilityTheory.exists_restartTime_le_iff, ProbabilityTheory.restartCount_eq_sub_one, ProbabilityTheory.restartCount_le, ProbabilityTheory.restartTime_restartCount_le, ProbabilityTheory.measurable_restartCount, ProbabilityTheory.dependsOn_restartCount, ProbabilityTheory.lintegral_restartCount, ProbabilityTheory.add_one_le_sum_restartTime, ProbabilityTheory.natCast_add_one_le_lintegral_mul_sum, ProbabilityTheory.natCast_add_one_le_lintegral_mul_one_add_lintegral_restartCount}
+  \leanok
+  Let a round of duration $\sigma \ge 1$, a stopping time, be restarted on the fresh observations each time it ends, and let $N_n$ be the number of rounds completed within the first $n$ observations. Under an i.i.d.\ law, $n + 1 \le \mathbb E\sigma\,(1 + \mathbb E N_n)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The durations of the rounds that start by time $n$ sum to more than $n$. The round $j + 1$ starts at the stopping time $S_j$ and uses fresh observations, so by the strong Markov property its expected duration on $\{S_j \le n\}$ is $\mathbb E\sigma\,P(S_j \le n)$ (Wald's identity); and $\sum_{j \le n} P(S_j \le n) = 1 + \mathbb E N_n$.
+\end{proof}
+
+\begin{lemma}[{The bet on the completed rounds}]
+  \label{lem:restart-bet}
+  \lean{ProbabilityTheory.restartPayoff_mul_pow, ProbabilityTheory.isEVar_restartCount, MeasureTheory.lintegral_pow_toNat_min_le, ProbabilityTheory.dependsOnBefore_toNat_min, ProbabilityTheory.isEVar_restartCount_min}
+  \leanok
+  \uses{lem:restart-renewal, lem:alarm-laplace}
+  If every round pays $c\rho^\sigma$ with $\rho \le 1$ and $\mathbb E_{P^\infty}[c\rho^\sigma] \le 1$ for every null $P$, then $(n + 1)^{-1} c^{N_n}\rho^n$ is an e-variable for the i.i.d.\ null. For an alarm $T$ with $P^\infty(T \le t) \le t/\gamma$, capped at $M$, this holds when $c(\rho/((1 - \rho)\gamma) + \rho^M) \le 1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  On $\{S_k \le n\}$ the product of the payoffs of the first $k$ rounds, $c^k\rho^{S_k}$, is an e-variable (restart at stopping times), and with $k = N_n$ it is at least $c^{N_n}\rho^n$; average over $k \le n$. For the capped alarm, $\rho^{\min(T, M)} \le \rho^T\mathbf 1\{T < \infty\} + \rho^M$ and Lemma~\ref{lem:alarm-laplace}.
+\end{proof}
+
+\begin{lemma}[{The restarted alarm bets, \cite[proof of Theorem 4.8]{Ram26}}]
+  \label{lem:restarted-alarm-bet}
+  \lean{Ramdas2026Complete.restartedAlarmWealth, Ramdas2026Complete.pow_mul_le_inv, Ramdas2026Complete.measurable_dependsOnBefore_cap, Ramdas2026Complete.measurable_restartedAlarmWealth, Ramdas2026Complete.dependsOn_restartedAlarmWealth, Ramdas2026Complete.lintegral_ofReal_restartedAlarmWealth_le, Ramdas2026Complete.restartedAlarmWealth_mem_Icc, Ramdas2026Complete.integral_log_restartedAlarmWealth, Ramdas2026Complete.integral_comp_appendSeq, Ramdas2026Complete.isBoundedBet_restartedAlarmWealth, Ramdas2026Complete.add_one_div_sub_one_le_lintegral_restartCount, Ramdas2026Complete.le_integral_log_restartedAlarmWealth}
+  \leanok
+  \uses{lem:restart-bet, def:detection}
+  Let $T$ be an alarm with $P^\infty(T \le t) \le t/k$ for every null $P$, and $2 \le q \le k$. The bet on $n$ observations that restarts $T$ capped at $qk$ and pays $k/q$ per completed run and $(q - 1)/q$ per observation, with the factor $1/(n + 1)$, is a bounded block bet, and for $\mu = \mathbb E_{Q^\infty}T < \infty$ its expected logarithm under $Q$ is at least $((n + 1)/\mu - 1)\log(k/q) + n\log((q - 1)/q) - \log(n + 1)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:restart-bet} with $\rho = (q - 1)/q$, $c = k/q$ and $\rho^{qk} \le e^{-k} \le 1/k$; the expected logarithm is $\mathbb E N_n \log(k/q) + n\log\rho - \log(n + 1)$, and Lemma~\ref{lem:restart-renewal} gives $\mathbb E N_n \ge (n + 1)/\mu - 1$, the capped runs being no longer than $T$.
+\end{proof}
+
+\begin{lemma}[{\cite[proof of Theorem 4.8, (ii) $\Rightarrow$ (i)]{Ram26}}]
+  \label{lem:4-8-recovery}
+  \lean{Ramdas2026Complete.tendsto_renewal_bound, Ramdas2026Complete.log_sub_log_sub_one_div_le, Ramdas2026Complete.tendsto_log_add_two_add_one_div, Ramdas2026Complete.hasRateRecovery_empty, Ramdas2026Complete.hasRateRecovery_of_limsup_le}
+  \leanok
+  \uses{lem:restarted-alarm-bet, prop:4-7}
+  If $\Gamma(Q) > 0$ for every $Q \in \mathcal Q$ and a fixed-horizon ARL-valid family has $\limsup \mathcal J_Q(T_\gamma)/\log\gamma \le 1/\Gamma(Q)$, then countable rate recovery holds.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The bets of Lemma~\ref{lem:restarted-alarm-bet} for the alarms $T_k$ at the integer scales $k$, all $q \ge 2$ and $n \ge 1$, form a countable family. As $n \to \infty$ they reach $\log(k/q)/\mu_k + \log((q - 1)/q)$, which is at least $(\log k - \log(\mu_k + 2) - 1)/\mu_k$ for $q = \lceil\mu_k\rceil + 1$, as in (4.24). For $0 < b_1 < b_2 < \Gamma(Q)$ and $k$ large, $\mu_k \le \mathcal J_Q(T_k) \le \log k/b_2$, and the bound exceeds $b_1$. Against the empty null, the constant bets $e^j$ recover $\Gamma = \infty$. Unlike \cite{Ram26}, the proof needs no law of large numbers for the run lengths: the bet pays per completed run, and Wald's identity bounds the expected number of runs.
+\end{proof}
+
+\begin{lemma}[{\cite[proof of Theorem 4.8, (i) $\Rightarrow$ (iii)]{Ram26}}]
+  \label{lem:4-8-detector}
+  \lean{Ramdas2026Complete.limsup_div_log_le_of_le_add_mul_log, Ramdas2026Complete.exists_detector_of_hasRateRecovery}
+  \leanok
+  \uses{thm:4-6}
+  Under countable rate recovery, for every $\eta > 0$, the calibrated restarted e-detector of the recovering bets is optionally ARL-valid, has calibrated average run lengths and $\limsup \mathcal J_Q(T_\gamma)/\log\gamma \le 1/\Gamma(Q)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The construction of Theorem~\ref{thm:4-6} with the recovering bets: a bet of positive mean $a$ under $Q$ on $m$ observations gives $\mathcal J_Q(T_\gamma) \le (m/a)\log\gamma + O(1)$ by Wald's identity, and $\Gamma(Q) = \sup m/a$ over the recovering bets.
+\end{proof}
+
 \begin{theorem}[{\cite[Theorem 4.8]{Ram26}}]
   \label{thm:4-8}
   \lean{Ramdas2026Complete.theorem_4_8}
-  \uses{thm:4-6, prop:4-7, thm:3-23}
+  \leanok
+  \uses{lem:4-8-detector, lem:4-8-recovery, prop:4-7}
   When every alternative has a positive rate, rate recovery, a fixed-horizon valid family with $\limsup\mathcal J_Q(T_\gamma)/\log\gamma \le 1/\Gamma(Q)$, and for every $\eta$ one calibrated e-detector with $\mathcal J_Q(T_\gamma)/\log\gamma \to 1/\Gamma(Q)$ are equivalent.
 \end{theorem}
 
 \begin{proof}
-  The detector of Theorem~\ref{thm:4-6} built on the e-process of Lemma~\ref{lem:3-22}, with Proposition~\ref{prop:4-7} for the lower bound; conversely, the post-change tests of a fast family give rate recovery as in Proposition~\ref{prop:3-24}.
+  \leanok
+  (i) $\Rightarrow$ (iii): Lemma~\ref{lem:4-8-detector} for the upper bound, Proposition~\ref{prop:4-7} for the lower bound. (iii) $\Rightarrow$ (ii): optional validity with $\gamma \le \mathrm{ARL}$ gives fixed-horizon validity. (ii) $\Rightarrow$ (i): Lemma~\ref{lem:4-8-recovery}.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 4.9]{Ram26}}]

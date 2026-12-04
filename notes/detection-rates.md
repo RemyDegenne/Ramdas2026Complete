@@ -34,3 +34,38 @@ wait for Theorem 4.6 (chap:detection) and for Theorem 3.23, Propositions 3.25 an
 - **Placement.** The round of slot 1 claimed `ForLMLExplore/EValues/BipolarRate/`, so the library
   file went to `ForLMLExplore/EValues/InformationBound/`; a port puts it next to
   `EValues/BipolarRate/StoppingTime.lean`, whose Wald inequality it applies.
+
+## Theorem 4.8 (round of 2026-12-04, slot 3)
+
+- **Claim.** Theorem 4.8 alone: it needs Theorems 3.23 and 4.6 and Proposition 4.7, all proved.
+  Corollaries 4.9 and 4.10 need Propositions 3.27 (ii), (iii) and 3.25, which the round of slot 1
+  had claimed, so they stay for later.
+- **(ii) ⇒ (i) without the law of large numbers, and without Proposition 3.24.** [Ram26] restarts
+  `T_m`, takes the events `{T_m^(1) + ⋯ + T_m^(k) ≤ n}` and applies the law of large numbers to the
+  run lengths under `Q` ("as in Proposition 3.24"). The Lean proof uses neither the law of large
+  numbers nor the converse of Proposition 3.24 (which slot 1 had claimed). The bet on `n`
+  observations restarts the alarm `T_k`, capped at `q k`, each time it rings (LMLExplore's
+  `ProbabilityTheory.restartTime`), and pays `k / q` per completed run and `ρ = (q - 1) / q` per
+  observation, with a factor `1 / (n + 1)`: `(n + 1)⁻¹ (k / q) ^ N_n ρ ^ n`. It is an e-variable
+  because it is at most the average over `j ≤ n` of the products of the first `j` payoffs on the
+  event that they end by time `n`, each an e-variable by LMLExplore's
+  `ProbabilityTheory.isEVar_indicator_restartPayoff`, the payoff `(k / q) ρ ^ min(T, qk)` having
+  null mean at most `(k / q) ((q - 1) / k + ρ ^ {qk}) ≤ 1` by the Laplace bound of Proposition 4.7.
+  Its expected logarithm under `Q` is linear in `𝔼 N_n`, and Wald's identity at the first run that
+  ends after `n` gives `n + 1 ≤ 𝔼 min(T, qk) (1 + 𝔼 N_n)` (the elementary renewal bound). So
+  `(1/n) 𝔼_Q log → log (k / q) / μ_k + log ρ`, which with `q = ⌈μ_k⌉ + 1` is at least
+  `(log k - log (μ_k + 2) - 1) / μ_k`, the paper's (4.24) with `μ + 2` for `μ`.
+- **The cap.** `restartTime` takes rounds of finite duration, so the alarm is capped at `M = q k`;
+  the cap costs `ρ ^ M ≤ e^{-k} ≤ 1 / k` in the null mean, absorbed by paying `k / q` instead of
+  `k / (q - 1)` per run. No union bound over the runs is needed.
+- **Where.** The restart count, the renewal bound and the e-variable are library-shaped:
+  `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`. The choice of the parameters, the
+  bounded bets of `HasRateRecovery` and the asymptotics are in `Ram2026/Theorem4_8.lean`.
+- **(i) ⇒ (iii).** The detector of Theorem 4.6 (`Ramdas2026Complete.calibratedDetector`) built on
+  the recovering bets themselves, not on the e-process of Lemma 3.22: each bet of positive mean
+  `a` on `m` observations gives `J_Q(T_γ) ≤ (m / a) log γ + O(1)` by
+  `Ramdas2026Complete.lordenDelay_calibratedDetector_le`, and `Γ(Q) = sup a / m`. The lower bound
+  is Proposition 4.7 (asymptotic form) when `Γ(Q) < ∞`, and trivial when `Γ(Q) = ∞`. The
+  hypothesis `Γ(Q) > 0` is used only in (ii) ⇒ (i).
+- **Degenerate cases.** An empty observation space has no alternative; against the empty null,
+  `Γ = ∞` and the constant bets `e^j` recover it (`Ramdas2026Complete.hasRateRecovery_empty`).

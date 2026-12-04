@@ -18,7 +18,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R10 | Countable assembly criteria and two-observation certificates | staged | S3 | proved | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
 | R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | staged | S3 | proved | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
 | R12 | Change detectability: optional-horizon and fixed-horizon ARL validity, the Lorden delay, universality of e-detectors, the characterization by finite-block certificates | staged | S4 | proved | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean`, `ForLMLExplore/EValues/Detection/Basic.lean`, `ForLMLExplore/EValues/Detection/BlockRestart.lean` |
-| R13 | Sharp detection rates: the information lower bound and its attainment | staged | S4 | todo | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/AlarmTime.lean` |
+| R13 | Sharp detection rates: the information lower bound and its attainment | staged | S4 | todo | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/AlarmTime.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean` |
 | R14 | Examples of assembly: two observations, the countable–cocountable obstruction | paper | | proved | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
 | R15 | Examples of detection: mean changes, vacuous ARL comparisons, ordinary ARL | paper | | proved | `Ram2026/Example4_14.lean`, `Ram2026/Example4_18.lean`, `Ram2026/Example4_21.lean` |
 
@@ -88,8 +88,14 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `γ (1 - ρ) / ρ · ρ ^ T` an e-variable at the alarm time, and LMLExplore's Wald inequality at the
   bipolar rate (`ProbabilityTheory.eintegral_log_le_lintegral_mul_bipolarRate`) bounds its expected
   logarithm, instead of the paper's renewal argument. A port puts the file next to
-  `EValues/BipolarRate/StoppingTime.lean` (as `EValues/BipolarRate/AlarmTime.lean`). Theorem 4.8
-  and Corollaries 4.9, 4.10 wait for the rates chapter (R6, R8); Theorem 4.6 (R12) is proved.
+  `EValues/BipolarRate/StoppingTime.lean` (as `EValues/BipolarRate/AlarmTime.lean`). [Ram26,
+  Theorem 4.8] is proved; its converse uses
+  `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`: the number of completed rounds of
+  a round restarted at its end (`ProbabilityTheory.restartCount`, on top of LMLExplore's
+  `ProbabilityTheory.restartTime`), the elementary renewal bound by Wald's identity, and the bet
+  `(n + 1)⁻¹ c ^ N_n ρ ^ n` of a restarted alarm, an e-variable. A port puts it next to
+  `Probability/ProductMeasure/Restart.lean` and `EValues/Null/PrefixBet.lean`. Corollaries 4.9,
+  4.10 wait for the rates chapter (R8).
 - R15: two library-shaped helpers of these examples have no row yet:
   `ForLMLExplore/Probability/Independence/PairwiseLimit.lean` (pairwise independent events are
   asymptotically independent of every event, by Bessel's inequality; Example 4.21) and

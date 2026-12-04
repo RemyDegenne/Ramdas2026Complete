@@ -31,7 +31,8 @@ and Proposition 3.27 are proved (`notes/rates.md`); (3.17) needs the paper's `τ
 frozen Lean statement missed (`notes/statement-corrections.md`). The change-detection chapter (Lemma 4.2,
 Proposition 4.5, Theorem 4.6, Corollaries 4.15 and 4.19, Examples 4.14, 4.18 and 4.21) is proved,
 with a calibrated restarted block-bet e-detector and the deterministic clock of Remark 4.13
-(`notes/detection.md`). The others are left to phase 2. The
+(`notes/detection.md`). Theorem 4.8, the sharp detection rates, is proved, its converse through
+bets on restarted alarms (`notes/detection-rates.md`). The others are left to phase 2. The
 design decisions of power-one testing are in `notes/power-one.md`. The blueprint has one chapter
 per area (power-one
 testing, geometry, assembly, rates, change detection, detection rates, applications), so that
