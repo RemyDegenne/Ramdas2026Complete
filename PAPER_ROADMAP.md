@@ -35,6 +35,10 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 - R7: the block-bet construction of `BipolarRate/AttainsRate.lean` (`familyBet` and its lemmas) is
   private; [Ram26, Lemma 3.22] needs it public, with `E_n ≥ 1/2`, finiteness everywhere and the
   explicit bound (3.11) on the expected sample size.
+- R11: the three examples are proved in their files. Examples 5.2 and 5.3 reach the certificates
+  through `hasFiniteBlockCertificates_of_integral_ne_zero` (`Ram2026/Example5_2.lean`), which
+  applies [Ram26, Theorem 3.1] (vi) ⇒ (iv): the item is `proved` once `theorem_3_1` is. Example
+  5.1 uses Tau Ceti's `MeasurableSpace.exists_countable_isPiSystem_generateFrom`.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.
 

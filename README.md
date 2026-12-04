@@ -21,7 +21,8 @@ and [Mathlib](https://github.com/leanprover-community/mathlib4). Made from
 
 Phase 1 is done (2026-12-04): 46 headline statements of the main text, with comparator challenges,
 checked against the paper by the formalizing agent (no human yet). Lemma 2.3 is proved from
-LMLExplore; the others are left to phase 2. The blueprint has one chapter per area (power-one
+LMLExplore and Example 5.1 directly; Examples 5.2 and 5.3 are proved from Theorem 3.1, and complete
+once it is; the others are left to phase 2. The blueprint has one chapter per area (power-one
 testing, geometry, assembly, rates, change detection, detection rates, applications), so that
 parallel rounds of `scripts/formalize.sh` work on disjoint chapters. No error of the paper was
 found at the statement check.

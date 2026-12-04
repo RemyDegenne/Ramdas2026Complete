@@ -53,13 +53,14 @@ classification:
 
 status:
   scope: >-
-    Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with
-    their Lean names and blueprint labels, agent-reviewed, with comparator challenges. 1 is proved
-    (Lemma 2.3, from LMLExplore). Not formalized: the remarks, Example 3.29 (it rests on Theorem 1
-    of Lalley and Nobel, an external result), and alarms with auxiliary randomization (not needed
-    for the constructions by Remark 4.13; the converses are stated for non-randomized alarms). No
-    error of the paper found at the statement check.
-  sorry_count: 45
+    Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 2 are proved (Lemma
+    2.3, from LMLExplore; Example 5.1). Examples 5.2 and 5.3 are proved from Theorem 3.1, condition
+    (vi) to (iv), and are complete once it is (2026-12-04). Not formalized: the remarks, Example
+    3.29 (it rests on Theorem 1 of Lalley and Nobel, an external result), and alarms with auxiliary
+    randomization (not needed for the constructions by Remark 4.13; the converses are stated for
+    non-randomized alarms). No error of the paper found at the statement check.
+  sorry_count: 42
   sorry_in_definitions: 0
 
 automation:
@@ -351,17 +352,19 @@ alignment:
     - source: "ex:5-1 — Example 5.1"
       lean: "Ramdas2026Complete.example_5_1"
       module: "Ramdas2026Complete.Ram2026.Example5_1"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: >-
-        The certificates; the detection consequence is Theorem 4.6.
+        The certificates; the detection consequence is Theorem 4.6. Proved with events of one
+        observation, through a countable generating pi-system.
     - source: "ex:5-2 — Example 5.2"
       lean: "Ramdas2026Complete.example_5_2"
       module: "Ramdas2026Complete.Ram2026.Example5_2"
       status: "stated"
       relation: "hasPart"
       note: >-
-        The certificates; the detection consequence is Theorem 4.6.
+        The certificates; the detection consequence is Theorem 4.6. The proof is complete up to
+        theorem_3_1 (condition (vi) to (iv)), on which it rests, as in the paper.
     - source: "ex:5-3 — Example 5.3"
       lean: "Ramdas2026Complete.example_5_3"
       module: "Ramdas2026Complete.Ram2026.Example5_3"
@@ -369,3 +372,5 @@ alignment:
       relation: "hasPart"
       note: >-
         The certificates and the expectation identity; the detection consequence is Theorem 4.6.
+        The proof is complete up to theorem_3_1 (condition (vi) to (iv)), on which it rests, as in
+        the paper.

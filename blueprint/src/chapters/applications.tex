@@ -1,35 +1,69 @@
 \chapter{Applications}
 \label{chap:applications}
 
-Section 5 of \cite{Ram26}.
+Section 5 of \cite{Ram26}. Each example exhibits finite-block certificates. Example~\ref{ex:5-1} gives events of one observation directly; Examples~\ref{ex:5-2} and~\ref{ex:5-3} give bounded scores, which condition (vi) of Theorem~\ref{thm:3-1} turns into certificates.
+
+\begin{lemma}[one-observation certificates]
+  \label{lem:one-observation-certificates}
+  \lean{Ramdas2026Complete.hasFiniteBlockCertificates_of_iSup_lt, Ramdas2026Complete.hasFiniteBlockCertificates_singleton_of_ne}
+  \leanok
+  \uses{def:power-one}
+  Measurable sets $S_m \subseteq \mathsf X$ such that every $Q \in \mathcal Q$ has $Q(S_m) > \sup_{P \in \mathcal P} P(S_m)$ for some $m$ give finite-block certificates with blocks of one observation. In particular, for a simple null $\{P_0\}$, countably many measurable sets $A_j$ such that every $Q \in \mathcal Q$ has $Q(A_j) \ne P_0(A_j)$ for some $j$ give certificates: the implication from separating sets to certificates in Corollary~\ref{cor:3-6}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The events $\{x : x_1 \in S_m\}$ have probability $R(S_m)$ under $R^1$. For a simple null, take the sets $A_j$ and their complements: if $Q(A_j) < P_0(A_j)$, then $Q(A_j^c) > P_0(A_j^c)$.
+\end{proof}
+
+\begin{lemma}[certificates from centered scores]
+  \label{lem:centered-scores}
+  \lean{Ramdas2026Complete.hasFiniteBlockCertificates_of_integral_ne_zero}
+  \leanok
+  \uses{thm:3-1}
+  Countably many bounded measurable scores $h_m$ of $n_m \ge 1$ observations with $\mathbb E_{P^{n_m}} h_m = 0$ for every $P \in \mathcal P$, such that every $Q \in \mathcal Q$ has $\mathbb E_{Q^{n_m}} h_m \ne 0$ for some $m$, give finite-block certificates.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The scores $h_m$ and $-h_m$ satisfy condition (vi) of Theorem~\ref{thm:3-1}.
+\end{proof}
 
 \begin{proposition}[{\cite[Example 5.1]{Ram26}}]
   \label{ex:5-1}
   \lean{Ramdas2026Complete.example_5_1}
+  \leanok
+  \uses{lem:one-observation-certificates}
   On a countably generated space, one-observation scores separate every law from a fixed $P_0$: universal sequential goodness-of-fit.
 \end{proposition}
 
 \begin{proof}
-  A countable generating algebra is measure determining; Corollary~\ref{cor:3-6}.
+  \leanok
+  A countably generated space has a countable generating $\pi$-system containing the whole space, which determines the probability measures. So every $Q \ne P_0$ has $Q(A_j) \ne P_0(A_j)$ for one of its sets $A_j$, and Lemma~\ref{lem:one-observation-certificates} applies.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 5.2]{Ram26}}]
   \label{ex:5-2}
   \lean{Ramdas2026Complete.example_5_2}
+  \leanok
+  \uses{lem:centered-scores}
   For paired observations and a countable measure-determining class, the scores $\pm(\mathbf 1_{A_j}(x) - \mathbf 1_{A_j}(y))$ separate unequal marginals from equal ones: universal sequential two-sample testing.
 \end{proposition}
 
 \begin{proof}
-  The scores have expectation $P(A_j) - Q(A_j)$ under $P \otimes Q$ and zero under $R \otimes R$.
+  \leanok
+  The score $\mathbf 1_{A_j}(x) - \mathbf 1_{A_j}(y)$ has expectation $P(A_j) - Q(A_j)$ under $P \otimes Q$, which is zero under $R \otimes R$ and nonzero for some $j$ when $P \ne Q$; Lemma~\ref{lem:centered-scores}.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 5.3]{Ram26}}]
   \label{ex:5-3}
-  \lean{Ramdas2026Complete.example_5_3}
+  \lean{Ramdas2026Complete.example_5_3, Ramdas2026Complete.integral_independenceScore}
+  \leanok
+  \uses{lem:centered-scores}
   With countable generating $\pi$-systems, the two-observation scores $h_{j,k}$ have expectation $Q(A_j \times B_k) - Q_X(A_j)Q_Y(B_k)$ and separate every law that is not a product from the product laws: universal sequential independence testing.
 \end{proposition}
 
 \begin{proof}
-  Expand the product; the $\pi$-$\lambda$ theorem identifies $Q$ with $Q_X \otimes Q_Y$ when all the expectations vanish.
+  \leanok
+  Expand the product: under $Q^2$, the two diagonal terms have expectation $Q(A_j \times B_k)$ and the two cross terms $Q_X(A_j) Q_Y(B_k)$. The expectation vanishes for product laws. If it vanished for every $j, k$, then $Q$ and $Q_X \otimes Q_Y$ would agree on the rectangles $A_j \times B_k$, a $\pi$-system generating the product $\sigma$-algebra and containing the whole space, so $Q = Q_X \otimes Q_Y$. Lemma~\ref{lem:centered-scores} applies to the scores $h_{j,k}$.
 \end{proof}
-
