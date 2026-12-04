@@ -65,10 +65,10 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 
 \begin{proposition}[{\cite[Proposition 3.24]{Ram26}}]
   \label{prop:3-24}
-  \lean{Ramdas2026Complete.proposition_3_24, Ramdas2026Complete.proposition_3_24_sharp, Ramdas2026Complete.proposition_3_24_converse, Ramdas2026Complete.proposition_3_24_of_one_le, Ramdas2026Complete.exists_counterexample_proposition_3_24}
+  \lean{Ramdas2026Complete.proposition_3_24, Ramdas2026Complete.proposition_3_24_sharp, Ramdas2026Complete.proposition_3_24_converse, Ramdas2026Complete.exists_counterexample_proposition_3_24}
   \leanok
   \uses{thm:3-23}
-  A level-$\alpha$ test, $\tau \ge 1$, has $\Gamma(Q)\,\mathbb E_{Q^\infty}\tau \ge \log(1/\alpha)$ (the Lean statement \texttt{proposition\_3\_24} omits $\tau \ge 1$ and fails for the empty null and $\tau = 0$; see \texttt{notes/statement-corrections.md}); under rate recovery the threshold tests of one e-process have $\mathbb E_{Q^\infty}\tau_\alpha / \log(1/\alpha) \to 1/\Gamma(Q)$; conversely such tests give rate recovery.
+  A level-$\alpha$ test, $\tau \ge 1$, has $\Gamma(Q)\,\mathbb E_{Q^\infty}\tau \ge \log(1/\alpha)$ (the hypothesis $\tau \ge 1$ of Definition 2.1 is needed: for the empty null, $\tau = 0$ is a counterexample; see \texttt{notes/statement-corrections.md}); under rate recovery the threshold tests of one e-process have $\mathbb E_{Q^\infty}\tau_\alpha / \log(1/\alpha) \to 1/\Gamma(Q)$; conversely such tests give rate recovery.
 \end{proposition}
 
 \begin{proof}

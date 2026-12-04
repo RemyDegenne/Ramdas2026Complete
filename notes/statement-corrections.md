@@ -19,11 +19,15 @@ found, and the decision of the user. The errors of the paper itself are in `pape
   of no observation), so the paper's result is not affected.
 - **Evidence:** `Ramdas2026Complete.exists_counterexample_proposition_3_24`
   (`Ramdas2026Complete/Ram2026/Proposition3_24.lean`) checks the counterexample on `𝓧 = Unit`,
-  `Q = δ_()`, `α = 1/2`. The statement with the hypothesis `∀ ω, 1 ≤ τ ω` of the paper is proved as
-  `Ramdas2026Complete.proposition_3_24_of_one_le`, in the same file.
+  `Q = δ_()`, `α = 1/2`. The round proved the statement with the hypothesis `∀ ω, 1 ≤ τ ω` of the
+  paper as `proposition_3_24_of_one_le`, in the same file.
 - **Found:** round of 2026-12-04, slot 1 (chap:rates).
-- **Decision:** pending. Recommended: add the hypothesis `∀ ω, 1 ≤ τ ω` of [Ram26, Definition 2.1]
-  to `proposition_3_24`, whose proof is then `proposition_3_24_of_one_le`.
+- **Decision:** 2026-12-04, the user: add the hypothesis `hτ1 : ∀ ω, 1 ≤ τ ω` of
+  [Ram26, Definition 2.1] to `proposition_3_24`, right after `hτ`. The proof of
+  `proposition_3_24_of_one_le` became the proof of `proposition_3_24`, and the lemma was removed;
+  the counterexample stays, to show that the hypothesis is needed. The relation stays `hasPart`.
+  Applied in the commit `fix(statements): add τ ≥ 1 to Proposition 3.24 (3.17)`, with the
+  regenerated challenge `comparator/Challenge_proposition_3_24.lean`.
 
 [Ram26] A. Ramdas, *A complete characterization of sequential testability and change
 detectability in i.i.d. models*, arXiv:2609.05752v2.

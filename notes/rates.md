@@ -34,9 +34,10 @@ Proposition 3.27 (i) of [Ram26].
   3.27 (i).
 - **Theorem 3.23 (iii) ⇒ (i)** uses the events `{E_n ≥ e^{n r}}` for all `n ≥ 1` and `r ∈ ℚ` (not
   only `r > 0`), indexed through a surjection from `ℕ`; the events with `r ≤ 0` do no harm.
-- **Proposition 3.24 (3.17) is blocked**: its Lean statement omits `τ ≥ 1`, see
-  `notes/statement-corrections.md`. The corrected form is proved as
-  `Ramdas2026Complete.proposition_3_24_of_one_le`.
+- **Proposition 3.24 (3.17)** needs the hypothesis `τ ≥ 1` of [Ram26, Definition 2.1], which the
+  frozen Lean statement missed; the user added it on 2026-12-04, see
+  `notes/statement-corrections.md`. The proof is Wald's inequality; `τ ≥ 1` gives `𝔼 τ ≥ 1` for
+  the case `Γ(Q) = ∞`.
 - **Proposition 3.24 (3.18)** takes the threshold tests `inf {n ≥ 1 | E_n ≥ 1/α}` of the e-process
   of Lemma 3.22; they are level-`α` tests since they stop after the hitting time from `0`. The
   lower bound is LMLExplore's `toENNReal_log_inv_div_bipolarRate_le_lintegral` at every level, the

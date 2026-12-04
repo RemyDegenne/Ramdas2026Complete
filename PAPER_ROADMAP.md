@@ -40,10 +40,9 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   through [EVR26, Note 55]; LMLExplore has (ii) ⇔ (iii) almost surely
   (`exists_attainsBipolarRate_tfae`). The port adds the event form (i) through the one-sided
   binary divergence, the convergence in expectation and the cash reserve. Lemma 3.22, Theorem
-  3.23, Corollary 3.26 and Proposition 3.24 (3.18) are proved; `Ram2026/BoundedBet.lean` holds the
-  bounded block bets and the binary bets of an event [Ram26, (3.6), (3.8), (3.9)]. Proposition
-  3.24 (3.17) is blocked (`notes/statement-corrections.md`: the Lean statement omits `τ ≥ 1`), and
-  its converse is open.
+  3.23, Corollary 3.26 and Proposition 3.24 (3.17), (3.18) are proved; `Ram2026/BoundedBet.lean`
+  holds the bounded block bets and the binary bets of an event [Ram26, (3.6), (3.8), (3.9)]. The
+  converse of Proposition 3.24 is open.
 - R7: the block-bet construction of `BipolarRate/AttainsRate.lean` (`familyBet` and its lemmas) is
   private; [Ram26, Lemma 3.22] needs it public, with `E_n ≥ 1/2`, finiteness everywhere and the
   explicit bound (3.11) on the expected sample size. It is proved with the paper's offset

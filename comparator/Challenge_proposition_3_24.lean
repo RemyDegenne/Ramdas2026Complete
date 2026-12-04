@@ -1,5 +1,20 @@
 module
 
+public import LMLExplore.EValues.BipolarRate.StoppingTime
+public import LMLExplore.EValues.BipolarRate.EProcess
+public import LMLExplore.EValues.EProcess.Blockwise
+public import LMLExplore.EValues.EProcess.Closure
+public import LMLExplore.EValues.Null.PrefixBet
+public import LMLExplore.Probability.Martingale.TestSupermartingale
+public import LMLExplore.Probability.ProductMeasure.Blocks
+public import TauCeti.Probability.Process.Filtration.Comp
+public import Mathlib.Probability.Process.HittingTime
+public import Statlib.ForMathlib.MeasureTheory.Integral.EReal.EIntegral
+public import Mathlib.Probability.Moments.SubGaussian
+public import Mathlib.Analysis.PSeries
+public import Statlib.ForMathlib.MeasureTheory.Integral.EReal.Bochner
+public import LMLExplore.Analysis.SpecialFunctions.Log.ENNRealLog
+public import LMLExplore.Analysis.SpecificLimits.Basic
 public import LMLExplore.EValues.BipolarRate.AttainsRate
 public import LMLExplore.EValues.EProcess.LevelStoppingTime
 public import LMLExplore.EValues.EDetector
@@ -16,23 +31,32 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 -- Namespace stubs (so later `open`s resolve).
+namespace MeasureTheory
+end MeasureTheory
+namespace ProbabilityTheory
+end ProbabilityTheory
+namespace ENNReal
+end ENNReal
 namespace Ramdas2026Complete
 end Ramdas2026Complete
 
 -- ═══ Ramdas2026Complete.Ram2026.Proposition3_24 ═══
 @[expose] public section
 open MeasureTheory ProbabilityTheory Filter Set
-open scoped ENNReal
+open scoped ENNReal Topology
 namespace Ramdas2026Complete
 variable {𝓧 : Type*} [MeasurableSpace 𝓧]
 
 /-- **The information lower bound** [Ram26, Proposition 3.24, (3.17)]: a level-`α` sequential test
-`τ` with `L_Q = 𝔼_{Q^∞} τ < ∞` has `Γ(Q) L_Q ≥ log (1/α)`. -/
+`τ`, with values at least `1` as in [Ram26, Definition 2.1], with `L_Q = 𝔼_{Q^∞} τ < ∞` has
+`Γ(Q) L_Q ≥ log (1/α)`. The proof is Wald's inequality,
+`ProbabilityTheory.toENNReal_log_inv_div_bipolarRate_le_lintegral`; the hypothesis `τ ≥ 1` serves
+when `Γ(Q) = ∞`, see `Ramdas2026Complete.exists_counterexample_proposition_3_24`. -/
 theorem proposition_3_24 {Pcal : Set (Measure 𝓧)} (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P)
     {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {τ : (ℕ → 𝓧) → WithTop ℕ}
     (hτ : IsLevelStoppingTime τ (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧)) (iidNull Pcal)
-        (ENNReal.ofReal α))
+        (ENNReal.ofReal α)) (hτ1 : ∀ ω, 1 ≤ τ ω)
     {Q : Measure 𝓧} [IsProbabilityMeasure Q]
     (hL : ∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ Q) ≠ ⊤) :
     ((Real.log (1 / α) : ℝ) : EReal) ≤

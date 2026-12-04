@@ -12,10 +12,10 @@ public import Ramdas2026Complete.Ram2026.Lemma3_22
 /-!
 # Sharp expected stopping times
 
-[Ram26, Proposition 3.24]: a level-`α` test with finite expected sample size `L_Q` under `Q` has
-`Γ(Q) L_Q ≥ log (1/α)`; under countable rate recovery, the threshold tests of one e-process have
-`𝔼_Q τ_α ~ log (1/α) / Γ(Q)` at every alternative of positive rate; and conversely, tests attaining
-this bound at every alternative give countable rate recovery.
+[Ram26, Proposition 3.24]: a level-`α` test `τ ≥ 1` with finite expected sample size `L_Q` under
+`Q` has `Γ(Q) L_Q ≥ log (1/α)`; under countable rate recovery, the threshold tests of one
+e-process have `𝔼_Q τ_α ~ log (1/α) / Γ(Q)` at every alternative of positive rate; and conversely,
+tests attaining this bound at every alternative give countable rate recovery.
 
 ## References
 
@@ -33,10 +33,10 @@ namespace Ramdas2026Complete
 variable {𝓧 : Type*} [MeasurableSpace 𝓧]
 
 /-- **`proposition_3_24` needs `τ ≥ 1`.** [Ram26, Definition 2.1] asks sequential tests to take
-values in `{1, 2, …} ∪ {∞}`, and the statement of `Ramdas2026Complete.proposition_3_24` does not.
-For the empty null, the test `τ = 0` is a level-`1/2` sequential test with `𝔼 τ = 0`, while
-`Γ(Q) = ∞` and `∞ * 0 = 0` in `EReal`, so that the inequality fails. See
-`notes/statement-corrections.md`. -/
+values in `{1, 2, …} ∪ {∞}`, and `Ramdas2026Complete.proposition_3_24` has the hypothesis
+`∀ ω, 1 ≤ τ ω`, which a level-`α` stopping time need not satisfy. Without it the statement fails:
+for the empty null, the test `τ = 0` is a level-`1/2` stopping time with `𝔼 τ = 0`, while
+`Γ(Q) = ∞` and `∞ * 0 = 0` in `EReal`. See `notes/statement-corrections.md`. -/
 lemma exists_counterexample_proposition_3_24 :
     ∃ τ : (ℕ → Unit) → WithTop ℕ,
       IsLevelStoppingTime τ (Filtration.piLT (X := fun _ : ℕ ↦ Unit)) (iidNull ∅)
@@ -51,12 +51,13 @@ lemma exists_counterexample_proposition_3_24 :
   rw [h0, EReal.coe_ennreal_zero, mul_zero]
   exact EReal.coe_pos.2 (Real.log_pos (by norm_num))
 
-/-- **The information lower bound for tests with `τ ≥ 1`** [Ram26, Proposition 3.24, (3.17)]: the
-statement of `Ramdas2026Complete.proposition_3_24` with the hypothesis `τ ≥ 1` of
-[Ram26, Definition 2.1], from `ProbabilityTheory.toENNReal_log_inv_div_bipolarRate_le_lintegral`.
--/
-lemma proposition_3_24_of_one_le {Pcal : Set (Measure 𝓧)}
-    (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P) {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
+/-- **The information lower bound** [Ram26, Proposition 3.24, (3.17)]: a level-`α` sequential test
+`τ`, with values at least `1` as in [Ram26, Definition 2.1], with `L_Q = 𝔼_{Q^∞} τ < ∞` has
+`Γ(Q) L_Q ≥ log (1/α)`. The proof is Wald's inequality,
+`ProbabilityTheory.toENNReal_log_inv_div_bipolarRate_le_lintegral`; the hypothesis `τ ≥ 1` serves
+when `Γ(Q) = ∞`, see `Ramdas2026Complete.exists_counterexample_proposition_3_24`. -/
+theorem proposition_3_24 {Pcal : Set (Measure 𝓧)} (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P)
+    {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     {τ : (ℕ → 𝓧) → WithTop ℕ}
     (hτ : IsLevelStoppingTime τ (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧)) (iidNull Pcal)
         (ENNReal.ofReal α)) (hτ1 : ∀ ω, 1 ≤ τ ω)
@@ -91,20 +92,6 @@ lemma proposition_3_24_of_one_le {Pcal : Set (Measure 𝓧)}
     exact le_top
   rw [ENNReal.div_le_iff hΓ hΓt, mul_comm] at h
   exact h
-
-/-- **The information lower bound** [Ram26, Proposition 3.24, (3.17)]: a level-`α` sequential test
-`τ` with `L_Q = 𝔼_{Q^∞} τ < ∞` has `Γ(Q) L_Q ≥ log (1/α)`. -/
-theorem proposition_3_24 {Pcal : Set (Measure 𝓧)} (hP : ∀ P ∈ Pcal, IsProbabilityMeasure P)
-    {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    {τ : (ℕ → 𝓧) → WithTop ℕ}
-    (hτ : IsLevelStoppingTime τ (Filtration.piLT (X := fun _ : ℕ ↦ 𝓧)) (iidNull Pcal)
-        (ENNReal.ofReal α))
-    {Q : Measure 𝓧} [IsProbabilityMeasure Q]
-    (hL : ∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ Q) ≠ ⊤) :
-    ((Real.log (1 / α) : ℝ) : EReal) ≤
-      bipolarRate Q Pcal * ((∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi
-          (fun _ : ℕ ↦ Q) : ℝ≥0∞) : EReal) := by
-  sorry
 
 /-- **Sharp expected stopping times** [Ram26, Proposition 3.24, (3.18)]: under countable rate
 recovery, some e-process `E` for `𝒫` has threshold tests `τ_α = inf {n ≥ 1 | E_n ≥ 1/α}` with
