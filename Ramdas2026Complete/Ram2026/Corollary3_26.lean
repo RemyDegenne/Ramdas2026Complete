@@ -5,14 +5,17 @@ Authors: Remy Degenne
 -/
 module
 
-public import Ramdas2026Complete.Ram2026.Defs
+public import Ramdas2026Complete.Ram2026.Theorem3_23
+public import LMLExplore.EValues.BipolarRate.AlmostSure
 
 /-!
 # Attainment of the raw KL projection
 
 [Ram26, Corollary 3.26]: one e-process attains the KL projection `Φ(Q)` at every alternative,
 almost surely and in expectation, exactly when `Γ = Φ` on the alternatives and countable rate
-recovery holds.
+recovery holds: the e-process grows at most at the rate `Γ ≤ Φ` almost surely
+(`ProbabilityTheory.IsEProcess.ae_limsup_log_div_le_bipolarRate`), and Theorem 3.23
+(`Ramdas2026Complete.theorem_3_23`) does the rest.
 
 ## References
 
@@ -43,6 +46,22 @@ theorem corollary_3_26 {Pcal Qcal : Set (Measure 𝓧)} (hP : ∀ P ∈ Pcal, Is
             (n : EReal)) atTop
           (nhds (klInf Q Pcal))) ↔
       (∀ Q ∈ Qcal, bipolarRate Q Pcal = klInf Q Pcal) ∧ HasRateRecovery Pcal Qcal := by
-  sorry
+  constructor
+  · rintro ⟨E, hE, hlim⟩
+    -- `Φ(Q) ≤ Γ(Q)`, as the e-process grows at most at the rate `Γ(Q)` almost surely
+    have hΓ (Q : Measure 𝓧) (hQm : Q ∈ Qcal) : bipolarRate Q Pcal = klInf Q Pcal := by
+      have := hQ Q hQm
+      refine le_antisymm (bipolarRate_le_klInf Q hP) ?_
+      obtain ⟨ω, hω1, hω2⟩ := ((hlim Q hQm).1.and
+        (hE.ae_limsup_log_div_le_bipolarRate Q hP)).exists
+      exact hω1.limsup_eq.symm.le.trans hω2
+    refine ⟨hΓ, hasRateRecovery_of_le_growthRate hP hQ hE fun Q hQm ↦ ?_⟩
+    rw [hΓ Q hQm]
+    exact (hlim Q hQm).2.liminf_eq.ge
+  · rintro ⟨hΓ, hrec⟩
+    obtain ⟨E, hcash, -, hlim⟩ := ((theorem_3_23 hP hQ).out 2 3).1 hrec
+    refine ⟨E, hcash.1, fun Q hQm ↦ ?_⟩
+    rw [← hΓ Q hQm]
+    exact hlim Q hQm
 
 end Ramdas2026Complete

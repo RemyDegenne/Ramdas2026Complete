@@ -10,34 +10,65 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
   The bounded block bets $\mathcal G_m$, the one-sided binary divergence $\mathrm{kl}_+$ (3.7), countable rate recovery (3.15), the lower expected growth rate $g_{\mathcal E}(Q)$, cash-hedged e-processes and attainable lower rate profiles. The intrinsic rate $\Gamma(Q)$ (3.5) is LMLExplore's \texttt{bipolarRate} and the KL projection $\Phi(Q)$ its \texttt{klInf}.
 \end{definition}
 
+\begin{lemma}[Bounded block bets and binary bets {\cite[(3.6), (3.8), (3.9)]{Ram26}}]
+  \label{lem:bounded-bets}
+  \lean{Ramdas2026Complete.IsBoundedBet.pos, Ramdas2026Complete.IsBoundedBet.exists_abs_log_le, Ramdas2026Complete.IsBoundedBet.measurable_log, Ramdas2026Complete.IsBoundedBet.integrable_log, Ramdas2026Complete.IsBoundedBet.integrable, Ramdas2026Complete.IsBoundedBet.isEVar_exp_log, Ramdas2026Complete.IsBoundedBet.integral_log_div_le_bipolarRate, Ramdas2026Complete.isBoundedBet_one, Ramdas2026Complete.div_le_iSup_div_of_forall_lt, Ramdas2026Complete.nullSize_le_one, Ramdas2026Complete.measureReal_le_toReal_nullSize, Ramdas2026Complete.exists_isBoundedBet_lt_integral_log_of_lt_klPlus, Ramdas2026Complete.klPlus_div_le_bipolarRate}
+  \leanok
+  \uses{def:rates}
+  A bet $g \in \mathcal G_m$, $m \ge 1$, has $(1/m)\mathbb E_{Q^m}\log g \le \Gamma(Q)$. A measurable event $A$ of $m$ observations has countably many binary bets in $\mathcal G_m$, the constant $1$, the bets $(b/a)\mathbf 1_A + ((1-b)/(1-a))\mathbf 1_{A^c}$, $b \in \mathbb Q \cap (a, 1)$, when $0 < a = \pi_m(A) < 1$, and the bets $1 + L\mathbf 1_A$, $L \in \mathbb N$, when $a = 0$, whose expected log payoffs exceed every level below $\mathrm{kl}_+(Q^m(A), \pi_m(A))$; hence $\mathrm{kl}_+(Q^m(A), \pi_m(A))/m \le \Gamma(Q)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The exponential of the logarithm of a bounded bet is an e-variable of the $m$-sample null (LMLExplore's \texttt{integral\_div\_le\_bipolarRate}). The null means of the binary bets are increasing in the null probability of $A$, equal to $1$ at $\pi_m(A)$; their expected log payoffs are continuous in $b$ at $b = Q^m(A)$, and $q\log(1+L) \to \infty$.
+\end{proof}
+
+\begin{lemma}[Offset block bets and their cash-hedged mixture]
+  \label{lem:offset-block-mixture}
+  \lean{ProbabilityTheory.strictMono_add_mul, ProbabilityTheory.dependsOn_seqBlockProd_shift_iterate, ProbabilityTheory.seqBlock_shift_iterate, ProbabilityTheory.isTestSupermartingale_seqBlockProd_shift_iterate, ProbabilityTheory.isEProcess_extend_seqBlockProd_shift_iterate, ProbabilityTheory.offsetBlockBet, ProbabilityTheory.offsetBlockBet_eq_sum, ProbabilityTheory.isEProcess_offsetBlockBet, ProbabilityTheory.cashBlockMixture, ProbabilityTheory.inv_two_le_cashBlockMixture, ProbabilityTheory.inv_two_mul_le_cashBlockMixture, ProbabilityTheory.isEProcess_cashBlockMixture, ProbabilityTheory.neg_log_two_le_log_cashBlockMixture, ProbabilityTheory.zero_le_liminf_log_cashBlockMixture, ProbabilityTheory.zero_le_liminf_eintegral_log_cashBlockMixture, ProbabilityTheory.blockMixtureWeight, ProbabilityTheory.expBlockMixture, ProbabilityTheory.blockMixtureWeight_pos, ProbabilityTheory.blockMixtureWeight_le, ProbabilityTheory.tsum_ofReal_blockMixtureWeight_le, ProbabilityTheory.isEProcess_expBlockMixture, ProbabilityTheory.offsetBlockBet_ofReal_exp, ProbabilityTheory.ofReal_le_expBlockMixture, ProbabilityTheory.le_log_expBlockMixture, ProbabilityTheory.expBlockMixture_ne_top, ProbabilityTheory.ae_tendsto_sum_seqBlock_shift_iterate_mod_div, ProbabilityTheory.ae_le_liminf_log_expBlockMixture, ProbabilityTheory.integral_sum_seqBlock_shift_iterate, ProbabilityTheory.le_liminf_eintegral_log_expBlockMixture, ProbabilityTheory.measure_le_sum_seqBlock_sub_le, ProbabilityTheory.ae_limsup_log_expBlockMixture_le, ProbabilityTheory.ae_tendsto_log_expBlockMixture, ProbabilityTheory.le_liminf_eintegral_log_expBlockMixture_of_forall, ProbabilityTheory.lintegral_hittingAfter_expBlockMixture_le}
+  \leanok
+  For a bet $G$ on $m \ge 1$ observations, an e-variable of the $m$-sample null, the product of $G$ over the blocks of $m$ observations after the first $s$ is a test supermartingale on the clock $s + km$; kept at the block ends and set to $0$ elsewhere, and averaged over the offsets $s < m$, it gives the offset block bet $V_n = m^{-1}\Pi^{n \bmod m}_{\lfloor n/m\rfloor}$ \cite[(3.12)]{Ram26}, an e-process. For bets $e^{v_j}$ with $|v_j| \le B_j$, $B_j \ge 1$, the mixture $\mathcal E_n = 1/2 + (1/2)\sum_j w_j V^j_n$ \cite[(3.13)]{Ram26}, with $w_j = 2^{-(j+1)}e^{-N_jB_j}$ and $N_j = \lceil 2^jB_j^6\rceil$, is an e-process, at least $1/2$, finite everywhere; under $Q^\infty$, $(1/n)\log\mathcal E_n \to \max(0, \sup_j (1/m_j)\mathbb E_{Q^{m_j}}v_j)$ almost surely, $(1/n)\mathbb E\log\mathcal E_n$ has $\liminf$ at least this rate, and the threshold tests have the expected sample size (3.11).
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Independence of each block from the observations before it (LMLExplore's \texttt{lintegral\_mul\_comp\_shift\_iterate}) and lifting (LMLExplore's \texttt{IsEProcess.extend}); the strong law along the blocks of each offset; Hoeffding's inequality along the blocks and Borel--Cantelli, the probabilities that the bet $j$ is large at time $n > N_j$ being at most $48\varepsilon^{-6}n^{-2}2^{-j}$ by $e^{-y} \le 6/y^3$; Wald's bound along the blocks of the offset $0$ (LMLExplore's \texttt{lintegral\_hittingAfter\_sum\_seqBlock\_le}).
+\end{proof}
+
 \begin{lemma}[{\cite[Lemma 3.22]{Ram26}}]
   \label{lem:3-22}
   \lean{Ramdas2026Complete.lemma_3_22}
+  \leanok
   \uses{def:rates}
   Countably many bounded block bets give one cash-hedged e-process, finite everywhere, with $(1/n)\log\mathcal E_n \to r(Q)$ almost surely and $\liminf (1/n)\mathbb E\log\mathcal E_n \ge r(Q)$ for every $Q$, where $r(Q)$ is the largest normalized expected log payoff of the bets, and with the explicit expected sample size (3.11).
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:block-mixture}
-  Block products of each bet on every offset, averaged over offsets and mixed over the family with weights $w_j$; the strong law along blocks; Wald's identity for the hitting time.
+  \leanok
+  \uses{lem:offset-block-mixture, lem:bounded-bets}
+  The mixture of Lemma~\ref{lem:offset-block-mixture} for the bets $v_j = \log g_j$. When $r(Q) = \Gamma(Q)$, the expected-log limit follows from the upper bound on growth (LMLExplore's \texttt{IsEProcess.limsup\_eintegral\_log\_div\_le\_bipolarRate}).
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 3.23]{Ram26}}]
   \label{thm:3-23}
-  \lean{Ramdas2026Complete.theorem_3_23}
+  \lean{Ramdas2026Complete.theorem_3_23, Ramdas2026Complete.hasRateRecovery_of_eq_iSup_klPlus, Ramdas2026Complete.exists_isBoundedBet_growthRate_le_iSup, Ramdas2026Complete.hasRateRecovery_of_le_growthRate, Ramdas2026Complete.exists_eq_iSup_klPlus_of_ae_tendsto}
+  \leanok
   \uses{lem:3-22}
   Rate recovery by finite-block events through $\mathrm{kl}_+$, rate recovery by bounded block bets, one cash-hedged e-process attaining $\Gamma$ almost surely and in expectation, and one e-process with $\liminf (1/n)\mathbb E\log\mathcal E_n \ge \Gamma$ are equivalent.
 \end{theorem}
 
 \begin{proof}
-  The binary bets (3.9) give (i)$\Rightarrow$(ii); Lemma~\ref{lem:3-22} gives (ii)$\Rightarrow$(iii); truncations of $(1+\mathcal E_n)/2$ give (iv)$\Rightarrow$(ii); the events $\{\mathcal E_n \ge e^{nr}\}$ give (iii)$\Rightarrow$(i). LMLExplore's \texttt{exists\_attainsBipolarRate\_tfae} covers (ii)$\Leftrightarrow$(iii) almost surely.
+  \leanok
+  \uses{lem:bounded-bets}
+  The binary bets (3.9) of Lemma~\ref{lem:bounded-bets} give (i)$\Rightarrow$(ii); Lemma~\ref{lem:3-22} gives (ii)$\Rightarrow$(iii); the truncated logarithms of $(1+\mathcal E_n)/2$, through monotone convergence (LMLExplore's \texttt{eintegral\_le\_of\_forall\_min\_le}), give countably many bounded bets whose rates dominate the expected growth of any e-process, hence (iv)$\Rightarrow$(ii); the events $\{\mathcal E_n \ge e^{nr}\}$, $r \in \mathbb Q$, with null sizes at most $e^{-nr}$ by Markov's inequality and $\mathrm{kl}_+(q, a) \ge q\log(1/a) - \log 2$, give (iii)$\Rightarrow$(i), the reverse inequality being Lemma~\ref{lem:bounded-bets}.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 3.24]{Ram26}}]
   \label{prop:3-24}
-  \lean{Ramdas2026Complete.proposition_3_24, Ramdas2026Complete.proposition_3_24_sharp, Ramdas2026Complete.proposition_3_24_converse}
+  \lean{Ramdas2026Complete.proposition_3_24, Ramdas2026Complete.proposition_3_24_sharp, Ramdas2026Complete.proposition_3_24_converse, Ramdas2026Complete.proposition_3_24_of_one_le, Ramdas2026Complete.exists_counterexample_proposition_3_24}
+  \leanok
   \uses{thm:3-23}
-  A level-$\alpha$ test has $\Gamma(Q)\,\mathbb E_{Q^\infty}\tau \ge \log(1/\alpha)$; under rate recovery the threshold tests of one e-process have $\mathbb E_{Q^\infty}\tau_\alpha / \log(1/\alpha) \to 1/\Gamma(Q)$; conversely such tests give rate recovery.
+  A level-$\alpha$ test, $\tau \ge 1$, has $\Gamma(Q)\,\mathbb E_{Q^\infty}\tau \ge \log(1/\alpha)$ (the Lean statement \texttt{proposition\_3\_24} omits $\tau \ge 1$ and fails for the empty null and $\tau = 0$; see \texttt{notes/statement-corrections.md}); under rate recovery the threshold tests of one e-process have $\mathbb E_{Q^\infty}\tau_\alpha / \log(1/\alpha) \to 1/\Gamma(Q)$; conversely such tests give rate recovery.
 \end{proposition}
 
 \begin{proof}
@@ -47,6 +78,7 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 \begin{proposition}[{\cite[Proposition 3.25]{Ram26}}]
   \label{prop:3-25}
   \lean{Ramdas2026Complete.proposition_3_25_a, Ramdas2026Complete.proposition_3_25_b, Ramdas2026Complete.proposition_3_25_compact}
+  \leanok
   \uses{thm:3-23}
   Rate recovery holds for alternatives separable in total variation, and, on a Polish space, when $\Phi$ is weakly lower semicontinuous on the alternatives, in which case $\Gamma = \Phi$; in particular for a weakly compact null.
 \end{proposition}
@@ -58,17 +90,20 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 \begin{corollary}[{\cite[Corollary 3.26]{Ram26}}]
   \label{cor:3-26}
   \lean{Ramdas2026Complete.corollary_3_26}
+  \leanok
   \uses{thm:3-23}
   One e-process attains $\Phi$ everywhere exactly when $\Gamma = \Phi$ on the alternatives and rate recovery holds.
 \end{corollary}
 
 \begin{proof}
+  \leanok
   $\Gamma \le \Phi$ and the upper bounds on growth (LMLExplore's \texttt{IsEProcess.ae\_limsup\_log\_div\_le\_bipolarRate}); Theorem~\ref{thm:3-23}.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 3.27]{Ram26}}]
   \label{prop:3-27}
   \lean{Ramdas2026Complete.proposition_3_27_i, Ramdas2026Complete.proposition_3_27_ii, Ramdas2026Complete.proposition_3_27_iii}
+  \leanok
   \uses{lem:3-22, thm:3-23}
   Attainable lower rate profiles are those dominated by countably many bounded block bets, and are closed under countable suprema; if $\Gamma$ is not attainable, deficits occur at uncountably many alternatives, the best worst-case relative and additive rates are attained and strictly suboptimal, and no profile is undominated.
 \end{proposition}
@@ -80,6 +115,7 @@ Sections 3.5 and 3.6 of \cite{Ram26}: one e-process attaining the intrinsic grow
 \begin{corollary}[{\cite[Corollary 3.28]{Ram26}}]
   \label{cor:3-28}
   \lean{Ramdas2026Complete.corollary_3_28}
+  \leanok
   \uses{prop:3-24, prop:3-27}
   A profile $0 < r \le \Gamma$ is attainable exactly when tests with $\limsup \mathbb E_Q\tau_\alpha / \log(1/\alpha) \le 1/r(Q)$ exist, and then the threshold tests of one e-process work.
 \end{corollary}

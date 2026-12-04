@@ -11,8 +11,8 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R3 | One e-process attaining the rate on countable and dominated classes | exists | `ProbabilityTheory.exists_attainsBipolarRate_tfae` | – | |
 | R4 | E-detectors, Shiryaev–Roberts and CUSUM | exists | `ProbabilityTheory.IsEDetector` | – | |
 | R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | proved | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
-| R6 | Simultaneous attainment of the intrinsic rate: rate recovery by events and bets, sharp expected stopping times, the raw KL projection | target | EValues 6.1 | todo | `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean`, `Ram2026/Proposition3_24.lean`, `Ram2026/Corollary3_26.lean` |
-| R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | todo | `Ram2026/Lemma3_22.lean` |
+| R6 | Simultaneous attainment of the intrinsic rate: rate recovery by events and bets, sharp expected stopping times, the raw KL projection | target | EValues 6.1 | todo | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean`, `Ram2026/Proposition3_24.lean`, `Ram2026/Corollary3_26.lean` |
+| R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | proved | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | staged | S1 | todo | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | staged | S2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and two-observation certificates | staged | S3 | proved | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
@@ -36,10 +36,23 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 - R6: EValues 6.1's "classes on which one e-process attains the rate" is [Ram26, Theorem 3.23]
   through [EVR26, Note 55]; LMLExplore has (ii) ⇔ (iii) almost surely
   (`exists_attainsBipolarRate_tfae`). The port adds the event form (i) through the one-sided
-  binary divergence, the convergence in expectation and the cash reserve.
+  binary divergence, the convergence in expectation and the cash reserve. Lemma 3.22, Theorem
+  3.23, Corollary 3.26 and Proposition 3.24 (3.18) are proved; `Ram2026/BoundedBet.lean` holds the
+  bounded block bets and the binary bets of an event [Ram26, (3.6), (3.8), (3.9)]. Proposition
+  3.24 (3.17) is blocked (`notes/statement-corrections.md`: the Lean statement omits `τ ≥ 1`), and
+  its converse is open.
 - R7: the block-bet construction of `BipolarRate/AttainsRate.lean` (`familyBet` and its lemmas) is
   private; [Ram26, Lemma 3.22] needs it public, with `E_n ≥ 1/2`, finiteness everywhere and the
-  explicit bound (3.11) on the expected sample size.
+  explicit bound (3.11) on the expected sample size. It is proved with the paper's offset
+  construction rather than the time mixture of `familyBet`, whose weights depend on the time:
+  `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean` (offset block bets, lifted with
+  `IsEProcess.extend`, and their cash-hedged mixture, with its growth rate almost surely and in
+  expectation and the bound (3.11)). It does not change `familyBet`; a port adds the file next to
+  `AttainsRate.lean`.
+- R8: [Ram26, Proposition 3.27 (i)] is proved (`Ram2026/Proposition3_27.lean`), from Lemma 3.22
+  and the bounded bets that dominate the expected growth of an e-process
+  (`exists_isBoundedBet_growthRate_le_iSup`, `Ram2026/Theorem3_23.lean`); Proposition 3.25,
+  Proposition 3.27 (ii), (iii) and Corollary 3.28 are open.
 - R9: `ForLMLExplore/EValues/BlockTest.lean` states the block test of LMLExplore's
   `EValues/BipolarRate/SequentialTest.lean` for a given bet, with a bound on the expected number of
   observations under every alternative of positive mean; a port makes the private lemmas of that

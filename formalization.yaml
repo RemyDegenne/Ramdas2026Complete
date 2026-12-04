@@ -54,17 +54,20 @@ classification:
 status:
   scope: >-
     Phase 1 done (2026-12-04): 46 headline statements, listed in alignment.statements with their
-    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 19 are proved (Lemma
+    Lean names and blueprint labels, agent-reviewed, with comparator challenges. 24 are proved (Lemma
     2.3, from LMLExplore; Theorem 3.1 with Corollaries 3.2 and 3.6; Examples 5.1, 5.2 and 5.3,
     the last two through Theorem 3.1, condition (vi) to (iv); Propositions 3.8 and 3.10 and
     Corollary 3.9, through Theorem 3.1, condition (vi); the
     assembly chapter: Example 3.11, Propositions 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21;
-    Proposition 4.7, both parts, through LMLExplore's Wald inequality at the bipolar rate)
-    (2026-12-04). Not formalized: the remarks, Example 3.29 (it rests on Theorem 1 of Lalley and
+    Proposition 4.7, both parts, through LMLExplore's Wald inequality at the bipolar rate; in the
+    rates chapter, Lemma 3.22, Theorem 3.23, Corollary 3.26, Proposition 3.24 (3.18) and
+    Proposition 3.27 (i)) (2026-12-04). One is blocked: Proposition 3.24 (3.17), whose Lean
+    statement omits the paper's tau >= 1 and fails for the empty null
+    (notes/statement-corrections.md). Not formalized: the remarks, Example 3.29 (it rests on Theorem 1 of Lalley and
     Nobel, an external result), and alarms with auxiliary randomization (not needed for the
     constructions by Remark 4.13; the converses are stated for non-randomized alarms). No error of
     the paper found at the statement check.
-  sorry_count: 27
+  sorry_count: 22
   sorry_in_definitions: 0
 
 automation:
@@ -187,24 +190,25 @@ alignment:
     - source: "lem:3-22 — Lemma 3.22"
       lean: "Ramdas2026Complete.lemma_3_22"
       module: "Ramdas2026Complete.Ram2026.Lemma3_22"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:3-23 — Theorem 3.23"
       lean: "Ramdas2026Complete.theorem_3_23"
       module: "Ramdas2026Complete.Ram2026.Theorem3_23"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: >-
         Gamma is LMLExplore's bipolarRate, defined with all e-variables.
     - source: "prop:3-24 — Proposition 3.24, (3.17)"
       lean: "Ramdas2026Complete.proposition_3_24"
       module: "Ramdas2026Complete.Ram2026.Proposition3_24"
-      status: "stated"
+      status: "blocked"
+      blocked: "statement-corrections: Proposition 3.24"
       relation: "hasPart"
     - source: "prop:3-24 — Proposition 3.24, (3.18)"
       lean: "Ramdas2026Complete.proposition_3_24_sharp"
       module: "Ramdas2026Complete.Ram2026.Proposition3_24"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
     - source: "prop:3-24 — Proposition 3.24, converse"
       lean: "Ramdas2026Complete.proposition_3_24_converse"
@@ -231,13 +235,15 @@ alignment:
     - source: "cor:3-26 — Corollary 3.26"
       lean: "Ramdas2026Complete.corollary_3_26"
       module: "Ramdas2026Complete.Ram2026.Corollary3_26"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:3-27 — Proposition 3.27 (i)"
       lean: "Ramdas2026Complete.proposition_3_27_i"
       module: "Ramdas2026Complete.Ram2026.Proposition3_27"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
+      note: >-
+        The hypothesis r >= 0 of the first part is not used by the proof.
     - source: "prop:3-27 — Proposition 3.27 (ii)"
       lean: "Ramdas2026Complete.proposition_3_27_ii"
       module: "Ramdas2026Complete.Ram2026.Proposition3_27"

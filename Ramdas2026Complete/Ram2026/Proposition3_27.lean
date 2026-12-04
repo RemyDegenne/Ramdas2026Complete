@@ -5,7 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import Ramdas2026Complete.Ram2026.Defs
+public import Ramdas2026Complete.Ram2026.Theorem3_23
 
 /-!
 # Rate profiles, deficits and scalar optima
@@ -16,6 +16,10 @@ attainable, every cash-hedged e-process misses it at uncountably many alternativ
 relative and additive worst-case rates are attained and strictly worse than the oracle's, and no
 rate profile is undominated. The uncountability statements of (iii) at the levels `ρ ∈ (ρ*, 1]`
 and `d ∈ [0, Δ*)` are not formalized.
+
+Part (i) rests on Lemma 3.22 (`Ramdas2026Complete.lemma_3_22`) and on the bounded block bets that
+dominate the expected growth of an e-process
+(`Ramdas2026Complete.exists_isBoundedBet_growthRate_le_iSup`). Its hypothesis `r ≥ 0` is not used.
 
 ## References
 
@@ -51,7 +55,47 @@ theorem proposition_3_27_i {Pcal Qcal : Set (Measure 𝓧)} (hP : ∀ P ∈ Pcal
             (E n ω) / (n : EReal)) atTop) ∧
     ∀ r : ℕ → Measure 𝓧 → EReal, (∀ i, IsAttainableProfile Pcal Qcal (r i)) →
       IsAttainableProfile Pcal Qcal (fun Q ↦ ⨆ i, r i Q) := by
-  sorry
+  -- the e-process of Lemma 3.22 attains every profile dominated by its bets
+  have hof (r : Measure 𝓧 → EReal) {m : ℕ → ℕ} {f : (j : ℕ) → (Fin (m j) → 𝓧) → ℝ}
+      (hm : ∀ j, 1 ≤ m j) (hf : ∀ j, IsBoundedBet Pcal (m j) (f j))
+      (hr : ∀ Q ∈ Qcal, r Q ≤ ⨆ j, (((∫ x, Real.log (f j x) ∂Measure.pi (fun _ : Fin
+        (m j) ↦ Q)) / m j : ℝ) : EReal)) :
+      ∃ E, IsCashHedged Pcal E ∧ ∀ Q ∈ Qcal, r Q ≤ growthRate E Q ∧
+        ∀ᵐ ω ∂Measure.infinitePi (fun _ : ℕ ↦ Q), r Q ≤ liminf (fun n : ℕ ↦ ENNReal.log
+          (E n ω) / (n : EReal)) atTop := by
+    obtain ⟨E, w, hcash, -, -, hlim⟩ := lemma_3_22 hP hm hf
+    refine ⟨E, hcash, fun Q hQm ↦ ?_⟩
+    have := hQ Q hQm
+    obtain ⟨h1, h2, -, -⟩ := hlim Q
+    have hr' := (hr Q hQm).trans (le_max_right 0 _)
+    exact ⟨hr'.trans h2, h1.mono fun ω hω ↦ hr'.trans_eq hω.liminf_eq.symm⟩
+  have hiff (r : Measure 𝓧 → EReal) : IsAttainableProfile Pcal Qcal r ↔
+      ∃ (m : ℕ → ℕ) (f : (j : ℕ) → (Fin (m j) → 𝓧) → ℝ), (∀ j, 1 ≤ m j) ∧
+        (∀ j, IsBoundedBet Pcal (m j) (f j)) ∧ ∀ Q ∈ Qcal, r Q ≤
+          ⨆ j, (((∫ x, Real.log (f j x) ∂Measure.pi (fun _ : Fin
+              (m j) ↦ Q)) / m j : ℝ) : EReal) := by
+    constructor
+    · rintro ⟨E, hcash, hrE⟩
+      obtain ⟨m, f, hm, hf, hle⟩ := exists_isBoundedBet_growthRate_le_iSup hP hcash.1
+      exact ⟨m, f, hm, hf, fun Q hQm ↦ by
+        have := hQ Q hQm
+        exact (hrE Q hQm).trans (hle Q)⟩
+    · rintro ⟨m, f, hm, hf, hr⟩
+      obtain ⟨E, hcash, hE⟩ := hof r hm hf hr
+      exact ⟨E, hcash, fun Q hQm ↦ (hE Q hQm).1⟩
+  refine ⟨fun r _ ↦ hiff r, fun r hr ↦ ?_, fun r hr ↦ ?_⟩
+  · obtain ⟨m, f, hm, hf, hle⟩ := (hiff r).1 hr
+    exact hof r hm hf hle
+  · -- countable suprema: the union of the families of bets
+    choose m f hm hf hle using fun i ↦ (hiff (r i)).1 (hr i)
+    refine (hiff _).2 ⟨fun p ↦ m (Nat.unpair p).1 (Nat.unpair p).2,
+      fun p ↦ f (Nat.unpair p).1 (Nat.unpair p).2, fun p ↦ hm _ _, fun p ↦ hf _ _,
+      fun Q hQm ↦ ?_⟩
+    set T : ℕ × ℕ → EReal := fun p ↦ (((∫ x, Real.log (f p.1 p.2 x)
+      ∂Measure.pi (fun _ : Fin (m p.1 p.2) ↦ Q)) / m p.1 p.2 : ℝ) : EReal)
+    change ⨆ i, r i Q ≤ ⨆ p, T (Nat.unpair p)
+    rw [Nat.surjective_unpair.iSup_comp T]
+    exact iSup_le fun i ↦ (hle i Q hQm).trans (iSup_le fun j ↦ le_iSup_of_le (i, j) le_rfl)
 
 /-- **Uncountable deficits** [Ram26, Proposition 3.27 (ii)]: if `0 < Γ(Q) < ∞` on `𝒬` and `Γ` is
 not attainable, every cash-hedged e-process has `g_E(Q) < Γ(Q)` at uncountably many `Q ∈ 𝒬`; if no

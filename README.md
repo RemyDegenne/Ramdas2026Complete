@@ -25,8 +25,10 @@ LMLExplore and Example 5.1 directly. Power-one testing (Theorem 3.1, Corollaries
 proved, which completes Examples 5.2 and 5.3. The assembly chapter (Example 3.11, Propositions
 3.14, 3.15, 3.17, 3.18, Lemma 3.16, Example 3.21) is proved, with its design decisions in
 `notes/assembly.md`, and so are Propositions 3.8 and 3.10, Corollary 3.9 and Proposition 4.7, the
-information lower bound for detection delays (`notes/detection-rates.md`); the others are left to
-phase 2. The
+information lower bound for detection delays (`notes/detection-rates.md`). In the rates chapter,
+Lemma 3.22, Theorem 3.23, Corollary 3.26, Proposition 3.24 (3.18) and Proposition 3.27 (i) are
+proved (`notes/rates.md`); Proposition 3.24 (3.17) is blocked, its Lean statement missing the
+paper's `τ ≥ 1` (`notes/statement-corrections.md`). The others are left to phase 2. The
 design decisions of power-one testing are in `notes/power-one.md`. The blueprint has one chapter
 per area (power-one
 testing, geometry, assembly, rates, change detection, detection rates, applications), so that
