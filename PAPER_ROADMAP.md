@@ -29,7 +29,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R21 | Restarted stopping times: the number of completed rounds, the elementary renewal bound and the bet of a restarted round | target | EValues 9.3 | PR #797 | `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean` |
 | R22 | The everywhere finite cash-hedged e-process at the rate almost surely and in expectation, and rate recovery from expected growth | target | EValues 6.1 | proved | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean` |
 | R23 | Attainable rate profiles: their bounded-bet characterization, closure under countable suprema and scalar optima, and the expected stopping times at a profile | target | EValues 6.1 | proved | `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
-| R24 | The fixed-block minimax identity and the geometric characterization of power-one testing | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean` |
+| R24 | The fixed-block minimax identity and the geometric characterization of power-one testing | target | EValues 6.2 | PR #799 | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean` |
 | R25 | Sharp detection rates: their attainment by one e-detector, at attainable rate profiles and outside weakly compact nulls, with capped restarted alarms | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
 
 ## Notes
@@ -276,7 +276,18 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   bounded measurable functions: the port restates them on set functions. Corollary 3.9 is proved
   through condition (vi) of [Ram26, Theorem 3.1], on LMLExplore since PR #781 (R5), and condition
   (ii) of Proposition 3.10; a port states condition (ii) with the level and margin form of
-  condition (i) in #796.
+  condition (i) in #796. PR #799 ports the item, from commit `b6ae991`, in
+  `LMLExplore/EValues/PowerOne/BlockHull.lean` (`ProbabilityTheory.blockHull`, closed in the
+  product topology of set functions, compact by Tychonoff),
+  `LMLExplore/EValues/PowerOne/FixedBlock.lean` (`iSup_testGap_eq_tvDistSets_blockHull`,
+  Proposition 3.8, with the distance attained;
+  `exists_add_le_integral_iff_tvDistSets_blockHull_pos`, (i) ⇔ (ii) of Proposition 3.10;
+  `exists_isLevelStoppingTime_ae_lt_top_iff_exists_tvDistSets_blockHull_pos`, Corollary 3.9) and
+  `LMLExplore/MeasureTheory/Measure/TotalVariation/SetFunction.lean` (`MeasureTheory.tvDistSets`),
+  with a discrete layer cake bound in `Layercake.lean` for weak duality. Corollary 3.9 and (i) ⇔
+  (ii) need no nonempty classes. Nothing of the item is left to port: adding (ii) to #796's
+  `exists_add_le_integral_tfae` once both merge is LMLExplore's, and the closing remark of
+  Proposition 3.10 on exponential tails is not formalized here either.
 - R25: [Ram26, Theorem 4.8, Corollaries 4.9 and 4.10], split off R21 on 2026-12-05, since PR #797
   ports the completed rounds of a restarted round and the renewal bound, and the robust Lorden
   delay form of [Ram26, Proposition 4.7, (4.25)] (`proposition_4_7_asymptotic` of
