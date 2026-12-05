@@ -17,14 +17,15 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and the two-observation certificates of compact and countable nulls | target | EValues 6.2 | PR #787 | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
 | R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | target | EValues 6.2 | PR #789 | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
-| R12 | Change detectability: optional-horizon and fixed-horizon ARL validity, the Lorden delay, universality of e-detectors, the characterization by finite-block certificates | target | EValues 9.3 | proved | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean`, `ForLMLExplore/EValues/Detection/Basic.lean`, `ForLMLExplore/EValues/Detection/BlockRestart.lean` |
+| R12 | Optional-horizon and fixed-horizon ARL validity, the Lorden delay, alarms as thresholded e-detectors | target | EValues 9.3 | PR #792 | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `ForLMLExplore/EValues/Detection/Basic.lean` |
 | R13 | Sharp detection rates: the information lower bound and its attainment | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/AlarmTime.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
-| R14 | Examples of assembly: two observations, the countable–cocountable obstruction | target | EValues 6.2 | proved | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
+| R14 | Examples of assembly: two observations, the countable–cocountable obstruction | target | EValues 6.2 | PR #790 | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
 | R15 | Examples of detection: mean changes, vacuous ARL comparisons, ordinary ARL | target | EValues 9.3 | proved | `Ram2026/Example4_14.lean`, `Ram2026/Example4_18.lean`, `Ram2026/Example4_21.lean`, `ForLMLExplore/Probability/Independence/PairwiseLimit.lean`, `ForLMLExplore/MeasureTheory/Constructions/PiUnique.lean` |
 | R16 | Power-one testing: logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | PR #788 | `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
 | R17 | Rate recovery by events and bets, with an everywhere finite cash-hedged e-process | target | EValues 6.1 | proved | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean` |
 | R18 | Sharp expected stopping times: the converse of the information lower bound | target | EValues 6.3 | proved | `Ram2026/Proposition3_24.lean` |
-| R19 | The two-observation kernel certificate: the centered kernel and the maximum mean discrepancy | target | EValues 6.2 | proved | `Ram2026/Lemma3_16.lean` |
+| R19 | The two-observation kernel certificate: the centered kernel and the maximum mean discrepancy | target | EValues 6.2 | PR #791 | `Ram2026/Lemma3_16.lean` |
+| R20 | Change detectability: the calibrated e-detector, universality of e-detectors, the characterization by finite-block certificates | target | EValues 9.3 | proved | `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean`, `ForLMLExplore/EValues/Detection/Basic.lean`, `ForLMLExplore/EValues/Detection/BlockRestart.lean` |
 
 ## Notes
 
@@ -100,14 +101,16 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   space for the larger null of equal marginals, and Example 5.1 with signed one-observation scores
   rather than through Corollary 3.6, so it does not wait on #788. Nothing of the item is left to
   port.
-- R12: `ForLMLExplore/EValues/Detection/Basic.lean` extends LMLExplore's `EValues/EDetector.lean`
-  (e-detectors from bounded stopping times, the threshold rule at every stopping horizon, the clock
-  and the calibrated e-detector): a port adds it there.
-  `ForLMLExplore/EValues/Detection/BlockRestart.lean` builds the restarted block-bet e-detector on
-  LMLExplore's `isEDetector_shiryaevRoberts` and `seqBlockProd`. The definitions of ARL validity and
-  of the robust Lorden delay stay in `Ram2026/Defs.lean` until the port to EValues 9.3, whose
-  bullets "ARL validity and the Lorden delay" and "Change detectability" ask for them with Lemma
-  4.2, Proposition 4.5, Theorem 4.6 and Corollaries 4.15, 4.19.
+- R12: EValues 9.3, its bullet "ARL validity and the Lorden delay", asks for the definitions of
+  `Ram2026/Defs.lean` (alarms, the robust average run length, optional-horizon and fixed-horizon
+  validity, the robust Lorden delay), [Ram26, Lemma 4.2] and [Ram26, Proposition 4.5]. PR #792
+  ports them in `LMLExplore/EValues/EDetector/AverageRunLength.lean`, with the e-detectors from
+  bounded stopping times and the threshold rule of `ForLMLExplore/EValues/Detection/Basic.lean` in
+  `LMLExplore/EValues/EDetector/Basic.lean` (moved from `EValues/EDetector.lean`), and `appendSeq`
+  next to `padSeq`. It states validity for any filtration and null, and its bounds as
+  `γ * P (·) ≤ 𝔼 σ`, so that Proposition 4.5 needs only `γ ≠ 0`. It leaves out Theorem 4.6,
+  Corollaries 4.15 and 4.19, `Detection/BlockRestart.lean` and the clock and calibration of
+  `Detection/Basic.lean`: these are R20, split off R12 on 2026-12-05.
 - R13: [Ram26, Proposition 4.7] is proved, through
   `ForLMLExplore/EValues/InformationBound/AlarmTime.lean`: the fixed-horizon false-alarm bounds make
   `γ (1 - ρ) / ρ · ρ ^ T` an e-variable at the alarm time, and LMLExplore's Wald inequality at the
@@ -125,11 +128,20 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean`: the KL projection is positive outside
   a weakly compact null (`ProbabilityTheory.klInf_pos_of_isCompact`); a port adds it to
   `EValues/BipolarRate/WeakSemicontinuity.lean`. EValues 9.3, its bullet "Sharp detection rates",
-  asks for Proposition 4.7, Theorem 4.8 and Corollaries 4.9, 4.10.
+  asks for Proposition 4.7, Theorem 4.8 and Corollaries 4.9, 4.10. Theorem 4.8 builds its
+  e-detector with the calibrated e-detector of `Ram2026/Theorem4_6.lean` (`calibratedDetector`,
+  `lordenDelay_calibratedDetector_le`), which a port needs first (R20); `lintegral_le_lordenDelay`
+  of `Ram2026/Proposition4_7.lean` is in PR #792 (R12).
 - R14: EValues 6.2 lists Examples 3.11 and 3.21 as instances of its bullet "Assembly of
-  certificates".
-- R15: EValues 9.3 lists Examples 4.14, 4.18 and 4.21 as its instances. The item includes two
-  library-shaped helpers of these examples:
+  certificates". PR #790 ports them in `LMLExplore/EValues/Examples/PowerOne/PointMass.lean` and
+  `CountableCocountable.lean`, with their conclusions stated as condition 2 of
+  `exists_isLevelStoppingTime_ae_lt_top_tfae`, Example 3.11 on any space with measurable diagonal
+  and Example 3.21 for every null containing a law with null singletons. It leaves out only the
+  remark of Example 3.11 that the separation is not uniform, which is not formalized here either.
+  Nothing of the item is left to port.
+- R15: EValues 9.3 lists Examples 4.14, 4.18 and 4.21 as its instances. Example 4.14 uses the
+  calibrated e-detector of `Ram2026/Theorem4_6.lean` (R20), which a port needs first. The item
+  includes two library-shaped helpers of these examples:
   `ForLMLExplore/Probability/Independence/PairwiseLimit.lean` (pairwise independent events are
   asymptotically independent of every event, by Bessel's inequality; Example 4.21) and
   `ForLMLExplore/MeasureTheory/Constructions/PiUnique.lean` (product measures over a one-element
@@ -184,10 +196,25 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `centeredKernel` and `mmdSq` are in `Ram2026/Defs.lean`; a port moves them, with their API
   (`measurable_centeredKernel`, `abs_centeredKernel_le`, `integral_centeredKernel_prod_self`), next
   to `EValues/PowerOne/Assembly.lean`, and states the certificate with the conditions of #787. The
-  proof uses neither the symmetry nor the positive definiteness of `k`.
-- R16, R17 and R18 were split off R5 and R6 on 2026-12-05, and R19 off R10: `formalize.sh` and
-  the workers take an item named by an open or merged pull request as ported, so the parts of an
-  item that its pull requests leave out need items of their own.
+  proof uses neither the symmetry nor the positive definiteness of `k`. PR #791 ports the item in
+  `LMLExplore/MeasureTheory/Measure/MaximumMeanDiscrepancy.lean`, under `MeasureTheory/Measure/`
+  since nothing of it depends on the EValues area, with continuity on a first-countable space and
+  the certificate inequalities as `integral_sq_iInf_sub_centeredKernel_nonpos_and_pos`. Nothing of
+  the item is left to port.
+- R20: [Ram26, Theorem 4.6, Corollaries 4.15 and 4.19], split off R12 on 2026-12-05, since PR #792
+  ports the rest of R12. EValues 9.3, its bullet "Change detectability", asks for them, with the
+  threshold family of one e-detector built by restarting on the certificates of Layer 6.2 and
+  calibrated by a deterministic clock. `ForLMLExplore/EValues/Detection/Basic.lean`, from
+  `isEDetector_natCast` on (the clock and `calibrateDetector`), goes to LMLExplore's
+  `EValues/EDetector/Basic.lean`; `ForLMLExplore/EValues/Detection/BlockRestart.lean` builds the
+  restarted block-bet e-detector on LMLExplore's `isEDetector_shiryaevRoberts` and `seqBlockProd`.
+  The calibrated e-detector of `Ram2026/Theorem4_6.lean` (`calibratedDetector` and its lemmas) is
+  library-shaped: Theorem 4.8 (R13) and Example 4.14 (R15) use it too. The port states the
+  validity bounds in the multiplicative form of #792, on which it builds; Corollary 4.15 also uses
+  the fixed-block test of `Ram2026/Proposition3_10.lean` (R9).
+- R16, R17 and R18 were split off R5 and R6 on 2026-12-05, R19 off R10, and R20 off R12:
+  `formalize.sh` and the workers take an item named by an open or merged pull request as ported,
+  so the parts of an item that its pull requests leave out need items of their own.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.
 
