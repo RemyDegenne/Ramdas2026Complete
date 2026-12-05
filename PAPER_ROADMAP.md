@@ -16,7 +16,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | target | EValues 6.1 | proved | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and the two-observation certificates of compact and countable nulls | target | EValues 6.2 | PR #787 | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
-| R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | target | EValues 6.2 | proved | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
+| R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | target | EValues 6.2 | PR #789 | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
 | R12 | Change detectability: optional-horizon and fixed-horizon ARL validity, the Lorden delay, universality of e-detectors, the characterization by finite-block certificates | target | EValues 9.3 | proved | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean`, `ForLMLExplore/EValues/Detection/Basic.lean`, `ForLMLExplore/EValues/Detection/BlockRestart.lean` |
 | R13 | Sharp detection rates: the information lower bound and its attainment | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/AlarmTime.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
 | R14 | Examples of assembly: two observations, the countable–cocountable obstruction | target | EValues 6.2 | proved | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
@@ -90,7 +90,16 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   through `hasFiniteBlockCertificates_of_integral_ne_zero` (`Ram2026/Example5_2.lean`), which
   applies [Ram26, Theorem 3.1] (vi) ⇒ (iv), proved since `theorem_3_1` is. Example 5.1 uses Tau
   Ceti's `MeasurableSpace.exists_countable_isPiSystem_generateFrom`. EValues 6.2, its bullet
-  "Universal certificates", asks for the three examples.
+  "Universal certificates", asks for the three examples. PR #789 ports them in
+  `LMLExplore/EValues/Examples/PowerOne/Universal.lean`
+  (`ProbabilityTheory.exists_isLevelStoppingTime_singleton_ae_lt_top_of_ne`,
+  `…_prod_self_ae_lt_top_of_ne`, `…_ae_lt_top_of_ne_map_fst_prod_map_snd`), with their conclusions
+  stated as condition 2 of `exists_isLevelStoppingTime_ae_lt_top_tfae`, as in #787, and the entry
+  point `exists_isLevelStoppingTime_ae_lt_top_of_integral_eq_zero` in `FiniteBlock.lean` in place of
+  `hasFiniteBlockCertificates_of_integral_ne_zero`. Example 5.2 is proved on a countably generated
+  space for the larger null of equal marginals, and Example 5.1 with signed one-observation scores
+  rather than through Corollary 3.6, so it does not wait on #788. Nothing of the item is left to
+  port.
 - R12: `ForLMLExplore/EValues/Detection/Basic.lean` extends LMLExplore's `EValues/EDetector.lean`
   (e-detectors from bounded stopping times, the threshold rule at every stopping horizon, the clock
   and the calibrated e-detector): a port adds it there.
