@@ -15,15 +15,16 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | PR #782 | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | target | EValues 6.1 | proved | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
-| R10 | Countable assembly criteria and two-observation certificates | target | EValues 6.2 | proved | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Lemma3_16.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
+| R10 | Countable assembly criteria and the two-observation certificates of compact and countable nulls | target | EValues 6.2 | PR #787 | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
 | R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | target | EValues 6.2 | proved | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
 | R12 | Change detectability: optional-horizon and fixed-horizon ARL validity, the Lorden delay, universality of e-detectors, the characterization by finite-block certificates | target | EValues 9.3 | proved | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean`, `ForLMLExplore/EValues/Detection/Basic.lean`, `ForLMLExplore/EValues/Detection/BlockRestart.lean` |
 | R13 | Sharp detection rates: the information lower bound and its attainment | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/AlarmTime.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
 | R14 | Examples of assembly: two observations, the countable–cocountable obstruction | target | EValues 6.2 | proved | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
 | R15 | Examples of detection: mean changes, vacuous ARL comparisons, ordinary ARL | target | EValues 9.3 | proved | `Ram2026/Example4_14.lean`, `Ram2026/Example4_18.lean`, `Ram2026/Example4_21.lean`, `ForLMLExplore/Probability/Independence/PairwiseLimit.lean`, `ForLMLExplore/MeasureTheory/Constructions/PiUnique.lean` |
-| R16 | Power-one testing: logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | proved | `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
+| R16 | Power-one testing: logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | PR #788 | `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
 | R17 | Rate recovery by events and bets, with an everywhere finite cash-hedged e-process | target | EValues 6.1 | proved | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean` |
 | R18 | Sharp expected stopping times: the converse of the information lower bound | target | EValues 6.3 | proved | `Ram2026/Proposition3_24.lean` |
+| R19 | The two-observation kernel certificate: the centered kernel and the maximum mean discrepancy | target | EValues 6.2 | proved | `Ram2026/Lemma3_16.lean` |
 
 ## Notes
 
@@ -74,12 +75,17 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   functions of the blocks for the convergence on every set (its `blockHull` and `tvDistSets`), where
   `Ram2026/Proposition3_8.lean` takes them among the functionals on the bounded measurable
   functions: the port restates them on set functions.
-- R10: `Ram2026/ScoreCertificates.lean` turns countably many admissible bounded scores into
-  finite-block certificates directly, by Hoeffding's inequality on independent blocks ([Ram26,
-  Remark 3.13]), so the assembly results do not depend on [Ram26, Theorem 3.1]. The port to EValues
-  6.2, its bullet "Assembly of certificates", can state its results with this lemma, before R5.
-  Examples 5.2 and 5.3 (R11) can reach their certificates through
-  `hasFiniteBlockCertificates_of_scores` instead of Theorem 3.1.
+- R10: EValues 6.2, its bullet "Assembly of certificates", asks for [Ram26, Propositions 3.14,
+  3.15, 3.17, 3.18]. PR #787 ports them in `LMLExplore/EValues/PowerOne/Assembly.lean`
+  (`ProbabilityTheory.exists_isLevelStoppingTime_ae_lt_top_of_isLindelof`, `…_of_continuous`,
+  `…_of_isCompact`, `…_iff_of_countable`), with their conclusions stated as condition 2 of
+  `exists_isLevelStoppingTime_ae_lt_top_tfae`, and adds the score condition (vi) ⇒ (ii) of
+  [Ram26, Theorem 3.1] as `exists_isLevelStoppingTime_ae_lt_top_of_scores` in `FiniteBlock.lean`.
+  It defines neither `HasFiniteBlockCertificates` nor `nullSize`, and leaves out
+  `Ram2026/ScoreCertificates.lean` by design: its Hoeffding amplification ([Ram26, Remark 3.13])
+  was only needed while Theorem 3.1 was not on LMLExplore. Ports of Examples 5.1–5.3 (R11) and
+  3.11, 3.21 (R14) state their conclusions the same way. [Ram26, Lemma 3.16], which the item first
+  included and #787 leaves out, is R19.
 - R11: the three examples are proved in their files. Examples 5.2 and 5.3 reach the certificates
   through `hasFiniteBlockCertificates_of_integral_ne_zero` (`Ram2026/Example5_2.lean`), which
   applies [Ram26, Theorem 3.1] (vi) ⇒ (iv), proved since `theorem_3_1` is. Example 5.1 uses Tau
@@ -132,9 +138,15 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `FiniteBlock.lean` and `EProcess/LevelStoppingTime.lean`.
   `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` (countably many
   generators suffice for one measurable set) goes to LMLExplore's
-  `MeasureTheory/MeasurableSpace/` at the same path. `Ram2026/Corollary3_6.lean` reaches the
-  certificates through `hasFiniteBlockCertificates_of_scores` (R10); a port can use condition 7 ⇒
-  5 of `exists_isLevelStoppingTime_ae_lt_top_tfae` instead, so that it does not wait for R10.
+  `MeasureTheory/MeasurableSpace/` at the same path. PR #788 ports Corollaries 3.2 and 3.6
+  (`ProbabilityTheory.exists_isLevelStoppingTime_lintegral_le_of_ae_lt_top`,
+  `ProbabilityTheory.exists_isLevelStoppingTime_ae_lt_top_singleton_tfae`) and the expected hitting
+  times of the time mixture. It leaves out two parts by design: `IsLevelStoppingTime.max_natCast`,
+  since LMLExplore's tests need not satisfy `τ ≥ 1` (the convention of #781), and
+  `CountableGenerators.lean`, replaced by Tau Ceti's
+  `MeasurableSet.exists_countable_subset_generateFrom` and the new
+  `MeasureTheory.Measure.exists_seq_measurableSet_pi_apply_eq` in
+  `LMLExplore/MeasureTheory/Constructions/Pi.lean`. Nothing of the item is left to port.
 - R17: EValues 6.1, its bullet "Events, a cash reserve and the raw projection", asks for [Ram26,
   Lemma 3.22, Theorem 3.23]: the event form, through the one-sided binary divergence `kl₊`, added to
   the equivalent conditions of `exists_attainsBipolarRate_tfae`, and an e-process built from bounded
@@ -156,9 +168,17 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   restarted alarm bets of `Ram2026/Theorem4_8.lean` and
   `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean` (R13), which a port needs first: the
   tests at the levels `1/k` are alarm times with `P^∞(τ ≤ t) ≤ t / k`.
-- R16, R17 and R18 were split off R5 and R6 on 2026-12-05: `formalize.sh` and the workers take an
-  item named by an open or merged pull request as ported, so the parts of an item that its pull
-  requests leave out need items of their own.
+- R19: [Ram26, Lemma 3.16], split off R10 on 2026-12-05, since PR #787 ports the rest of R10.
+  EValues 6.2, its bullet "Assembly of certificates", asks for the centered kernel `k_Q`, the
+  squared maximum mean discrepancy `MMD²(P, Q) = ∫ k_Q dP^{⊗2}`, and the certificate `r ^ 2 - k_Q`
+  of two observations, continuous for a continuous kernel on a metrizable space. The definitions
+  `centeredKernel` and `mmdSq` are in `Ram2026/Defs.lean`; a port moves them, with their API
+  (`measurable_centeredKernel`, `abs_centeredKernel_le`, `integral_centeredKernel_prod_self`), next
+  to `EValues/PowerOne/Assembly.lean`, and states the certificate with the conditions of #787. The
+  proof uses neither the symmetry nor the positive definiteness of `k`.
+- R16, R17 and R18 were split off R5 and R6 on 2026-12-05, and R19 off R10: `formalize.sh` and
+  the workers take an item named by an open or merged pull request as ported, so the parts of an
+  item that its pull requests leave out need items of their own.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.
 
