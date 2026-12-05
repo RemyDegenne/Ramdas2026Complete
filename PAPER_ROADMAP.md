@@ -10,8 +10,8 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R2 | The intrinsic growth rate, the KL projection and the upper bounds on growth | exists | `ProbabilityTheory.bipolarRate` | – | |
 | R3 | One e-process attaining the rate on countable and dominated classes | exists | `ProbabilityTheory.exists_attainsBipolarRate_tfae` | – | |
 | R4 | E-detectors, Shiryaev–Roberts and CUSUM | exists | `ProbabilityTheory.IsEDetector` | – | |
-| R5 | Power-one testing: the finite-block characterization, logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | PR #781 | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
-| R6 | Simultaneous attainment of the intrinsic rate: rate recovery by events and bets, sharp expected stopping times, the raw KL projection | target | EValues 6.1 | PR #785 | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean`, `Ram2026/Proposition3_24.lean`, `Ram2026/Corollary3_26.lean` |
+| R5 | Power-one testing: the finite-block characterization | target | EValues 6.2 | merged #781 | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean` |
+| R6 | Simultaneous attainment of the intrinsic rate: the raw KL projection | target | EValues 6.1 | PR #785 | `Ram2026/Corollary3_26.lean` |
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | PR #782 | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | target | EValues 6.1 | proved | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
@@ -21,32 +21,27 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R13 | Sharp detection rates: the information lower bound and its attainment | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/AlarmTime.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
 | R14 | Examples of assembly: two observations, the countable–cocountable obstruction | target | EValues 6.2 | proved | `Ram2026/Example3_11.lean`, `Ram2026/Example3_21.lean` |
 | R15 | Examples of detection: mean changes, vacuous ARL comparisons, ordinary ARL | target | EValues 9.3 | proved | `Ram2026/Example4_14.lean`, `Ram2026/Example4_18.lean`, `Ram2026/Example4_21.lean`, `ForLMLExplore/Probability/Independence/PairwiseLimit.lean`, `ForLMLExplore/MeasureTheory/Constructions/PiUnique.lean` |
+| R16 | Power-one testing: logarithmic expected sample sizes, simple nulls | target | EValues 6.2 | proved | `Ram2026/Corollary3_2.lean`, `Ram2026/Corollary3_6.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` |
+| R17 | Rate recovery by events and bets, with an everywhere finite cash-hedged e-process | target | EValues 6.1 | proved | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean` |
+| R18 | Sharp expected stopping times: the converse of the information lower bound | target | EValues 6.3 | proved | `Ram2026/Proposition3_24.lean` |
 
 ## Notes
 
 - R5: EValues 6.2 asks for [Ram26, Theorem 3.1] for i.i.d. data on any measurable space, with the
-  equivalent forms listed there, [Ram26, Corollary 3.2] and [Ram26, Corollary 3.6]. The port keeps
-  the paper's generality: any null and any alternatives of probability measures, the filtration
-  `Filtration.piLT`. `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean` is the private block-bet
-  construction of `BipolarRate/AttainsRate.lean` made public, with new lemmas (positivity,
-  divergence, summable small bets, the expected hitting time of one bounded member): a port moves
-  it into `AttainsRate.lean` as public API rather than duplicating it (see R7). The reduced-clock
-  supermartingale of `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean` uses the clock
-  `⌊√k⌋²` and blocks `[j², (j + 1)²)`, not the paper's interleaving. PR #781 ports [Ram26,
-  Theorem 3.1] (`EValues/PowerOne/FiniteBlock.lean`, and `familyBet` made public in
-  `EValues/BipolarRate/AttainsRate.lean`); [Ram26, Corollaries 3.2, 3.6] follow in later pull
-  requests of the item, on top of it.
-- R6: EValues 6.1's "classes on which one e-process attains the rate" is [Ram26, Theorem 3.23]
-  through [EVR26, Note 55]; LMLExplore has (ii) ⇔ (iii) almost surely
-  (`exists_attainsBipolarRate_tfae`). The port adds the event form (i) through the one-sided binary
-  divergence, the convergence in expectation and the cash reserve. Lemma 3.22, Theorem 3.23,
-  Corollary 3.26 and Proposition 3.24 are proved; `Ram2026/BoundedBet.lean` holds the bounded block
-  bets and the binary bets of an event [Ram26, (3.6), (3.8), (3.9)]. The converse of Proposition
-  3.24 uses the restarted alarm bets of `Ram2026/Theorem4_8.lean` (R13), which a port needs first:
-  the tests at the levels `1/k` are alarm times with `P^∞(τ ≤ t) ≤ t / k`. PR #783, the event form,
-  was closed on 2026-12-05 as off the roadmap at LMLRoadmaps `942eb2f`; EValues 6.1 now asks for it
-  (its bullet "Events, a cash reserve and the raw projection"), so a new pull request can port it.
-  PR #785 ports Corollary 3.26.
+  equivalent forms listed there. PR #781, merged on 2026-12-05, ports it at the paper's generality
+  (any null and any alternatives of probability measures, the filtration `Filtration.piLT`), as
+  `ProbabilityTheory.exists_isLevelStoppingTime_ae_lt_top_tfae` in
+  `LMLExplore/EValues/PowerOne/FiniteBlock.lean`, with the block-bet construction `familyBet` of
+  `BipolarRate/AttainsRate.lean` made public in `LMLExplore/EValues/BipolarRate/FamilyBet.lean`.
+  The reduced-clock supermartingale uses the clock `⌊√k⌋²` and blocks `[j², (j + 1)²)`, not the
+  paper's interleaving. [Ram26, Lemma 2.3] is LMLExplore's
+  `ProbabilityTheory.IsEProcess.isEVar_stoppedValue_liminf`: nothing to port. [Ram26, Corollaries
+  3.2, 3.6], which the item first included, are R16.
+- R6: [Ram26, Corollary 3.26]. PR #785 ports it as
+  `ProbabilityTheory.exists_isEProcess_ae_tendsto_log_div_klInf_tfae` in
+  `LMLExplore/EValues/BipolarRate/AttainsRate.lean`, on LMLExplore's `AttainsBipolarRate` rather
+  than on [Ram26, Theorem 3.23]. The item first included Lemma 3.22, Theorem 3.23 and Proposition
+  3.24, now R17 and R18.
 - R7: the block-bet construction of `BipolarRate/AttainsRate.lean` (`familyBet` and its lemmas) is
   private; [Ram26, Lemma 3.22] needs it public, with `E_n ≥ 1/2`, finiteness everywhere and the
   explicit bound (3.11) on the expected sample size. It is proved with the paper's offset
@@ -67,14 +62,14 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   the Sanov-type bound `ofReal_exp_mul_measure_pi_le_one` on boxes of bounded continuous functions;
   `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` holds the boxes, and a port puts the
   lemma in `EValues/BipolarRate/WeakSemicontinuity.lean`. Corollary 3.28 is proved, through the
-  converse of Proposition 3.24 (R6) for a profile `r`. EValues 6.1, its bullets "Rate recovery
+  converse of Proposition 3.24 (R18) for a profile `r`. EValues 6.1, its bullets "Rate recovery
   beyond domination" and "Attainable rate profiles", and EValues 6.3, its bullet "Expected stopping
   times at a rate profile", ask for Propositions 3.25, 3.27 and Corollary 3.28.
 - R9: `ForLMLExplore/EValues/BlockTest.lean` states the block test of LMLExplore's
   `EValues/BipolarRate/SequentialTest.lean` for a given bet, with a bound on the expected number of
   observations under every alternative of positive mean; a port makes the private lemmas of that
   file public and adds this form there. Propositions 3.8 and 3.10 are proved, and Corollary 3.9
-  through condition (vi) of [Ram26, Theorem 3.1], so that its port comes after R5. EValues 6.2, its
+  through condition (vi) of [Ram26, Theorem 3.1], on LMLExplore since PR #781 (R5). EValues 6.2, its
   bullet "Fixed-block geometry", asks for these three results, with the hulls taken among the set
   functions of the blocks for the convergence on every set (its `blockHull` and `tvDistSets`), where
   `Ram2026/Proposition3_8.lean` takes them among the functionals on the bounded measurable
@@ -124,6 +119,46 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   asymptotically independent of every event, by Bessel's inequality; Example 4.21) and
   `ForLMLExplore/MeasureTheory/Constructions/PiUnique.lean` (product measures over a one-element
   index type; Example 4.14).
+- R16: EValues 6.2, its bullet on power one, asks for [Ram26, Corollary 3.2] (tests with
+  `E_Q[τ_α] ≤ A_Q + B_Q log(1/α)`) and [Ram26, Corollary 3.6] (one-observation events for a simple
+  null), on top of LMLExplore's `exists_isLevelStoppingTime_ae_lt_top_tfae` (R5). From
+  `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean` and
+  `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean`, the item takes only what PR #781 did not
+  port: the expected hitting times of the time mixture of the family bets
+  (`toENNReal_hittingAfter_timeMixture_familyBet_le`,
+  `exists_lintegral_hittingAfter_timeMixture_familyBet_le`, `log_natCast_mul_add_one_le`), the
+  expected-sample-size half of `exists_isEProcess_of_scores`, and
+  `IsLevelStoppingTime.max_natCast`; a port adds them to LMLExplore's `FamilyBet.lean`,
+  `FiniteBlock.lean` and `EProcess/LevelStoppingTime.lean`.
+  `ForLMLExplore/MeasureTheory/MeasurableSpace/CountableGenerators.lean` (countably many
+  generators suffice for one measurable set) goes to LMLExplore's
+  `MeasureTheory/MeasurableSpace/` at the same path. `Ram2026/Corollary3_6.lean` reaches the
+  certificates through `hasFiniteBlockCertificates_of_scores` (R10); a port can use condition 7 ⇒
+  5 of `exists_isLevelStoppingTime_ae_lt_top_tfae` instead, so that it does not wait for R10.
+- R17: EValues 6.1, its bullet "Events, a cash reserve and the raw projection", asks for [Ram26,
+  Lemma 3.22, Theorem 3.23]: the event form, through the one-sided binary divergence `kl₊`, added to
+  the equivalent conditions of `exists_attainsBipolarRate_tfae`, and an e-process built from bounded
+  block bets that is at least `1/2`, finite everywhere, at the rate in expectation too, with the
+  bound (3.11) on the expected sample size of its threshold tests. `Ram2026/BoundedBet.lean` holds
+  the bounded block bets and the binary bets of an event [Ram26, (3.6), (3.8), (3.9)]. The event form
+  needs nothing else; Lemma 3.22 and the cash reserve of Theorem 3.23 (iii) need the offset block
+  bets of R7 (PR #782) first. PR #783, the event form, was closed on 2026-12-05 as off the roadmap
+  at LMLRoadmaps `942eb2f`; EValues 6.1 asks for it since `b204221`. PR #784 first added the
+  expectation forms of Theorem 3.23; it now only refactors LMLExplore's truncation-level lemmas,
+  and names no item.
+- R18: the converse of [Ram26, Proposition 3.24] (`proposition_3_24_converse`): tests with
+  `limsup E_Q[τ_α] / log(1/α) ≤ 1 / Γ(Q)` at every alternative give countable rate recovery. Its
+  lower bound (3.17) and its sharp upper bound (3.18) are on LMLExplore at the pin
+  (`toENNReal_log_inv_div_bipolarRate_le_lintegral`,
+  `exists_isEProcess_tendsto_hittingAfter_div_log_of_le_iSup`). EValues 6.3, its bullet "Expected
+  stopping times at a rate profile", asks for the converse for a profile `r`, of which this is the
+  case `r = Γ`; `Ram2026/Corollary3_28.lean` (R8) uses the lemmas of the file. The proof uses the
+  restarted alarm bets of `Ram2026/Theorem4_8.lean` and
+  `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean` (R13), which a port needs first: the
+  tests at the levels `1/k` are alarm times with `P^∞(τ ≤ t) ≤ t / k`.
+- R16, R17 and R18 were split off R5 and R6 on 2026-12-05: `formalize.sh` and the workers take an
+  item named by an open or merged pull request as ported, so the parts of an item that its pull
+  requests leave out need items of their own.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.
 
