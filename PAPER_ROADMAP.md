@@ -12,7 +12,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R4 | E-detectors, Shiryaev–Roberts and CUSUM | exists | `ProbabilityTheory.IsEDetector` | – | |
 | R5 | Power-one testing: the finite-block characterization | target | EValues 6.2 | merged #781 | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean` |
 | R6 | Simultaneous attainment of the intrinsic rate: the raw KL projection | target | EValues 6.1 | merged #785 | `Ram2026/Corollary3_26.lean` |
-| R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | PR #782 | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
+| R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | merged #782 | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection | target | EValues 6.1 | PR #795 | `Ram2026/Proposition3_25.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
 | R9 | Uniform sequential testability, with the block test of a given bet | target | EValues 6.2 | PR #796 | `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and the two-observation certificates of compact and countable nulls | target | EValues 6.2 | PR #787 | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
@@ -26,10 +26,11 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R18 | Sharp expected stopping times: the converse of the information lower bound | target | EValues 6.3 | proved | `Ram2026/Proposition3_24.lean` |
 | R19 | The two-observation kernel certificate: the centered kernel and the maximum mean discrepancy | target | EValues 6.2 | PR #791 | `Ram2026/Lemma3_16.lean` |
 | R20 | Change detectability: the calibrated e-detector, universality of e-detectors, the characterization by finite-block certificates | target | EValues 9.3 | proved | `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean`, `ForLMLExplore/EValues/Detection/Basic.lean`, `ForLMLExplore/EValues/Detection/BlockRestart.lean` |
-| R21 | Sharp detection rates: their attainment by one e-detector, at attainable rate profiles and outside weakly compact nulls, with restarted alarms | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
+| R21 | Restarted stopping times: the number of completed rounds, the elementary renewal bound and the bet of a restarted round | target | EValues 9.3 | PR #797 | `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean` |
 | R22 | The everywhere finite cash-hedged e-process at the rate almost surely and in expectation, and rate recovery from expected growth | target | EValues 6.1 | proved | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean` |
 | R23 | Attainable rate profiles: their bounded-bet characterization, closure under countable suprema and scalar optima, and the expected stopping times at a profile | target | EValues 6.1 | proved | `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
 | R24 | The fixed-block minimax identity and the geometric characterization of power-one testing | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean` |
+| R25 | Sharp detection rates: their attainment by one e-detector, at attainable rate profiles and outside weakly compact nulls, with capped restarted alarms | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
 
 ## Notes
 
@@ -55,8 +56,12 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean` (offset block bets, lifted with
   `IsEProcess.extend`, and their cash-hedged mixture, with its growth rate almost surely and in
   expectation and the bound (3.11)). It does not change `familyBet`; a port adds the file next to
-  `AttainsRate.lean`. LMLExplore PR #782 adds it there, as
-  `LMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, from commit `30d4d95` of this repository.
+  `AttainsRate.lean`. LMLExplore PR #782, merged on 2026-12-05, adds it there, as
+  `LMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, from commit `30d4d95` of this repository,
+  with the weights `2^{-(j+1)} exp (-N_j B_j)`, `N_j = ⌈2^j B_j^6⌉` rather than the paper's
+  (`expBlockMixture`), and the bound (3.11) as `lintegral_hittingAfter_expBlockMixture_le`. It does
+  not derive [Ram26, Corollary 3.2] (R16, PR #788) nor Theorem 3.23 (iii), (iv) (R22). Nothing of
+  the item is left to port.
 - R8: [Ram26, Proposition 3.25]. Part (a) is proved by the Lipschitz bound of expected log payoffs
   in total variation, part (b) with LMLExplore's `bipolarRate_eq_klInf_of_lowerSemicontinuousAt`,
   the second countability of the weak topology and the Sanov-type bound
@@ -130,7 +135,8 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `inv_toENNReal_bipolarRate_le_liminf_lintegral_div_log_of_measure_le_div`, (4.25) for the
   expected alarm time), for stopping times of `Filtration.piLT` with the false-alarm bound at every
   `n`, `n = 0` included, which forces `T ≥ 1`. It leaves out the robust Lorden delay form of (4.25)
-  and Theorem 4.8 and Corollaries 4.9, 4.10: these are R21, split off R13 on 2026-12-05.
+  and Theorem 4.8 and Corollaries 4.9, 4.10: these are R21, split off R13 on 2026-12-05, and R25,
+  split off R21.
 - R14: EValues 6.2 lists Examples 3.11 and 3.21 as instances of its bullet "Assembly of
   certificates". PR #790 ports them in `LMLExplore/EValues/Examples/PowerOne/PointMass.lean` and
   `CountableCocountable.lean`, with their conclusions stated as condition 2 of
@@ -188,8 +194,10 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   stopping times at a rate profile", asks for the converse for a profile `r`, of which this is the
   case `r = Γ`; `Ram2026/Corollary3_28.lean` (R23) uses the lemmas of the file. The proof uses the
   restarted alarm bets of `Ram2026/Theorem4_8.lean` and
-  `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean` (R21), which a port needs first: the
-  tests at the levels `1/k` are alarm times with `P^∞(τ ≤ t) ≤ t / k`.
+  `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, which a port needs first: the
+  tests at the levels `1/k` are alarm times with `P^∞(τ ≤ t) ≤ t / k`. The completed rounds and
+  the renewal bound are R21 (PR #797); the capped alarm as a round and the restarted alarm bets are
+  R25.
 - R19: [Ram26, Lemma 3.16], split off R10 on 2026-12-05, since PR #787 ports the rest of R10.
   EValues 6.2, its bullet "Assembly of certificates", asks for the centered kernel `k_Q`, the
   squared maximum mean discrepancy `MMD²(P, Q) = ∫ k_Q dP^{⊗2}`, and the certificate `r ^ 2 - k_Q`
@@ -210,36 +218,31 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   `EValues/EDetector/Basic.lean`; `ForLMLExplore/EValues/Detection/BlockRestart.lean` builds the
   restarted block-bet e-detector on LMLExplore's `isEDetector_shiryaevRoberts` and `seqBlockProd`.
   The calibrated e-detector of `Ram2026/Theorem4_6.lean` (`calibratedDetector` and its lemmas) is
-  library-shaped: Theorem 4.8 (R21) and Example 4.14 (R15) use it too. The port states the
+  library-shaped: Theorem 4.8 (R25) and Example 4.14 (R15) use it too. The port states the
   validity bounds in the multiplicative form of #792, on which it builds; Corollary 4.15 also uses
   the bet of a uniformly separating test, `exists_bet_of_testSize_lt` of
   `Ram2026/Proposition3_10.lean` (R9), which PR #796 builds inside
   `exists_isLevelStoppingTime_lintegral_le_of_add_le_integral` from the public
   `isEVar_exp_log_one_add_div` and `integral_div_sub_sq_le_integral_log_one_add_div`.
-- R21: [Ram26, Theorem 4.8, Corollaries 4.9 and 4.10], split off R13 on 2026-12-05, since PR #794
-  ports the rest of R13, and the robust Lorden delay form of [Ram26, Proposition 4.7, (4.25)]
-  (`proposition_4_7_asymptotic` of `Ram2026/Proposition4_7.lean`), two lines from the expected
-  alarm time of #794 and `lintegral_le_lordenDelay` of PR #792 (R12). EValues 9.3, its bullet
-  "Sharp detection rates", asks for them. The converse of Theorem 4.8 uses
-  `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`: the number of completed rounds of a
-  round restarted at its end (`ProbabilityTheory.restartCount`, on top of LMLExplore's
-  `ProbabilityTheory.restartTime`), the elementary renewal bound by Wald's identity, and the bet
-  `(n + 1)⁻¹ c ^ N_n ρ ^ n` of a restarted alarm, an e-variable; a port puts it next to
-  `Probability/ProductMeasure/Restart.lean` and `EValues/Null/PrefixBet.lean`. Corollary 4.9 is
-  Theorem 4.8 for a rate profile (`exists_detector_of_le_iSup`,
-  `exists_isBoundedBet_le_iSup_of_limsup_le`, `Ram2026/Theorem4_8.lean`), and Corollary 4.10
-  follows from Proposition 3.25 (R8) and Theorem 4.8, with
-  `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean`: the KL projection is positive outside
-  a weakly compact null (`ProbabilityTheory.klInf_pos_of_isCompact`); a port adds it to
-  `EValues/BipolarRate/WeakSemicontinuity.lean`. Theorem 4.8 builds its e-detector with the
-  calibrated e-detector of `Ram2026/Theorem4_6.lean` (`calibratedDetector`,
-  `lordenDelay_calibratedDetector_le`, R20), which a port needs first, on the validity bounds and
-  the Lorden delay of #792.
+- R21: the restarted rounds that the converse of [Ram26, Theorem 4.8] bets on. The item was split
+  off R13 on 2026-12-05, with Theorem 4.8, since PR #794 ports the rest of R13. EValues 9.3, its
+  bullet "Sharp detection rates", asks for them. PR #797 ports the first half of
+  `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, from commit `625030a`, in
+  `LMLExplore/Probability/ProductMeasure/Restart.lean` and `LMLExplore/EValues/Null/PrefixBet.lean`:
+  the number of completed rounds of a round restarted at its end (`ProbabilityTheory.restartCount`,
+  on top of LMLExplore's `ProbabilityTheory.restartTime`, a `Finset.card` rather than a sum of
+  indicators, characterized by `restartTime_le_iff_le_restartCount` in place of
+  `exists_restartTime_le_iff` and `restartCount_eq_sub_one`), the elementary renewal bound by Wald's
+  identity (`natCast_add_one_le_lintegral_mul_one_add_lintegral_restartCount`), and the bet
+  `(n + 1)⁻¹ c ^ N_n ρ ^ n` (`isEVar_restartCount`, its rounds' payoff an `IsEVar` hypothesis). It
+  leaves out the capped alarm as a round (`lintegral_pow_toNat_min_le`, `dependsOnBefore_toNat_min`,
+  `isEVar_restartCount_min`), which needs `setLIntegral_pow_toNat_le_div` of PR #794 (R13), and
+  Theorem 4.8, Corollaries 4.9 and 4.10: these are R25, split off R21 on 2026-12-05.
 - R22: [Ram26, Lemma 3.22, Theorem 3.23 (iii), (iv)], split off R17 on 2026-12-05, since PR #793
   ports the event form. EValues 6.1, its bullet "Events, a cash reserve and the raw projection",
   asks for an e-process built from a family of bounded block bets that is at least `1/2` and finite
   everywhere, with an explicit bound on the expected number of observations of its threshold tests.
-  The offset block bets and their cash-hedged mixture of R7 (PR #782), which a port needs first,
+  The offset block bets and their cash-hedged mixture of R7, on LMLExplore's `main` since PR #782,
   give it, with its growth rate almost surely and in expectation and the bound (3.11); `lemma_3_22`
   (`Ram2026/Lemma3_22.lean`) collects them for the bounded block bets of `Ram2026/BoundedBet.lean`.
   What #782 leaves to this item is their place among the equivalent conditions of
@@ -256,8 +259,8 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   and EValues 6.3, its bullet "Expected stopping times at a rate profile", for Corollary 3.28.
   Proposition 3.27 (i) comes from Lemma 3.22 and the bounded bets that dominate the expected growth
   of an e-process (`exists_isBoundedBet_growthRate_le_iSup`, `Ram2026/Theorem3_23.lean`), so a port
-  needs the cash-hedged offset block bets of R7 (PR #782) and the expectation forms of R22 first;
-  (ii) and (iii) come from the closure under countable suprema
+  needs the cash-hedged offset block bets of R7 (merged #782) and the expectation forms of R22
+  first; (ii) and (iii) come from the closure under countable suprema
   (`exists_isCashHedged_forall_growthRate_le`, [Ram26, (3.22)]) and the oracle processes of
   countable classes (`isAttainableProfile_bipolarRate_of_countable`, from LMLExplore's
   `exists_isEProcess_attainsBipolarRate_of_countable`). The uncountability statements of (iii) at
@@ -274,10 +277,29 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   through condition (vi) of [Ram26, Theorem 3.1], on LMLExplore since PR #781 (R5), and condition
   (ii) of Proposition 3.10; a port states condition (ii) with the level and margin form of
   condition (i) in #796.
+- R25: [Ram26, Theorem 4.8, Corollaries 4.9 and 4.10], split off R21 on 2026-12-05, since PR #797
+  ports the completed rounds of a restarted round and the renewal bound, and the robust Lorden
+  delay form of [Ram26, Proposition 4.7, (4.25)] (`proposition_4_7_asymptotic` of
+  `Ram2026/Proposition4_7.lean`), two lines from the expected alarm time of #794 and
+  `lintegral_le_lordenDelay` of PR #792 (R12). EValues 9.3, its bullet "Sharp detection rates",
+  asks for them. From `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, the item takes
+  only what #797 does not port: the capped alarm as a round (`lintegral_pow_toNat_min_le`,
+  `dependsOnBefore_toNat_min`, `isEVar_restartCount_min`), on top of `isEVar_restartCount` of #797
+  and `setLIntegral_pow_toNat_le_div` of #794; a port puts it next to `isEVar_restartCount` in
+  `EValues/Null/PrefixBet.lean`. The converse of Theorem 4.8 bets on the restarted alarms
+  (`restartedAlarmWealth`, `Ram2026/Theorem4_8.lean`). Corollary 4.9 is Theorem 4.8 for a rate
+  profile (`exists_detector_of_le_iSup`, `exists_isBoundedBet_le_iSup_of_limsup_le`,
+  `Ram2026/Theorem4_8.lean`), and Corollary 4.10 follows from Proposition 3.25 (R8) and Theorem
+  4.8, with `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean`: the KL projection is
+  positive outside a weakly compact null (`ProbabilityTheory.klInf_pos_of_isCompact`); a port adds
+  it to `EValues/BipolarRate/WeakSemicontinuity.lean`. Theorem 4.8 builds its e-detector with the
+  calibrated e-detector of `Ram2026/Theorem4_6.lean` (`calibratedDetector`,
+  `lordenDelay_calibratedDetector_le`, R20), which a port needs first, on the validity bounds and
+  the Lorden delay of #792.
 - R16, R17 and R18 were split off R5 and R6 on 2026-12-05, R19 off R10, R20 off R12, R21 off R13,
-  R22 off R17, R23 off R8 and R24 off R9: `formalize.sh` and the workers take an item named by an
-  open or merged pull request as ported, so the parts of an item that its pull requests leave out
-  need items of their own.
+  R22 off R17, R23 off R8, R24 off R9 and R25 off R21: `formalize.sh` and the workers take an item
+  named by an open or merged pull request as ported, so the parts of an item that its pull requests
+  leave out need items of their own.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.
 
