@@ -13,7 +13,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R5 | Power-one testing: the finite-block characterization | target | EValues 6.2 | merged #781 | `Ram2026/Lemma2_3.lean`, `Ram2026/Theorem3_1.lean`, `ForLMLExplore/EValues/BipolarRate/FamilyBet.lean`, `ForLMLExplore/EValues/PowerOne/FiniteBlock.lean` |
 | R6 | Simultaneous attainment of the intrinsic rate: the raw KL projection | target | EValues 6.1 | merged #785 | `Ram2026/Corollary3_26.lean` |
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | PR #782 | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
-| R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection; attainable rate profiles | target | EValues 6.1 | proved | `Ram2026/Proposition3_25.lean`, `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
+| R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection | target | EValues 6.1 | PR #795 | `Ram2026/Proposition3_25.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
 | R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and the two-observation certificates of compact and countable nulls | target | EValues 6.2 | PR #787 | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
 | R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | target | EValues 6.2 | PR #789 | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
@@ -28,6 +28,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R20 | Change detectability: the calibrated e-detector, universality of e-detectors, the characterization by finite-block certificates | target | EValues 9.3 | proved | `Ram2026/Theorem4_6.lean`, `Ram2026/Corollary4_15.lean`, `Ram2026/Corollary4_19.lean`, `ForLMLExplore/EValues/Detection/Basic.lean`, `ForLMLExplore/EValues/Detection/BlockRestart.lean` |
 | R21 | Sharp detection rates: their attainment by one e-detector, at attainable rate profiles and outside weakly compact nulls, with restarted alarms | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
 | R22 | The everywhere finite cash-hedged e-process at the rate almost surely and in expectation, and rate recovery from expected growth | target | EValues 6.1 | proved | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean` |
+| R23 | Attainable rate profiles: their bounded-bet characterization, closure under countable suprema and scalar optima, and the expected stopping times at a profile | target | EValues 6.1 | proved | `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
 
 ## Notes
 
@@ -55,20 +56,21 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   expectation and the bound (3.11)). It does not change `familyBet`; a port adds the file next to
   `AttainsRate.lean`. LMLExplore PR #782 adds it there, as
   `LMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, from commit `30d4d95` of this repository.
-- R8: [Ram26, Proposition 3.27 (i)] is proved (`Ram2026/Proposition3_27.lean`), from Lemma 3.22 and
-  the bounded bets that dominate the expected growth of an e-process
-  (`exists_isBoundedBet_growthRate_le_iSup`, `Ram2026/Theorem3_23.lean`); (ii) and (iii) through the
-  closure under countable suprema and the oracle processes of countable classes
-  (`hasRateRecovery_of_countable`, from LMLExplore's
-  `exists_isEProcess_attainsBipolarRate_of_countable`). Proposition 3.25 is proved: (a) by the
-  Lipschitz bound of expected log payoffs in total variation, (b) with LMLExplore's
-  `bipolarRate_eq_klInf_of_lowerSemicontinuousAt`, the second countability of the weak topology and
-  the Sanov-type bound `ofReal_exp_mul_measure_pi_le_one` on boxes of bounded continuous functions;
-  `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` holds the boxes, and a port puts the
-  lemma in `EValues/BipolarRate/WeakSemicontinuity.lean`. Corollary 3.28 is proved, through the
-  converse of Proposition 3.24 (R18) for a profile `r`. EValues 6.1, its bullets "Rate recovery
-  beyond domination" and "Attainable rate profiles", and EValues 6.3, its bullet "Expected stopping
-  times at a rate profile", ask for Propositions 3.25, 3.27 and Corollary 3.28.
+- R8: [Ram26, Proposition 3.25]. Part (a) is proved by the Lipschitz bound of expected log payoffs
+  in total variation, part (b) with LMLExplore's `bipolarRate_eq_klInf_of_lowerSemicontinuousAt`,
+  the second countability of the weak topology and the Sanov-type bound
+  `ofReal_exp_mul_measure_pi_le_one` on boxes of bounded continuous functions;
+  `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` holds the boxes. EValues 6.1, its
+  bullet "Rate recovery beyond domination", asks for it. PR #795 ports it in
+  `LMLExplore/EValues/BipolarRate/RateRecovery.lean`
+  (`ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_isTVSeparable`,
+  `…_of_lowerSemicontinuousAt`, `…_of_isCompact`), with the boxes
+  (`exists_forall_lt_klInf_of_lowerSemicontinuousAt`) in `WeakSemicontinuity.lean`, its
+  conclusions stated as condition 1 of `exists_attainsBipolarRate_tfae` (one e-process attaining
+  the rate) rather than as countable rate recovery, and the weak case on a separable
+  pseudo-metrizable space with `OpensMeasurableSpace` rather than a Polish space. Nothing of
+  Proposition 3.25 is left to port. It leaves out Proposition 3.27 and Corollary 3.28, which the
+  item first included: these are R23, split off R8 on 2026-12-05.
 - R9: `ForLMLExplore/EValues/BlockTest.lean` states the block test of LMLExplore's
   `EValues/BipolarRate/SequentialTest.lean` for a given bet, with a bound on the expected number of
   observations under every alternative of positive mean; a port makes the private lemmas of that
@@ -180,7 +182,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   (`toENNReal_log_inv_div_bipolarRate_le_lintegral`,
   `exists_isEProcess_tendsto_hittingAfter_div_log_of_le_iSup`). EValues 6.3, its bullet "Expected
   stopping times at a rate profile", asks for the converse for a profile `r`, of which this is the
-  case `r = Γ`; `Ram2026/Corollary3_28.lean` (R8) uses the lemmas of the file. The proof uses the
+  case `r = Γ`; `Ram2026/Corollary3_28.lean` (R23) uses the lemmas of the file. The proof uses the
   restarted alarm bets of `Ram2026/Theorem4_8.lean` and
   `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean` (R21), which a port needs first: the
   tests at the levels `1/k` are alarm times with `P^∞(τ ≤ t) ≤ t / k`.
@@ -239,13 +241,27 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   bipolar rate at every alternative; and (iv) one e-process with `liminf (1/n) E_Q[log E_n]` at
   least the rate, which gives rate recovery through the truncated logarithms of `(1 + E_n) / 2`
   (`hasRateRecovery_of_le_growthRate`, `exists_isBoundedBet_growthRate_le_iSup`,
-  `Ram2026/Theorem3_23.lean`; the latter also proves [Ram26, Proposition 3.27 (i)], R8). The
+  `Ram2026/Theorem3_23.lean`; the latter also proves [Ram26, Proposition 3.27 (i)], R23). The
   definitions `growthRate` and `IsCashHedged` are in `Ram2026/Defs.lean`; a port moves them with the
   item.
-- R16, R17 and R18 were split off R5 and R6 on 2026-12-05, R19 off R10, R20 off R12, R21 off R13
-  and R22 off R17: `formalize.sh` and the workers take an item named by an open or merged pull
-  request as ported, so the parts of an item that its pull requests leave out need items of their
-  own.
+- R23: [Ram26, Proposition 3.27, Corollary 3.28], split off R8 on 2026-12-05, since PR #795 ports
+  Proposition 3.25. EValues 6.1, its bullet "Attainable rate profiles", asks for Proposition 3.27,
+  and EValues 6.3, its bullet "Expected stopping times at a rate profile", for Corollary 3.28.
+  Proposition 3.27 (i) comes from Lemma 3.22 and the bounded bets that dominate the expected growth
+  of an e-process (`exists_isBoundedBet_growthRate_le_iSup`, `Ram2026/Theorem3_23.lean`), so a port
+  needs the cash-hedged offset block bets of R7 (PR #782) and the expectation forms of R22 first;
+  (ii) and (iii) come from the closure under countable suprema
+  (`exists_isCashHedged_forall_growthRate_le`, [Ram26, (3.22)]) and the oracle processes of
+  countable classes (`isAttainableProfile_bipolarRate_of_countable`, from LMLExplore's
+  `exists_isEProcess_attainsBipolarRate_of_countable`). The uncountability statements of (iii) at
+  the levels `ρ ∈ (ρ*, 1]` and `d ∈ [0, Δ*)` are not formalized. Corollary 3.28 is the converse of
+  Proposition 3.24 (R18) for a profile `r`, through the lemmas of `Ram2026/Proposition3_24.lean`.
+  The definition `IsAttainableProfile` is in `Ram2026/Defs.lean`, next to `growthRate` and
+  `IsCashHedged` (R22); a port moves it with the item.
+- R16, R17 and R18 were split off R5 and R6 on 2026-12-05, R19 off R10, R20 off R12, R21 off R13,
+  R22 off R17 and R23 off R8: `formalize.sh` and the workers take an item named by an open or
+  merged pull request as ported, so the parts of an item that its pull requests leave out need
+  items of their own.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.
 
