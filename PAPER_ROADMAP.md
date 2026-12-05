@@ -14,7 +14,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R6 | Simultaneous attainment of the intrinsic rate: the raw KL projection | target | EValues 6.1 | merged #785 | `Ram2026/Corollary3_26.lean` |
 | R7 | The countable block-bet e-process with a cash reserve, everywhere finite, with its expected-sample-size bound | refactor | `ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup` | PR #782 | `ForLMLExplore/EValues/BipolarRate/OffsetBlockBet.lean`, `Ram2026/Lemma3_22.lean` |
 | R8 | Rate recovery for alternatives separable in total variation or with lower semicontinuous KL projection | target | EValues 6.1 | PR #795 | `Ram2026/Proposition3_25.lean`, `ForLMLExplore/EValues/BipolarRate/WeakNeighbourhood.lean` |
-| R9 | The fixed-block minimax identity, the geometric characterization and uniform sequential testability | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
+| R9 | Uniform sequential testability, with the block test of a given bet | target | EValues 6.2 | PR #796 | `Ram2026/Proposition3_10.lean`, `ForLMLExplore/EValues/BlockTest.lean` |
 | R10 | Countable assembly criteria and the two-observation certificates of compact and countable nulls | target | EValues 6.2 | PR #787 | `Ram2026/ScoreCertificates.lean`, `Ram2026/Proposition3_14.lean`, `Ram2026/Proposition3_15.lean`, `Ram2026/Proposition3_17.lean`, `Ram2026/Proposition3_18.lean` |
 | R11 | Universal sequential goodness-of-fit, two-sample and independence certificates | target | EValues 6.2 | PR #789 | `Ram2026/Example5_1.lean`, `Ram2026/Example5_2.lean`, `Ram2026/Example5_3.lean` |
 | R12 | Optional-horizon and fixed-horizon ARL validity, the Lorden delay, alarms as thresholded e-detectors | target | EValues 9.3 | PR #792 | `Ram2026/Lemma4_2.lean`, `Ram2026/Proposition4_5.lean`, `ForLMLExplore/EValues/Detection/Basic.lean` |
@@ -29,6 +29,7 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
 | R21 | Sharp detection rates: their attainment by one e-detector, at attainable rate profiles and outside weakly compact nulls, with restarted alarms | target | EValues 9.3 | proved | `Ram2026/Proposition4_7.lean`, `Ram2026/Theorem4_8.lean`, `Ram2026/Corollary4_9.lean`, `Ram2026/Corollary4_10.lean`, `ForLMLExplore/EValues/InformationBound/RestartedAlarm.lean`, `ForLMLExplore/EValues/BipolarRate/WeakSemicontinuity.lean` |
 | R22 | The everywhere finite cash-hedged e-process at the rate almost surely and in expectation, and rate recovery from expected growth | target | EValues 6.1 | proved | `Ram2026/BoundedBet.lean`, `Ram2026/Lemma3_22.lean`, `Ram2026/Theorem3_23.lean` |
 | R23 | Attainable rate profiles: their bounded-bet characterization, closure under countable suprema and scalar optima, and the expected stopping times at a profile | target | EValues 6.1 | proved | `Ram2026/Proposition3_27.lean`, `Ram2026/Corollary3_28.lean` |
+| R24 | The fixed-block minimax identity and the geometric characterization of power-one testing | target | EValues 6.2 | proved | `Ram2026/Proposition3_8.lean`, `Ram2026/Corollary3_9.lean`, `Ram2026/Proposition3_10.lean` |
 
 ## Notes
 
@@ -71,15 +72,18 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   pseudo-metrizable space with `OpensMeasurableSpace` rather than a Polish space. Nothing of
   Proposition 3.25 is left to port. It leaves out Proposition 3.27 and Corollary 3.28, which the
   item first included: these are R23, split off R8 on 2026-12-05.
-- R9: `ForLMLExplore/EValues/BlockTest.lean` states the block test of LMLExplore's
-  `EValues/BipolarRate/SequentialTest.lean` for a given bet, with a bound on the expected number of
-  observations under every alternative of positive mean; a port makes the private lemmas of that
-  file public and adds this form there. Propositions 3.8 and 3.10 are proved, and Corollary 3.9
-  through condition (vi) of [Ram26, Theorem 3.1], on LMLExplore since PR #781 (R5). EValues 6.2, its
-  bullet "Fixed-block geometry", asks for these three results, with the hulls taken among the set
-  functions of the blocks for the convergence on every set (its `blockHull` and `tvDistSets`), where
-  `Ram2026/Proposition3_8.lean` takes them among the functionals on the bounded measurable
-  functions: the port restates them on set functions.
+- R9: [Ram26, Proposition 3.10] without its condition (ii). `ForLMLExplore/EValues/BlockTest.lean`
+  states the block test of LMLExplore's `EValues/BipolarRate/SequentialTest.lean` for a given bet,
+  with a bound on the expected number of observations under every alternative of positive mean.
+  EValues 6.2, its bullet "Fixed-block geometry", asks for Propositions 3.8, 3.10 and Corollary
+  3.9. PR #796 ports conditions (i), (iii) and (iv) of Proposition 3.10 and their equivalence in
+  `LMLExplore/EValues/PowerOne/Uniform.lean`
+  (`ProbabilityTheory.exists_isLevelStoppingTime_lintegral_le_of_add_le_integral`,
+  `exists_add_le_integral_of_tendsto_iSup_measure_lt`, `exists_add_le_integral_tfae`), with (i)
+  stated with a level `q` and a margin `δ` rather than as `sup < inf`, and the block test of a given
+  bet as `exists_isLevelStoppingTime_forall_lintegral_le` in `SequentialTest.lean`. It leaves out
+  Proposition 3.8, Corollary 3.9 and condition (ii) of Proposition 3.10: these are R24, split off
+  R9 on 2026-12-05.
 - R10: EValues 6.2, its bullet "Assembly of certificates", asks for [Ram26, Propositions 3.14,
   3.15, 3.17, 3.18]. PR #787 ports them in `LMLExplore/EValues/PowerOne/Assembly.lean`
   (`ProbabilityTheory.exists_isLevelStoppingTime_ae_lt_top_of_isLindelof`, `…_of_continuous`,
@@ -208,7 +212,10 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   The calibrated e-detector of `Ram2026/Theorem4_6.lean` (`calibratedDetector` and its lemmas) is
   library-shaped: Theorem 4.8 (R21) and Example 4.14 (R15) use it too. The port states the
   validity bounds in the multiplicative form of #792, on which it builds; Corollary 4.15 also uses
-  the fixed-block test of `Ram2026/Proposition3_10.lean` (R9).
+  the bet of a uniformly separating test, `exists_bet_of_testSize_lt` of
+  `Ram2026/Proposition3_10.lean` (R9), which PR #796 builds inside
+  `exists_isLevelStoppingTime_lintegral_le_of_add_le_integral` from the public
+  `isEVar_exp_log_one_add_div` and `integral_div_sub_sq_le_integral_log_one_add_div`.
 - R21: [Ram26, Theorem 4.8, Corollaries 4.9 and 4.10], split off R13 on 2026-12-05, since PR #794
   ports the rest of R13, and the robust Lorden delay form of [Ram26, Proposition 4.7, (4.25)]
   (`proposition_4_7_asymptotic` of `Ram2026/Proposition4_7.lean`), two lines from the expected
@@ -258,10 +265,19 @@ Paper: RemyDegenne/Ramdas2026Complete · LMLExplore 7e956c406b0c · LMLRoadmaps 
   Proposition 3.24 (R18) for a profile `r`, through the lemmas of `Ram2026/Proposition3_24.lean`.
   The definition `IsAttainableProfile` is in `Ram2026/Defs.lean`, next to `growthRate` and
   `IsCashHedged` (R22); a port moves it with the item.
+- R24: [Ram26, Proposition 3.8, Corollary 3.9] and condition (ii) of [Ram26, Proposition 3.10]
+  (`exists_testSize_lt_iff_hullTVDist_pos`), split off R9 on 2026-12-05, since PR #796 ports the
+  rest of R9. EValues 6.2, its bullet "Fixed-block geometry", asks for them, with the hulls taken
+  among the set functions of the blocks for the convergence on every set (its `blockHull` and
+  `tvDistSets`), where `Ram2026/Proposition3_8.lean` takes them among the functionals on the
+  bounded measurable functions: the port restates them on set functions. Corollary 3.9 is proved
+  through condition (vi) of [Ram26, Theorem 3.1], on LMLExplore since PR #781 (R5), and condition
+  (ii) of Proposition 3.10; a port states condition (ii) with the level and margin form of
+  condition (i) in #796.
 - R16, R17 and R18 were split off R5 and R6 on 2026-12-05, R19 off R10, R20 off R12, R21 off R13,
-  R22 off R17 and R23 off R8: `formalize.sh` and the workers take an item named by an open or
-  merged pull request as ported, so the parts of an item that its pull requests leave out need
-  items of their own.
+  R22 off R17, R23 off R8 and R24 off R9: `formalize.sh` and the workers take an item named by an
+  open or merged pull request as ported, so the parts of an item that its pull requests leave out
+  need items of their own.
 - Items are split along the areas of the blueprint (`notes/blueprint-outline.md`), so that the
   parallel rounds of `formalize.sh` claim disjoint items.
 
